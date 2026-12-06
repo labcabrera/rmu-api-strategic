@@ -8,7 +8,7 @@ import type { EntityAccess } from '../../../application/services/faction-access.
 import type { Game } from '../../../../games/domain/aggregates/game.js';
 
 export class FactionDto {
-  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', example: 0 })
+  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
 
   id: string;
@@ -20,23 +20,23 @@ export class FactionDto {
   imageUrl: string | undefined;
   owner: string;
 
-  @ApiProperty({ type: [FactionNpcDto], description: 'Spec 055: NPCs of the faction' })
+  @ApiProperty({ type: [FactionNpcDto], description: 'NPCs of the faction' })
   npcs: FactionNpcDto[];
 
-  @ApiProperty({ type: [String], description: 'Spec 072: the players of the game who change the faction' })
+  @ApiProperty({ type: [String], description: 'The players of the game who change the faction' })
   players: string[];
 
   @ApiProperty({
     type: 'object',
     additionalProperties: { type: 'string' },
-    description: 'Spec 072: the names of its players, from the members of the game',
+    description: 'The names of its players, from the members of the game',
   })
   playerNames: Record<string, string>;
 
   @ApiProperty({
     enum: ['manage', 'write', 'read'],
     required: false,
-    description: 'Spec 072: what the user can do with the faction (manage: masters; write: its players)',
+    description: 'What the user can do with the faction (manage: masters; write: its players)',
   })
   access?: 'manage' | 'write' | 'read';
 

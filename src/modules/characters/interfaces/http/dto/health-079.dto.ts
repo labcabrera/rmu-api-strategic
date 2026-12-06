@@ -45,7 +45,7 @@ export class AmputateLimbDto {
   @IsOptional()
   healer?: ExternalHealerDto;
 
-  @ApiProperty({ description: 'Open-ended Medicine roll', example: 84 })
+  @ApiProperty({ description: 'Open-ended Medicine roll', examples: [84] })
   @IsInt()
   roll: number;
 
@@ -73,11 +73,11 @@ export class AmputateLimbDto {
 }
 
 export class AmputationCriticalDto {
-  @ApiProperty({ example: 'S' })
+  @ApiProperty({ examples: ['S'] })
   criticalType: string;
-  @ApiProperty({ example: 'D' })
+  @ApiProperty({ examples: ['D'] })
   criticalSeverity: string;
-  @ApiProperty({ description: 'Results to move on the table (one lower)', example: -1 })
+  @ApiProperty({ description: 'Results to move on the table (one lower)', examples: [-1] })
   resultShift: number;
 }
 

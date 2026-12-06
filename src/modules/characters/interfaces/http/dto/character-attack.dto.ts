@@ -7,7 +7,7 @@ export class CharacterAttackRangeDto {
   to: number;
   bonus: number;
 
-  @ApiProperty({ description: 'Part of the bonus given by the traits, Deadeye (spec 079, D1)', example: 10 })
+  @ApiProperty({ description: 'Part of the bonus given by the traits, Deadeye (D1)', examples: [10] })
   traitBonus: number;
 
   static fromEntity(entity: CharacterAttackRange): CharacterAttackRangeDto {
@@ -34,35 +34,35 @@ export class CharacterAttackDto {
   ranges: CharacterAttackRangeDto[] | null;
   boModifiers: Record<string, number>;
 
-  @ApiProperty({ description: 'Whether the attack uses a two-handed weapon mode', type: Boolean, example: false })
+  @ApiProperty({ description: 'Whether the attack uses a two-handed weapon mode', type: Boolean, examples: [false] })
   twoHanded: boolean;
 
   @ApiProperty({
     type: String,
     description: 'Weapon category used by multiple attack rules',
     enum: ['dagger', 'light', 'natural', 'standard', 'unarmed'],
-    example: 'standard',
+    examples: ['standard'],
   })
   weaponCategory: WeaponCategory;
 
-  @ApiProperty({ description: 'Whether the weapon is made for a different size than the wielder', type: Boolean, example: false })
+  @ApiProperty({ description: 'Whether the weapon is made for a different size than the wielder', type: Boolean, examples: [false] })
   wrongSize: boolean;
 
   @ApiProperty({
     description: "Skill used by the attack ('shield' for shield attacks)",
     type: String,
     nullable: true,
-    example: 'melee-weapon@blade',
+    examples: ['melee-weapon@blade'],
   })
   skillId: string | null;
 
-  @ApiProperty({ description: 'Strategic item of the attack (spec 019)', type: String, nullable: true, example: 'item-001' })
+  @ApiProperty({ description: 'Strategic item of the attack', type: String, nullable: true, examples: ['item-001'] })
   itemId: string | null;
 
-  @ApiProperty({ description: 'Tags of the weapon type (spec 032)', type: [String], example: ['fencing'] })
+  @ApiProperty({ description: 'Tags of the weapon type', type: [String], examples: [['fencing']] })
   weaponTags: string[];
 
-  @ApiProperty({ description: 'Times St enters the skill bonus of the attack (spec 040)', type: Number, example: 2 })
+  @ApiProperty({ description: 'Times St enters the skill bonus of the attack', type: Number, examples: [2] })
   strengthWeight: number;
 
   static fromEntity(entity: CharacterAttack): CharacterAttackDto {

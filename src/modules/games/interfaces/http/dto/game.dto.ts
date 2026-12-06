@@ -61,7 +61,7 @@ export class GameMembersDto {
 }
 
 export class GameDto {
-  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', example: 0 })
+  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
 
   @ApiProperty({ description: 'Game identifier', type: String })
@@ -85,7 +85,7 @@ export class GameDto {
   @ApiProperty({ description: 'Game power level', type: GamePowerLevelDto })
   powerLevel: GamePowerLevelDto;
 
-  @ApiProperty({ description: 'Calendar of the campaign (spec 065)', type: GameCalendarDto })
+  @ApiProperty({ description: 'Calendar of the campaign', type: GameCalendarDto })
   calendar: GameCalendarDto;
 
   @ApiProperty({ description: 'Game short description', type: String, required: false })
@@ -101,12 +101,12 @@ export class GameDto {
   owner: string;
 
   @ApiProperty({
-    description: 'Private: only its members read it. Public: anybody reads its cover and can ask to join (spec 071)',
+    description: 'Private: only its members read it. Public: anybody reads its cover and can ask to join',
     enum: ['public', 'private'],
   })
   accessType: AccessType;
 
-  @ApiProperty({ description: 'What the user can do with the game (spec 071)', enum: GAME_ACCESS_LEVELS })
+  @ApiProperty({ description: 'What the user can do with the game', enum: GAME_ACCESS_LEVELS })
   access: GameAccessLevel;
 
   @ApiProperty({ description: 'Members of the game, for its members', type: [GameMemberDto], required: false })

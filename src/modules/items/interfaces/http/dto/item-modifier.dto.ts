@@ -12,16 +12,16 @@ import {
 } from '../../../domain/value-objects/item-modifier.vo.js';
 
 export class ItemModifierDto {
-  @ApiProperty({ description: 'Modifier identifier (the same in tactical and strategic)', example: 'b5f0c7e2-...' })
+  @ApiProperty({ description: 'Modifier identifier (the same in tactical and strategic)', examples: ['b5f0c7e2-...'] })
   id: string;
 
-  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TYPES, example: 'breakage' })
+  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TYPES, examples: ['breakage'] })
   type: ItemModifierType;
 
-  @ApiProperty({ description: 'Bonus (positive) or penalty (negative)', example: -20 })
+  @ApiProperty({ description: 'Bonus (positive) or penalty (negative)', examples: [-20] })
   value: number;
 
-  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TARGETS, example: 'all' })
+  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TARGETS, examples: ['all'] })
   appliesTo: ItemModifierTarget;
 
   @ApiProperty({ description: 'Breakage only: the item is broken', required: false })
@@ -33,7 +33,7 @@ export class ItemModifierDto {
   @ApiProperty({ required: false })
   description?: string;
 
-  @ApiProperty({ example: '2026-10-24T10:00:00.000Z' })
+  @ApiProperty({ examples: ['2026-10-24T10:00:00.000Z'] })
   createdAt: string;
 
   static fromEntity(entity: ItemModifier): ItemModifierDto {
@@ -44,13 +44,13 @@ export class ItemModifierDto {
 }
 
 export class ItemConditionDto {
-  @ApiProperty({ description: 'Sum of the breakage modifiers (0 or negative)', example: -20 })
+  @ApiProperty({ description: 'Sum of the breakage modifiers (0 or negative)', examples: [-20] })
   breakagePenalty: number;
 
-  @ApiProperty({ description: 'The item is broken', example: false })
+  @ApiProperty({ description: 'The item is broken', examples: [false] })
   broken: boolean;
 
-  @ApiProperty({ description: 'It can no longer be repaired (spec 023)', required: false })
+  @ApiProperty({ description: 'It can no longer be repaired', required: false })
   unrepairable?: boolean;
 
   static fromEntity(entity: ItemCondition): ItemConditionDto {
@@ -63,15 +63,15 @@ export class ItemConditionDto {
 }
 
 export class AddItemModifierDto {
-  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TYPES, example: 'quality' })
+  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TYPES, examples: ['quality'] })
   @IsIn(ITEM_MODIFIER_TYPES)
   type: ItemModifierType;
 
-  @ApiProperty({ description: 'Bonus (positive) or penalty (negative)', example: 10 })
+  @ApiProperty({ description: 'Bonus (positive) or penalty (negative)', examples: [10] })
   @IsNumber()
   value: number;
 
-  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TARGETS, example: 'breakage' })
+  @ApiProperty({ type: String, enum: ITEM_MODIFIER_TARGETS, examples: ['breakage'] })
   @IsIn(ITEM_MODIFIER_TARGETS)
   appliesTo: ItemModifierTarget;
 
@@ -80,7 +80,7 @@ export class AddItemModifierDto {
   @IsOptional()
   broken?: boolean;
 
-  @ApiProperty({ required: false, example: 'Dwarven steel' })
+  @ApiProperty({ required: false, examples: ['Dwarven steel'] })
   @IsString()
   @MaxLength(500)
   @IsOptional()

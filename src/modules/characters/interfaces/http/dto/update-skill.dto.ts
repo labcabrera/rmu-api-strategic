@@ -3,7 +3,7 @@ import { IsNumber } from 'class-validator';
 import { UpdateSkillCommand } from '../../../application/cqrs/commands/update-skill.command.js';
 
 export class UpdateSkillDto {
-  @ApiProperty({ description: 'The number of ranks in the skill', example: 3 })
+  @ApiProperty({ description: 'The number of ranks in the skill', examples: [3] })
   @IsNumber()
   ranks: number;
 

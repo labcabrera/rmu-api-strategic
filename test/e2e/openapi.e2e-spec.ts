@@ -23,8 +23,9 @@ describe('OpenAPI (e2e)', () => {
     await e2e?.stop();
   });
 
-  it('documents the health check without security', () => {
-    expect(doc.paths['/v1/health'].get.security).toBeUndefined();
+  it('documents every operation as authenticated, and leaves the operational endpoints out', () => {
+    expect(doc.paths['/v1/health']).toBeUndefined();
+    expect(doc.paths['/v1/info']).toBeUndefined();
     expect(doc.paths['/v1/strategic-games'].get.security).toEqual([{ oauth2: [], 'access-token': [] }]);
   });
 

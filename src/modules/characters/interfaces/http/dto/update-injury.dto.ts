@@ -24,7 +24,7 @@ import type {
 } from '../../../domain/value-objects/injury.vo.js';
 
 export class UpdateInjuryPermanentDto {
-  @ApiPropertyOptional({ description: 'Permanent penalty (negative)', example: -10 })
+  @ApiPropertyOptional({ description: 'Permanent penalty (negative)', examples: [-10] })
   @IsInt()
   penalty: number;
 
@@ -46,7 +46,7 @@ export class UpdateInjuryLimitsDto {
   @IsOptional()
   limbUnusable?: boolean;
 
-  @ApiPropertyOptional({ type: Number, nullable: true, example: 0.5 })
+  @ApiPropertyOptional({ type: Number, nullable: true, examples: [0.5] })
   @IsNumber()
   @Min(0)
   @Max(1)
@@ -75,12 +75,12 @@ export class UpdateInjuryDto {
   @IsOptional()
   side?: BodySide;
 
-  @ApiPropertyOptional({ example: -20 })
+  @ApiPropertyOptional({ examples: [-20] })
   @IsInt()
   @IsOptional()
   penalty?: number;
 
-  @ApiPropertyOptional({ example: -30 })
+  @ApiPropertyOptional({ examples: [-30] })
   @IsInt()
   @IsOptional()
   initialPenalty?: number;
@@ -121,7 +121,7 @@ export class UpdateInjuryDto {
   @ApiPropertyOptional({
     type: UpdateInjuryLimitsDto,
     nullable: true,
-    description: 'Limits of a splint or a cast (spec 068); null removes them',
+    description: 'Limits of a splint or a cast; null removes them',
   })
   @ValidateNested()
   @Type(() => UpdateInjuryLimitsDto)

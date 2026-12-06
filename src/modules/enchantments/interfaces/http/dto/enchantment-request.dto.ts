@@ -32,7 +32,7 @@ import { POWER_LEVELS, type PowerLevel } from '../../../domain/value-objects/alc
 const MAX_SPELLS = 30;
 
 export class EnchantmentSpellRequestDto {
-  @ApiProperty({ description: 'Spell of rmu-api-spells the alchemist knows', example: 'spell-001' })
+  @ApiProperty({ description: 'Spell of rmu-api-spells the alchemist knows', examples: ['spell-001'] })
   @IsString()
   @IsNotEmpty()
   spellId: string;
@@ -42,7 +42,7 @@ export class EnchantmentSpellRequestDto {
   @IsOptional()
   scope?: EnchantmentScope;
 
-  @ApiProperty({ description: 'Skill of a skill bonus', required: false, nullable: true, example: 'perception' })
+  @ApiProperty({ description: 'Skill of a skill bonus', required: false, nullable: true, examples: ['perception'] })
   @IsString()
   @MaxLength(200)
   @IsOptional()
@@ -50,12 +50,12 @@ export class EnchantmentSpellRequestDto {
 }
 
 export class EnchantmentRequestDto {
-  @ApiProperty({ description: 'Character that enchants', example: 'character-001' })
+  @ApiProperty({ description: 'Character that enchants', examples: ['character-001'] })
   @IsString()
   @IsNotEmpty()
   alchemistId: string;
 
-  @ApiProperty({ description: 'Item of the same game', example: 'item-001' })
+  @ApiProperty({ description: 'Item of the same game', examples: ['item-001'] })
   @IsString()
   @IsNotEmpty()
   itemId: string;
@@ -104,7 +104,7 @@ export class CreateEnchantmentDto extends EnchantmentRequestDto {
     description: 'Open-ended SCR roll of each spell, by spell id',
     type: 'object',
     additionalProperties: { type: 'integer' },
-    example: { 'spell-001': 45 },
+    examples: [{ 'spell-001': 45 }],
   })
   @IsObject()
   scrRolls: Record<string, number>;
@@ -131,7 +131,7 @@ export class EnchantmentFailureRollsDto {
     description: 'Open-ended failure roll of each failed spell, by spell id',
     type: 'object',
     additionalProperties: { type: 'integer' },
-    example: { 'spell-001': 66 },
+    examples: [{ 'spell-001': 66 }],
   })
   @IsObject()
   rolls: Record<string, number>;
@@ -142,7 +142,7 @@ export class EnchantmentFailureRollsDto {
 }
 
 export class ProgressEnchantmentDto {
-  @ApiProperty({ description: 'Days worked', minimum: 1, example: 3 })
+  @ApiProperty({ description: 'Days worked', minimum: 1, examples: [3] })
   @IsInt()
   @Min(1)
   @Max(10000)

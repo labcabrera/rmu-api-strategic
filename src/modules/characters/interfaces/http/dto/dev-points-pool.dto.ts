@@ -3,7 +3,7 @@ import { IsIn, IsOptional } from 'class-validator';
 import { DEV_POINTS_POOL_CHOICES, type DevPointsPoolChoice } from '../../../domain/services/dev-points/dev-points-spending.service.js';
 
 export const DEV_POINTS_POOL_DESCRIPTION =
-  "Pool that pays the development points (workspace spec 076): 'auto' (normal points first, then bonus points), " +
+  "Pool that pays the development points: 'auto' (normal points first, then bonus points), " +
   "'bonus' (bonus points first, up to the per level limit, then normal points) or 'normal' (only normal points)";
 
 /** Query of the operations without a body that cost development points: the pool to pay with. */

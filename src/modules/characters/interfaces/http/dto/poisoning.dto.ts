@@ -31,11 +31,11 @@ import {
 import { CharacterDto } from './character.dto.js';
 
 export class PoisonRangeDto {
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1] })
   @IsInt()
   min: number;
 
-  @ApiProperty({ example: 10 })
+  @ApiProperty({ examples: [10] })
   @IsInt()
   max: number;
 }
@@ -46,7 +46,7 @@ export class PoisonDataDto implements PoisonData {
   @IsString()
   itemTypeId?: string;
 
-  @ApiProperty({ example: 'Sleeping draught' })
+  @ApiProperty({ examples: ['Sleeping draught'] })
   @IsString()
   @MinLength(1)
   @MaxLength(200)
@@ -56,7 +56,7 @@ export class PoisonDataDto implements PoisonData {
   @IsIn(POISON_CATEGORIES)
   category: PoisonCategory;
 
-  @ApiProperty({ example: 5 })
+  @ApiProperty({ examples: [5] })
   @IsInt()
   @Min(0)
   level: number;
@@ -85,11 +85,11 @@ export class PoisonDataDto implements PoisonData {
 }
 
 export class PoisonRrModifierDto implements PoisonRrModifier {
-  @ApiProperty({ example: 'half-dose' })
+  @ApiProperty({ examples: ['half-dose'] })
   @IsString()
   key: string;
 
-  @ApiProperty({ example: 50 })
+  @ApiProperty({ examples: [50] })
   @IsNumber()
   value: number;
 }

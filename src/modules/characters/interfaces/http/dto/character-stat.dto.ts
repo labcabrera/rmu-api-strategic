@@ -19,11 +19,11 @@ export class CharacterStatDto {
 }
 
 export class CharacterStatCreationDto {
-  @ApiProperty({ description: 'Potential stat value', example: 90 })
+  @ApiProperty({ description: 'Potential stat value', examples: [90] })
   @IsNumber()
   potential: number;
 
-  @ApiProperty({ description: 'Temporary stat value', example: 75 })
+  @ApiProperty({ description: 'Temporary stat value', examples: [75] })
   @IsNumber()
   temporary: number;
 }

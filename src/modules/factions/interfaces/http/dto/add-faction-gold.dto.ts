@@ -3,7 +3,7 @@ import { IsNumber } from 'class-validator';
 import { AddFactionGoldCommand } from '../../../application/cqrs/commands/add-faction-gold.command.js';
 
 export class AddFactionGoldDto {
-  @ApiProperty({ description: 'Gold to add to faction pool', example: 10 })
+  @ApiProperty({ description: 'Gold to add to faction pool', examples: [10] })
   @IsNumber()
   gold: number;
 

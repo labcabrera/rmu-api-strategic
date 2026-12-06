@@ -5,12 +5,12 @@ import { CreateFactionCommand } from '../../../application/cqrs/commands/create-
 import { FactionManagementDto } from './faction.dto.js';
 
 export class CreateFactionDto {
-  @ApiProperty({ description: 'Strategic game identifier', example: 'strategic-game-01' })
+  @ApiProperty({ description: 'Strategic game identifier', examples: ['strategic-game-01'] })
   @IsString()
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ description: 'Faction name', example: 'Mordor faction' })
+  @ApiProperty({ description: 'Faction name', examples: ['Mordor faction'] })
   @IsString()
   @IsNotEmpty()
   name: string;
@@ -22,17 +22,17 @@ export class CreateFactionDto {
   @ValidateNested()
   management: FactionManagementDto;
 
-  @ApiProperty({ type: String, description: 'Faction short description', example: 'Faction short description' })
+  @ApiProperty({ type: String, description: 'Faction short description', examples: ['Faction short description'] })
   @IsString()
   @IsOptional()
   shortDescription: string | null;
 
-  @ApiProperty({ type: String, description: 'Faction description', example: 'A faction from Mordor' })
+  @ApiProperty({ type: String, description: 'Faction description', examples: ['A faction from Mordor'] })
   @IsString()
   @IsOptional()
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Faction image', required: false, example: 'http://foo/bar.png' })
+  @ApiProperty({ type: String, description: 'Faction image', required: false, examples: ['http://foo/bar.png'] })
   @IsString()
   @IsOptional()
   imageUrl: string | null;

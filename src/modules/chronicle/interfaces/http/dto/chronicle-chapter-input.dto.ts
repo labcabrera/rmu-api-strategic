@@ -21,7 +21,7 @@ export class CreateChronicleChapterDto {
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ maxLength: MAX_CHAPTER_TITLE_LENGTH, example: 'The ford of the river' })
+  @ApiProperty({ maxLength: MAX_CHAPTER_TITLE_LENGTH, examples: ['The ford of the river'] })
   @IsString()
   @IsNotEmpty()
   @MaxLength(MAX_CHAPTER_TITLE_LENGTH)
@@ -72,7 +72,7 @@ export class UpdateChronicleChapterDto {
   @IsOptional()
   campaignDate?: number | null;
 
-  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)

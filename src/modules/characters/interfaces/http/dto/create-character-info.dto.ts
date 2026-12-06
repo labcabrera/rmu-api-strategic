@@ -9,12 +9,12 @@ export class CreateCharacterInfoDto {
   @IsNotEmpty()
   raceId: string;
 
-  @ApiProperty({ description: 'Profession identifier', example: 'rogue' })
+  @ApiProperty({ description: 'Profession identifier', examples: ['rogue'] })
   @IsString()
   @IsNotEmpty()
   professionId: string;
 
-  @ApiProperty({ description: 'Character backstory', example: 'A brave warrior from Gondor.' })
+  @ApiProperty({ description: 'Character backstory', examples: ['A brave warrior from Gondor.'] })
   @IsString()
   @IsNotEmpty()
   sizeId: string;
@@ -23,7 +23,7 @@ export class CreateCharacterInfoDto {
     type: [String],
     enum: CHARACTER_REALMS,
     description: 'Realms: the fixed ones of a spellcaster profession (two for a hybrid) or one for an arms profession',
-    example: ['essence'],
+    examples: [['essence']],
   })
   @IsArray()
   @ArrayMaxSize(2)
@@ -36,12 +36,12 @@ export class CreateCharacterInfoDto {
   @IsOptional()
   realmType?: CharacterRealm;
 
-  @ApiProperty({ description: 'Character size', example: 'Medium' })
+  @ApiProperty({ description: 'Character size', examples: ['Medium'] })
   @IsNumber()
   @IsNotEmpty()
   height: number;
 
-  @ApiProperty({ description: 'Character size', example: 'Medium' })
+  @ApiProperty({ description: 'Character size', examples: ['Medium'] })
   @IsNumber()
   @IsNotEmpty()
   weight: number;

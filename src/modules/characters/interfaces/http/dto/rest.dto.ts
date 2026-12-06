@@ -4,36 +4,36 @@ import { RestCharacterCommand } from '../../../application/cqrs/commands/rest-ch
 
 export class RestDto {
   @ApiPropertyOptional({
-    description: 'Minutes of rest (workspace spec 077): fatigue recovers one point per minute of the whole rest',
-    example: 45,
+    description: 'Minutes of rest: fatigue recovers one point per minute of the whole rest',
+    examples: [45],
   })
   @IsInt()
   @Min(0)
   @IsOptional()
   minutes?: number;
 
-  @ApiPropertyOptional({ description: 'Hours of rest (hits per complete rest period)', example: 8 })
+  @ApiPropertyOptional({ description: 'Hours of rest (hits per complete rest period)', examples: [8] })
   @IsInt()
   @Min(0)
   @IsOptional()
   hours?: number;
 
-  @ApiPropertyOptional({ description: 'Days of rest (injury counters and hits)', example: 3 })
+  @ApiPropertyOptional({ description: 'Days of rest (injury counters and hits)', examples: [3] })
   @IsInt()
   @Min(0)
   @IsOptional()
   days?: number;
 
-  @ApiPropertyOptional({ description: 'Complete rest with proper facilities: each day counts double', example: false })
+  @ApiPropertyOptional({ description: 'Complete rest with proper facilities: each day counts double', examples: [false] })
   @IsBoolean()
   @IsOptional()
   fullRest?: boolean;
 
   @ApiPropertyOptional({
     description:
-      'Active (spec 079): the character travels or works. Hits, power and fatigue only recover in 8 sleep hours per whole day, ' +
+      'Active: the character travels or works. Hits, power and fatigue only recover in 8 sleep hours per whole day, ' +
       'untreated injuries do not improve and fullRest is ignored',
-    example: false,
+    examples: [false],
   })
   @IsBoolean()
   @IsOptional()

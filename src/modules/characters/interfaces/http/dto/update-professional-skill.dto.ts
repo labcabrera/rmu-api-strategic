@@ -6,7 +6,7 @@ import type { ProfessionalBonusType } from '../../../domain/value-objects/profes
 export class UpdateProfessionalSkillDto {
   @ApiProperty({
     description: 'Professional bonus types',
-    example: ['professional'],
+    examples: [['professional']],
     required: true,
     isArray: true,
     type: String,

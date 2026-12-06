@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
 
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { GetFactionQuery } from '../../application/cqrs/queries/get-faction.query.js';
@@ -78,6 +78,7 @@ export class FactionController {
 
   @Delete(':id')
   @HttpCode(204)
+  @ApiNoContentResponse({ description: 'The faction is deleted' })
   @ApiOperation({ operationId: 'deleteFaction', summary: 'Delete faction by id' })
   @ApiErrors({ 404: 'Faction not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -99,7 +100,7 @@ export class FactionController {
   @Put(':id/players/:userId')
   @ApiOperation({
     operationId: 'addFactionPlayer',
-    summary: 'Spec 072: a master adds a player of the game; a player of the faction adds a friend (who joins the game)',
+    summary: 'A master adds a player of the game; a player of the faction adds a friend (who joins the game)',
   })
   @ApiOkResponse({ type: FactionDto })
   @ApiErrors({ 400: 'Not a player of the game, or not a friend', 403: 'Not a player of the faction', 404: 'Faction not found' })
@@ -111,7 +112,7 @@ export class FactionController {
   }
 
   @Delete(':id/players/:userId')
-  @ApiOperation({ operationId: 'removeFactionPlayer', summary: 'Spec 072: a master takes a player out; `me` leaves the faction' })
+  @ApiOperation({ operationId: 'removeFactionPlayer', summary: 'A master takes a player out; `me` leaves the faction' })
   @ApiOkResponse({ type: FactionDto })
   @ApiErrors({ 403: 'Only the masters take other players out', 404: 'Faction or player not found' })
   async removePlayer(@Param('id') id: string, @Param('userId') playerId: string, @CurrentUser() user: AuthenticatedUser) {

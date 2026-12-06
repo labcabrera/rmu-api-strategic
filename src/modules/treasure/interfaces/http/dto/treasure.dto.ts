@@ -29,7 +29,7 @@ const LINE_KINDS = ['gold', 'item', 'note'] as const;
 const MAX_TREASURE_DICE = 500;
 
 export class TreasureRollRequestDto {
-  @ApiProperty({ required: false, nullable: true, type: String, description: 'Codes of the book, e.g. "c, n, x"', example: 'c, n, x' })
+  @ApiProperty({ required: false, nullable: true, type: String, description: 'Codes of the book, e.g. "c, n, x"', examples: ['c, n, x'] })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -56,7 +56,7 @@ export class TreasureRollRequestDto {
   @IsOptional()
   magic?: TreasureQuality[];
 
-  @ApiProperty({ required: false, description: 'Sum of the modifiers of 7-1c', example: 10 })
+  @ApiProperty({ required: false, description: 'Sum of the modifiers of 7-1c', examples: [10] })
   @IsNumber()
   @IsOptional()
   wealthModifier?: number;
@@ -75,7 +75,7 @@ export class TreasureRollRequestDto {
     required: false,
     type: [Number],
     description: 'The dice rolled by the client so far, in order. The answer has `pending` while another one is needed',
-    example: [45, 12],
+    examples: [[45, 12]],
   })
   @IsArray()
   @ArrayMaxSize(MAX_TREASURE_DICE)
@@ -196,7 +196,7 @@ export class TreasureLineDto {
 }
 
 export class TreasureAwardDto {
-  @ApiProperty({ example: 'strategic-game-001' })
+  @ApiProperty({ examples: ['strategic-game-001'] })
   @IsString()
   @IsNotEmpty()
   gameId: string;

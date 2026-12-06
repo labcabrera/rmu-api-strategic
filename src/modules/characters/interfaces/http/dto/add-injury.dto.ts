@@ -5,7 +5,7 @@ import { BODY_LOCATIONS, BODY_SIDES, INJURY_FLAGS, INJURY_SEVERITIES, INJURY_TYP
 import type { BodyLocation, BodySide, InjuryFlag, InjurySeverity, InjuryType } from '../../../domain/value-objects/injury.vo.js';
 
 export class AddInjuryDto {
-  @ApiProperty({ type: String, enum: INJURY_TYPES, example: 'bone' })
+  @ApiProperty({ type: String, enum: INJURY_TYPES, examples: ['bone'] })
   @IsIn(INJURY_TYPES)
   @IsNotEmpty()
   type: InjuryType;
@@ -25,11 +25,11 @@ export class AddInjuryDto {
   @IsOptional()
   side?: BodySide;
 
-  @ApiProperty({ description: 'Penalty (stored as a negative value)', example: -30 })
+  @ApiProperty({ description: 'Penalty (stored as a negative value)', examples: [-30] })
   @IsInt()
   penalty: number;
 
-  @ApiPropertyOptional({ description: 'Hits per round', example: 0 })
+  @ApiPropertyOptional({ description: 'Hits per round', examples: [0] })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -41,7 +41,7 @@ export class AddInjuryDto {
   @IsOptional()
   flags?: InjuryFlag[];
 
-  @ApiPropertyOptional({ example: 'Broken left arm' })
+  @ApiPropertyOptional({ examples: ['Broken left arm'] })
   @IsString()
   @IsOptional()
   description?: string;

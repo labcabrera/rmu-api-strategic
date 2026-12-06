@@ -5,7 +5,7 @@ import { UpdateItemCommand } from '../../../application/cqrs/commands/update-ite
 import { WEAPON_WIELDER_SIZES } from '../../../domain/value-objects/item-weapon.vo.js';
 
 export class UpdateItemDto {
-  @ApiProperty({ type: String, description: 'Item name', example: 'Narsil', required: false })
+  @ApiProperty({ type: String, description: 'Item name', examples: ['Narsil'], required: false })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
@@ -14,7 +14,7 @@ export class UpdateItemDto {
   @ApiProperty({
     type: String,
     description: 'Size the weapon is made for (weapons only). When missing, the wielder size is assumed',
-    example: 'medium',
+    examples: ['medium'],
     required: false,
     enum: WEAPON_WIELDER_SIZES,
   })
@@ -22,7 +22,7 @@ export class UpdateItemDto {
   @IsOptional()
   wielderSize: string | undefined;
 
-  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)

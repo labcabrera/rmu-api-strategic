@@ -140,7 +140,7 @@ export class CharacterSkillController {
   @ApiOperation({
     operationId: 'addStyleAbility',
     summary: 'Allocate ranks of a fighting style to one of its abilities',
-    description: 'Uses free ranks of the style (spec 032). Selections are permanent for the player.',
+    description: 'Uses free ranks of the style. Selections are permanent for the player.',
   })
   @ApiParam({ name: 'skillId', required: true, type: String, description: 'Fighting style skill', example: 'combat-styles' })
   @ApiOkResponse({ type: CharacterDto, description: 'Success' })
@@ -162,7 +162,7 @@ export class CharacterSkillController {
   @ApiOperation({
     operationId: 'removeStyleAbility',
     summary: 'Undo one selection of a fighting style ability',
-    description: 'Only the owner of the strategic game or an admin (spec 032).',
+    description: 'Only the owner of the strategic game or an admin.',
   })
   @ApiQuery({ name: 'specialization', required: true, type: String, description: 'Fighting style', example: 'fencing' })
   @ApiOkResponse({ type: CharacterDto, description: 'Success' })

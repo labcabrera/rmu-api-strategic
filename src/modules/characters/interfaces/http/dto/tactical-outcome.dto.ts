@@ -64,12 +64,12 @@ const isCoatingSpent = (value: unknown): boolean =>
 
 /** Modifiers an item of the character got in the game (spec 019). */
 export class TacticalItemOutcomeDto {
-  @ApiProperty({ description: 'Strategic item identifier', example: 'item-001' })
+  @ApiProperty({ description: 'Strategic item identifier', examples: ['item-001'] })
   @IsString()
   @IsNotEmpty()
   itemId: string;
 
-  @ApiPropertyOptional({ example: 'Broadsword' })
+  @ApiPropertyOptional({ examples: ['Broadsword'] })
   @IsString()
   @IsOptional()
   name?: string;
@@ -79,8 +79,7 @@ export class TacticalItemOutcomeDto {
   modifiers: ItemModifier[];
 
   @ApiPropertyOptional({
-    description:
-      'The poison on the weapon was spent (workspace spec 042): the appliedAt of the spent coating (spec 044), or true from an older tactical',
+    description: 'The poison on the weapon was spent: the appliedAt of the spent coating, or true from an older tactical',
     oneOf: [{ type: 'boolean' }, { type: 'object', properties: { appliedAt: { type: 'string' } }, required: ['appliedAt'] }],
   })
   @IsOptional()
@@ -96,12 +95,12 @@ export class TacticalItemOutcomeDto {
 
 /** Workspace spec 068: units of an item of the character spent in the game. */
 export class TacticalItemConsumedDto {
-  @ApiProperty({ description: 'Strategic item identifier', example: 'item-001' })
+  @ApiProperty({ description: 'Strategic item identifier', examples: ['item-001'] })
   @IsString()
   @IsNotEmpty()
   itemId: string;
 
-  @ApiProperty({ description: 'Units spent', example: 1 })
+  @ApiProperty({ description: 'Units spent', examples: [1] })
   @IsInt()
   @Min(1)
   amount: number;
@@ -109,7 +108,7 @@ export class TacticalItemConsumedDto {
 
 /** Workspace spec 068: a temporary morale or fear modifier created in the game. */
 export class TacticalTemporaryModifierDto {
-  @ApiProperty({ example: 'modifier-001' })
+  @ApiProperty({ examples: ['modifier-001'] })
   @IsString()
   @IsNotEmpty()
   id: string;
@@ -118,7 +117,7 @@ export class TacticalTemporaryModifierDto {
   @IsIn(TEMPORARY_MODIFIER_KINDS)
   kind: TemporaryModifierKind;
 
-  @ApiProperty({ example: 5 })
+  @ApiProperty({ examples: [5] })
   @IsInt()
   value: number;
 
@@ -126,7 +125,7 @@ export class TacticalTemporaryModifierDto {
   @IsIn(TEMPORARY_MODIFIER_SOURCES)
   source: TemporaryModifierSource;
 
-  @ApiProperty({ type: Number, nullable: true, description: 'Days of campaign it lasts; null until removed', example: 30 })
+  @ApiProperty({ type: Number, nullable: true, description: 'Days of campaign it lasts; null until removed', examples: [30] })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -144,30 +143,30 @@ export class TacticalTemporaryModifierDto {
 }
 
 export class TacticalOutcomeHpDto {
-  @ApiProperty({ example: 40 })
+  @ApiProperty({ examples: [40] })
   @IsNumber()
   start: number;
 
-  @ApiProperty({ example: 12 })
+  @ApiProperty({ examples: [12] })
   @IsNumber()
   end: number;
 
-  @ApiProperty({ description: 'end - start', example: -28 })
+  @ApiProperty({ description: 'end - start', examples: [-28] })
   @IsNumber()
   delta: number;
 }
 
 /** Workspace spec 077, D10: the fatigue penalty of the actor (points, 0-50) at the start and end of the game. */
 export class TacticalOutcomeFatigueDto {
-  @ApiProperty({ example: 20 })
+  @ApiProperty({ examples: [20] })
   @IsNumber()
   start: number;
 
-  @ApiProperty({ example: 35 })
+  @ApiProperty({ examples: [35] })
   @IsNumber()
   end: number;
 
-  @ApiProperty({ description: 'end - start, added to endurance.fatiguePenalty (0-50)', example: 15 })
+  @ApiProperty({ description: 'end - start, added to endurance.fatiguePenalty (0-50)', examples: [15] })
   @IsNumber()
   delta: number;
 }
@@ -182,7 +181,7 @@ export class TacticalLostLimbDto {
   @IsIn(BODY_SIDES)
   side: BodySide;
 
-  @ApiProperty({ example: '2026-11-05T10:00:00.000Z' })
+  @ApiProperty({ examples: ['2026-11-05T10:00:00.000Z'] })
   @IsString()
   @IsNotEmpty()
   at: string;
@@ -200,27 +199,27 @@ export class TacticalLostLimbDto {
 
 /** One element of TacticalGameOutcome.characters (rmu-api-tactical) plus the tactical game. */
 export class TacticalOutcomeDto {
-  @ApiProperty({ description: 'Tactical game identifier (idempotency key)', example: 'tactical-game-001' })
+  @ApiProperty({ description: 'Tactical game identifier (idempotency key)', examples: ['tactical-game-001'] })
   @IsString()
   @IsNotEmpty()
   tacticalGameId: string;
 
-  @ApiPropertyOptional({ description: 'Tactical game name', example: 'Ambush at the ford' })
+  @ApiPropertyOptional({ description: 'Tactical game name', examples: ['Ambush at the ford'] })
   @IsString()
   @IsOptional()
   tacticalGameName?: string;
 
-  @ApiProperty({ example: 'actor-001' })
+  @ApiProperty({ examples: ['actor-001'] })
   @IsString()
   @IsNotEmpty()
   actorId: string;
 
-  @ApiPropertyOptional({ description: 'Strategic character identifier (must match the path)', example: 'character-001' })
+  @ApiPropertyOptional({ description: 'Strategic character identifier (must match the path)', examples: ['character-001'] })
   @IsString()
   @IsOptional()
   characterId: string;
 
-  @ApiPropertyOptional({ example: 'Garath' })
+  @ApiPropertyOptional({ examples: ['Garath'] })
   @IsString()
   @IsOptional()
   name: string;
@@ -230,14 +229,14 @@ export class TacticalOutcomeDto {
   @Type(() => TacticalOutcomeHpDto)
   hp: TacticalOutcomeHpDto;
 
-  @ApiPropertyOptional({ type: TacticalOutcomeFatigueDto, description: 'Fatigue of the game (spec 077); missing: the fatigue is kept' })
+  @ApiPropertyOptional({ type: TacticalOutcomeFatigueDto, description: 'Fatigue of the game; missing: the fatigue is kept' })
   @ValidateNested()
   @Type(() => TacticalOutcomeFatigueDto)
   @IsOptional()
   fatigue?: TacticalOutcomeFatigueDto;
 
   @ApiPropertyOptional({
-    description: 'Every change of the hits in the game (spec 013, §1.1); not stored on the character',
+    description: 'Every change of the hits in the game (§1.1); not stored on the character',
     type: [Object],
   })
   @IsArray()
@@ -283,28 +282,28 @@ export class TacticalOutcomeDto {
   @IsOptional()
   fate?: TacticalFate;
 
-  @ApiPropertyOptional({ description: 'Modifiers the items of the character got in the game (spec 019)', type: [TacticalItemOutcomeDto] })
+  @ApiPropertyOptional({ description: 'Modifiers the items of the character got in the game', type: [TacticalItemOutcomeDto] })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TacticalItemOutcomeDto)
   @IsOptional()
   items?: TacticalItemOutcomeDto[];
 
-  @ApiPropertyOptional({ description: 'Units of items spent in the game (spec 068)', type: [TacticalItemConsumedDto] })
+  @ApiPropertyOptional({ description: 'Units of items spent in the game', type: [TacticalItemConsumedDto] })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TacticalItemConsumedDto)
   @IsOptional()
   itemsConsumed?: TacticalItemConsumedDto[];
 
-  @ApiPropertyOptional({ description: 'Temporary modifiers created in the game (spec 068)', type: [TacticalTemporaryModifierDto] })
+  @ApiPropertyOptional({ description: 'Temporary modifiers created in the game', type: [TacticalTemporaryModifierDto] })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TacticalTemporaryModifierDto)
   @IsOptional()
   temporaryModifiers?: TacticalTemporaryModifierDto[];
 
-  @ApiPropertyOptional({ description: 'Every limb the actor has lost at the end of the game (spec 079)', type: [TacticalLostLimbDto] })
+  @ApiPropertyOptional({ description: 'Every limb the actor has lost at the end of the game', type: [TacticalLostLimbDto] })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => TacticalLostLimbDto)

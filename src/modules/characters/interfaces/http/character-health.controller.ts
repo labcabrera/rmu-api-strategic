@@ -180,7 +180,7 @@ export class CharacterHealthController {
   @ApiBody({ type: AmputateLimbDto })
   @ApiOperation({
     operationId: 'amputateLimb',
-    summary: 'Amputate an arm or a leg with a Medicine roll (spec 079): surgical (-50) or emergency (-30)',
+    summary: 'Amputate an arm or a leg with a Medicine roll: surgical (-50) or emergency (-30)',
     description:
       'The limb is lost whatever the result and the stump heals as -40 bone, muscle and skin injuries (plus a burn when ' +
       'cauterized). A failure answers the critical the game master rolls (S, D, one result lower); an absolute failure, ' +
@@ -197,7 +197,7 @@ export class CharacterHealthController {
   @ApiBody({ type: StrenuousFailureDto })
   @ApiOperation({
     operationId: 'injuryStrenuousFailure',
-    summary: 'A strenuous activity failed while the injury recovered (spec 079): it is active again and needs a new treatment',
+    summary: 'A strenuous activity failed while the injury recovered: it is active again and needs a new treatment',
     description: 'An absolute failure doubles the penalty left. 400 err-injury-not-treated when no successful treatment.',
   })
   @ApiOkResponse({ type: CharacterDto })
@@ -214,7 +214,7 @@ export class CharacterHealthController {
   @Post(':id/poisonings')
   @HttpCode(200)
   @ApiBody({ type: PoisonCharacterDto })
-  @ApiOperation({ operationId: 'poisonCharacter', summary: 'Poison RR of an exposure; a failure poisons the character (spec 042)' })
+  @ApiOperation({ operationId: 'poisonCharacter', summary: 'Poison RR of an exposure; a failure poisons the character' })
   @ApiOkResponse({ type: PoisonCharacterResultDto })
   async poison(@Param('id') id: string, @Body() dto: PoisonCharacterDto, @CurrentUser() user: AuthenticatedUser) {
     const command = PoisonCharacterDto.toCommand(id, dto, user.id, user.roles);
@@ -224,7 +224,7 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/antidote')
   @HttpCode(200)
   @ApiBody({ type: GiveAntidoteDto })
-  @ApiOperation({ operationId: 'giveAntidote', summary: 'Give an antidote for a poisoning (spec 042)' })
+  @ApiOperation({ operationId: 'giveAntidote', summary: 'Give an antidote for a poisoning' })
   @ApiOkResponse({ type: AntidoteResultDto })
   async antidote(
     @Param('id') id: string,
@@ -241,7 +241,7 @@ export class CharacterHealthController {
   @ApiBody({ type: UseHerbDto })
   @ApiOperation({
     operationId: 'useHerb',
-    summary: 'Use a dose of a healing herb of the character (spec 062)',
+    summary: 'Use a dose of a healing herb of the character',
     description:
       'Heals the roll (or a roll in the range of the herb) up to the maximum hits and spends one dose. ' +
       'A herb without a heal effect is 400 herb-without-effect (stun relief is tactical only).',
@@ -257,7 +257,7 @@ export class CharacterHealthController {
   @ApiBody({ type: SearchHerbsDto })
   @ApiOperation({
     operationId: 'searchHerbs',
-    summary: 'Search for herbs (Treasure Law 2.3, spec 062): the doses found go to the character',
+    summary: 'Search for herbs (Treasure Law 2.3): the doses found go to the character',
     description:
       'An absolute maneuver per herb with its Find difficulty, -10 per previous search and the several herbs ' +
       'penalty. A herb that does not grow in the biome is not-here. Doses: 1d10 + 1 per full 10 over 100.',
@@ -289,7 +289,7 @@ export class CharacterHealthController {
   @HttpCode(200)
   @ApiOperation({
     operationId: 'removeTemporaryModifier',
-    summary: 'Remove a temporary morale or fear modifier (game master, workspace spec 068)',
+    summary: 'Remove a temporary morale or fear modifier (game master)',
   })
   @ApiOkResponse({ type: CharacterDto })
   async removeTemporaryModifier(

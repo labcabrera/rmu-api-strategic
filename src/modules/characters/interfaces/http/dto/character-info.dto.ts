@@ -12,43 +12,43 @@ export class CharacterInfoDto {
   @IsNotEmpty()
   race: NamedEntityDto;
 
-  @ApiProperty({ description: 'Profession identifier', example: 'rogue' })
+  @ApiProperty({ description: 'Profession identifier', examples: ['rogue'] })
   @IsString()
   @IsNotEmpty()
   professionId: string;
 
-  @ApiProperty({ description: 'Character backstory', example: 'A brave warrior from Gondor.' })
+  @ApiProperty({ description: 'Character backstory', examples: ['A brave warrior from Gondor.'] })
   @IsString()
   @IsNotEmpty()
   sizeId: string;
 
   @ApiProperty({
-    description: 'Size of the race changed by Increased or Decreased Size (workspace spec 077); sizeId is the size of the race',
+    description: 'Size of the race changed by Increased or Decreased Size; sizeId is the size of the race',
     required: false,
-    example: 'big',
+    examples: ['big'],
   })
   effectiveSizeId: string;
 
-  @ApiProperty({ type: [String], description: 'Realms of the character: two for a hybrid', example: ['channeling'] })
+  @ApiProperty({ type: [String], description: 'Realms of the character: two for a hybrid', examples: [['channeling']] })
   realmTypes: CharacterRealm[];
 
-  @ApiProperty({ type: String, description: 'Deprecated: the first realm, use realmTypes', example: 'channeling', deprecated: true })
+  @ApiProperty({ type: String, description: 'Deprecated: the first realm, use realmTypes', examples: ['channeling'], deprecated: true })
   realmType: CharacterRealm;
 
-  @ApiProperty({ description: 'Height of the character in feet', example: 6 })
+  @ApiProperty({ description: 'Height of the character in feet', examples: [6] })
   @IsNumber()
   @IsNotEmpty()
   height: number;
 
-  @ApiProperty({ description: 'Body weight of the character in pounds', example: 185 })
+  @ApiProperty({ description: 'Body weight of the character in pounds', examples: [185] })
   @IsNumber()
   @IsNotEmpty()
   weight: number;
 
-  @ApiProperty({ type: String, description: 'Culture identifier chosen at creation', required: false, example: 'urban' })
+  @ApiProperty({ type: String, description: 'Culture identifier chosen at creation', required: false, examples: ['urban'] })
   cultureId: string | null;
 
-  @ApiProperty({ description: 'Race recovery multiplier of the injury recovery time', required: false, example: 1 })
+  @ApiProperty({ description: 'Race recovery multiplier of the injury recovery time', required: false, examples: [1] })
   recoveryMultiplier: number;
 
   static fromEntity(entity: CharacterInfo, effectiveSizeId: string = entity.sizeId): CharacterInfoDto {

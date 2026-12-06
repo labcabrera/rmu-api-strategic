@@ -6,96 +6,96 @@ import { freeStyleRanks, unallocatedStyleBonus } from '../../../domain/services/
 import type { ProfessionalBonusType } from '../../../domain/value-objects/professional-bonus-type.vo.js';
 
 export class StyleAbilitySelectionDto {
-  @ApiProperty({ description: 'Ability of the fighting style', example: 'lightning-reflexes' })
+  @ApiProperty({ description: 'Ability of the fighting style', examples: ['lightning-reflexes'] })
   abilityId: string;
 
-  @ApiProperty({ description: 'Times selected', example: 1 })
+  @ApiProperty({ description: 'Times selected', examples: [1] })
   times: number;
 
-  @ApiProperty({ description: 'Ranks each selection cost', example: 4 })
+  @ApiProperty({ description: 'Ranks each selection cost', examples: [4] })
   cost: number;
 }
 
 export class CharacterSkillDto {
-  @ApiProperty({ description: 'Skill identifier', example: 'animal-handling' })
+  @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   skillId: string;
 
-  @ApiProperty({ type: String, description: 'Specialization', example: 'cats' })
+  @ApiProperty({ type: String, description: 'Specialization', examples: ['cats'] })
   specialization: string | null;
 
-  @ApiProperty({ description: 'Associated statistics', example: ['WIS', 'CHA'] })
+  @ApiProperty({ description: 'Associated statistics', examples: [['WIS', 'CHA']] })
   statistics: string[];
 
-  @ApiProperty({ description: 'Development values', example: [1, 2] })
+  @ApiProperty({ description: 'Development values', examples: [[1, 2]] })
   development: number[];
 
   @ApiProperty({ description: 'Professional bonuses' })
   professional: ProfessionalBonusType[] | null;
 
-  @ApiProperty({ description: 'Total ranks, culture ranks included', example: 3 })
+  @ApiProperty({ description: 'Total ranks, culture ranks included', examples: [3] })
   ranks: number;
 
-  @ApiProperty({ description: 'Ranks developed this level', example: 1 })
+  @ApiProperty({ description: 'Ranks developed this level', examples: [1] })
   ranksDeveloped: number;
 
-  @ApiProperty({ description: 'Ranks granted by the culture at creation', example: 1 })
+  @ApiProperty({ description: 'Ranks granted by the culture at creation', examples: [1] })
   cultureRanks: number;
 
   @ApiProperty({
     type: [Number],
     required: false,
-    description: 'Culture entries (indexes) the culture ranks come from: two entries may grant the same language (spec 076)',
-    example: [3, 4],
+    description: 'Culture entries (indexes) the culture ranks come from: two entries may grant the same language',
+    examples: [[3, 4]],
   })
   cultureSources?: number[];
 
-  @ApiProperty({ description: 'Ranks granted by a talent such as Multilingual (workspace spec 076): they cost no points', example: 0 })
+  @ApiProperty({ description: 'Ranks granted by a talent such as Multilingual: they cost no points', examples: [0] })
   talentRanks: number;
 
-  @ApiProperty({ description: 'Development points spent on this skill in the current level, by pool', example: { normal: 4, bonus: 0 } })
+  @ApiProperty({ description: 'Development points spent on this skill in the current level, by pool', examples: [{ normal: 4, bonus: 0 }] })
   devPointsSpent: SkillDevPointsSpent;
 
-  @ApiProperty({ description: 'Stat bonus', example: 2 })
+  @ApiProperty({ description: 'Stat bonus', examples: [2] })
   statBonus: number;
 
-  @ApiProperty({ description: 'Racial bonus', example: 1 })
+  @ApiProperty({ description: 'Racial bonus', examples: [1] })
   racialBonus: number;
 
-  @ApiProperty({ description: 'Skill category of the core catalog (workspace spec 039)', required: false, example: 'gymnastic' })
+  @ApiProperty({ description: 'Skill category of the core catalog', required: false, examples: ['gymnastic'] })
   categoryId?: string;
 
-  @ApiProperty({ description: 'Development bonus', example: 2 })
+  @ApiProperty({ description: 'Development bonus', examples: [2] })
   developmentBonus: number;
 
-  @ApiProperty({ description: 'Professional bonus', example: 3 })
+  @ApiProperty({ description: 'Professional bonus', examples: [3] })
   professionalBonus: number;
 
-  @ApiProperty({ description: 'Custom bonus (armor penalties and manual adjustments)', example: 5 })
+  @ApiProperty({ description: 'Custom bonus (armor penalties and manual adjustments)', examples: [5] })
   customBonus: number;
 
-  @ApiProperty({ description: 'Bonus from talents and flaws', example: 10 })
+  @ApiProperty({ description: 'Bonus from talents and flaws', examples: [10] })
   traitBonus: number;
 
-  @ApiProperty({ description: 'Total bonus', example: 10 })
+  @ApiProperty({ description: 'Total bonus', examples: [10] })
   totalBonus: number;
 
-  @ApiProperty({ description: 'Imported without its entry in the core catalog (spec 024)', required: false, example: true })
+  @ApiProperty({ description: 'Imported without its entry in the core catalog', required: false, examples: [true] })
   missingReference?: boolean;
 
   @ApiProperty({
     type: [StyleAbilitySelectionDto],
     required: false,
-    description: 'Fighting style skills only (spec 032): ranks allocated to the abilities of the style',
+    description: 'Fighting style skills only: ranks allocated to the abilities of the style',
   })
   styleAbilities?: StyleAbilitySelectionDto[];
 
-  @ApiProperty({ required: false, description: 'Fighting style skills only (spec 032): ranks not allocated to abilities', example: 2 })
+  @ApiProperty({ required: false, description: 'Fighting style skills only: ranks not allocated to abilities', examples: [2] })
   styleFreeRanks?: number;
 
   @ApiProperty({
     required: false,
-    description: 'Fighting style skills only (spec 032): OB of the free ranks (+2 each, max +10)',
-    example: 4,
+    description: 'Fighting style skills only: OB of the free ranks (+2 each, max +10)',
+    examples: [4],
   })
   styleFreeRanksBonus?: number;
 
@@ -131,17 +131,17 @@ export class CharacterSkillDto {
 }
 
 export class CharacterSkillCreationDto {
-  @ApiProperty({ description: 'Skill identifier', example: 'animal-handling' })
+  @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   @IsString()
   @IsNotEmpty()
   skillId: string;
 
-  @ApiProperty({ type: String, description: 'Specialization', example: 'cats' })
+  @ApiProperty({ type: String, description: 'Specialization', examples: ['cats'] })
   @IsString()
   @IsOptional()
   specialization: string | null;
 
-  @ApiProperty({ description: 'Ranks', example: 3 })
+  @ApiProperty({ description: 'Ranks', examples: [3] })
   @IsNumber()
   ranks: number;
 

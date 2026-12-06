@@ -27,10 +27,10 @@ import {
 } from '../../../domain/value-objects/alchemy.vo.js';
 
 export class ScrModifierDto {
-  @ApiProperty({ example: 'ranks' })
+  @ApiProperty({ examples: ['ranks'] })
   key: string;
 
-  @ApiProperty({ example: 10 })
+  @ApiProperty({ examples: [10] })
   value: number;
 }
 
@@ -40,15 +40,15 @@ export class EnchantmentPlanSpellDto {
   @ApiProperty() level: number;
   @ApiProperty() listId: string;
   @ApiProperty() listCode: string;
-  @ApiProperty({ example: 'base-spell-list' }) listSkillId: string;
-  @ApiProperty({ nullable: true, example: 'alchemical' }) type: string | null;
+  @ApiProperty({ examples: ['base-spell-list'] }) listSkillId: string;
+  @ApiProperty({ nullable: true, examples: ['alchemical'] }) type: string | null;
   @ApiProperty({ enum: ENCHANTMENT_SCOPES }) scope: EnchantmentScope;
   @ApiProperty({ description: 'Working days it adds: level × scope, rounded up' }) days: number;
   @ApiProperty({ description: 'PP of each cast' }) pp: number;
   @ApiProperty({ description: 'Casts a day: the batch size when it is cast per unit' }) casts: number;
   @ApiProperty() perItem: boolean;
   @ApiProperty({ enum: ALCHEMY_FAILURE_TABLES }) failureTable: AlchemyFailureTable;
-  @ApiProperty({ type: Object, nullable: true, example: { kind: 'attack', value: 5 } }) effect: SpellAlchemyEffect | null;
+  @ApiProperty({ type: Object, nullable: true, examples: [{ kind: 'attack', value: 5 }] }) effect: SpellAlchemyEffect | null;
   @ApiProperty({ nullable: true }) target: string | null;
   @ApiProperty({ type: [ScrModifierDto] }) scrModifiers: ScrModifier[];
   @ApiProperty({ description: 'Sum of the SCR modifiers' }) scrBonus: number;
@@ -59,7 +59,7 @@ export class EnchantmentPlanDto {
   @ApiProperty({ type: [EnchantmentPlanSpellDto] }) spells: EnchantmentPlanSpell[];
   @ApiProperty() batchSize: number;
   @ApiProperty({ enum: POWER_LEVELS }) powerLevel: PowerLevel;
-  @ApiProperty({ example: 1 }) powerMultiplier: number;
+  @ApiProperty({ examples: [1] }) powerMultiplier: number;
   @ApiProperty({ description: 'Sum of the days of the spells' }) baseDays: number;
   @ApiProperty({ description: 'Days the material bonus takes off (down to half)' }) materialBonusReduction: number;
   @ApiProperty() workingDays: number;
@@ -71,7 +71,7 @@ export class EnchantmentPlanDto {
   @ApiProperty({ description: 'Materials × power multiplier: paid when the work starts' }) paidAtStart: number;
   @ApiProperty({ description: 'Base items plus the enchantment cost' }) marketValue: number;
   @ApiProperty() maxAlchemists: number;
-  @ApiProperty({ type: [String], example: ['pp-per-day-above-character-pp'] }) warnings: string[];
+  @ApiProperty({ type: [String], examples: [['pp-per-day-above-character-pp']] }) warnings: string[];
 
   static of(plan: EnchantmentPlan): EnchantmentPlanDto {
     return Object.assign(new EnchantmentPlanDto(), plan);
@@ -111,7 +111,7 @@ export class EnchantmentProjectDto {
   @ApiProperty() extraDays: number;
   @ApiProperty({ description: 'Gold of the extra costs' }) extraCost: number;
   @ApiProperty({ nullable: true }) notes: string | null;
-  @ApiProperty({ type: Object, nullable: true, example: { kind: 'character', id: 'character-001' } }) payer: ItemHolder | null;
+  @ApiProperty({ type: Object, nullable: true, examples: [{ kind: 'character', id: 'character-001' }] }) payer: ItemHolder | null;
   @ApiProperty({ description: 'Gold the payer gave' }) paid: number;
   @ApiProperty({ description: 'Gold given back on a cancel' }) refunded: number;
   @ApiProperty({ type: [String] }) ledgerEntryIds: string[];

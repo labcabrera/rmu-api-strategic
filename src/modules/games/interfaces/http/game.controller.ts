@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { GameDto, GameMembersDto, GamePageDto } from './dto/game.dto.js';
 import { GameAccess } from '../../application/services/game-access.service.js';
@@ -71,7 +71,7 @@ export class GameController {
   }
 
   @Get(':id/time-log')
-  @ApiOperation({ operationId: 'getGameTimeLog', summary: 'Time log of the campaign, newest first (spec 065)' })
+  @ApiOperation({ operationId: 'getGameTimeLog', summary: 'Time log of the campaign, newest first' })
   @ApiOkResponse({ type: GameTimeLogPageDto })
   @ApiErrors({ 404: 'Game not found' })
   async getTimeLog(@Param('id') id: string, @Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
@@ -119,7 +119,7 @@ export class GameController {
   }
 
   @Get(':id/members')
-  @ApiOperation({ operationId: 'getGameMembers', summary: 'Members of the game, and join requests for its masters (spec 071)' })
+  @ApiOperation({ operationId: 'getGameMembers', summary: 'Members of the game, and join requests for its masters' })
   @ApiOkResponse({ type: GameMembersDto })
   @ApiErrors({ 404: 'Game not found' })
   async getMembers(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<GameMembersView> {
@@ -127,7 +127,7 @@ export class GameController {
   }
 
   @Put(':id/members/:userId')
-  @ApiOperation({ operationId: 'setGameMember', summary: 'Add a friend of the owner to the game, or change their role (spec 071)' })
+  @ApiOperation({ operationId: 'setGameMember', summary: 'Add a friend of the owner to the game, or change their role' })
   @ApiOkResponse({ type: GameDto })
   @ApiErrors({ 404: 'Game not found', 400: 'Not a friend of the owner', 409: 'Member limit' })
   async setMember(
@@ -141,7 +141,7 @@ export class GameController {
   }
 
   @Delete(':id/members/:userId')
-  @ApiOperation({ operationId: 'removeGameMember', summary: 'Leave the game (me) or expel a member (spec 071)' })
+  @ApiOperation({ operationId: 'removeGameMember', summary: 'Leave the game (me) or expel a member' })
   @ApiOkResponse({ type: GameDto })
   @ApiErrors({ 404: 'Game or member not found' })
   async removeMember(@Param('id') id: string, @Param('userId') userId: string, @CurrentUser() user: AuthenticatedUser) {
@@ -150,7 +150,7 @@ export class GameController {
   }
 
   @Post(':id/join-requests')
-  @ApiOperation({ operationId: 'requestJoinGame', summary: 'Ask to join a public game (spec 071)' })
+  @ApiOperation({ operationId: 'requestJoinGame', summary: 'Ask to join a public game' })
   @ApiCreatedResponse({ type: GameDto })
   @ApiErrors({ 404: 'Game not found', 400: 'The game is not public', 409: 'Already a member, or request limit' })
   async requestJoin(@Param('id') id: string, @Body() dto: JoinGameDto, @CurrentUser() user: AuthenticatedUser) {
@@ -159,7 +159,7 @@ export class GameController {
   }
 
   @Post(':id/join-requests/:userId/approve')
-  @ApiOperation({ operationId: 'approveJoinRequest', summary: 'Approve a join request: the user joins as a player (spec 071)' })
+  @ApiOperation({ operationId: 'approveJoinRequest', summary: 'Approve a join request: the user joins as a player' })
   @ApiCreatedResponse({ type: GameDto })
   @ApiErrors({ 404: 'Game or request not found', 409: 'Member limit' })
   async approveJoin(@Param('id') id: string, @Param('userId') userId: string, @CurrentUser() user: AuthenticatedUser) {
@@ -168,7 +168,7 @@ export class GameController {
   }
 
   @Delete(':id/join-requests/:userId')
-  @ApiOperation({ operationId: 'removeJoinRequest', summary: 'Reject a join request, or take back the own one (me) (spec 071)' })
+  @ApiOperation({ operationId: 'removeJoinRequest', summary: 'Reject a join request, or take back the own one (me)' })
   @ApiOkResponse({ type: GameDto })
   @ApiErrors({ 404: 'Game not found' })
   async removeJoin(@Param('id') id: string, @Param('userId') userId: string, @CurrentUser() user: AuthenticatedUser) {
@@ -178,6 +178,7 @@ export class GameController {
 
   @Delete(':id')
   @HttpCode(204)
+  @ApiNoContentResponse({ description: 'The game is deleted' })
   @ApiOperation({ operationId: 'deleteGame', summary: 'Delete game by id' })
   @ApiErrors({ 404: 'Game not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {

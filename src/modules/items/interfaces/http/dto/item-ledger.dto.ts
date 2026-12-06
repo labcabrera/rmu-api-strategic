@@ -28,7 +28,7 @@ export class ItemLedgerEntryDto {
   @ApiProperty({ nullable: true })
   itemId: string | null;
 
-  @ApiProperty({ type: [String], description: 'Every item of the operation: filter the history of an item with itemIds==<id> (spec 041)' })
+  @ApiProperty({ type: [String], description: 'Every item of the operation: filter the history of an item with itemIds==<id>' })
   itemIds: string[];
 
   @ApiProperty({ nullable: true })
@@ -67,7 +67,7 @@ export class ItemLedgerEntryDto {
   @ApiProperty({ nullable: true })
   note: string | null;
 
-  @ApiProperty({ nullable: true, required: false, description: 'Data of the operation, like the file of an import (spec 024)' })
+  @ApiProperty({ nullable: true, required: false, description: 'Data of the operation, like the file of an import' })
   details?: Record<string, unknown> | null;
 
   @ApiProperty()
@@ -97,7 +97,7 @@ export class ItemOperationResultDto {
   })
   item: ItemDto | null;
 
-  @ApiProperty({ type: [ItemDto], required: false, description: 'A purchase of N items that do not stack: the N items (spec 041)' })
+  @ApiProperty({ type: [ItemDto], required: false, description: 'A purchase of N items that do not stack: the N items' })
   items?: ItemDto[];
 
   @ApiProperty({ type: ItemLedgerEntryDto })
@@ -113,16 +113,16 @@ export class ItemOperationResultDto {
 }
 
 export class EconomyRulesDto {
-  @ApiProperty({ example: 50 })
+  @ApiProperty({ examples: [50] })
   salePercent: number;
 
-  @ApiProperty({ example: 50 })
+  @ApiProperty({ examples: [50] })
   materialsPercent: number;
 
-  @ApiProperty({ example: { intact: 100, damaged: 50, broken: 10 } })
+  @ApiProperty({ examples: [{ intact: 100, damaged: 50, broken: 10 }] })
   conditionPercent: EconomyRules['conditionPercent'];
 
-  @ApiProperty({ example: 3, description: 'Commission of a jeweler buying gems and jewelry (workspace spec 062)' })
+  @ApiProperty({ examples: [3], description: 'Commission of a jeweler buying gems and jewelry' })
   jewelerPercent: number;
 
   static of(rules: EconomyRules): EconomyRulesDto {
@@ -143,10 +143,10 @@ export class PriceQuoteDto {
 }
 
 export class PurchaseOrderLineQuoteDto {
-  @ApiProperty({ example: 'longsword' })
+  @ApiProperty({ examples: ['longsword'] })
   itemTypeId: string;
 
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1] })
   amount: number;
 
   @ApiProperty()
@@ -163,7 +163,7 @@ export class PurchaseOrderQuoteDto {
   @ApiProperty({ required: false, description: 'The negotiation; a null pricePercent means no deal (buying fails with 422)' })
   trading?: TradingResult;
 
-  @ApiProperty({ example: 120.5 })
+  @ApiProperty({ examples: [120.5] })
   total: number;
 
   static of(quote: PurchaseOrderQuote): PurchaseOrderQuoteDto {

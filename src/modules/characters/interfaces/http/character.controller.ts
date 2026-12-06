@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Logger, Param, Patch, Post, Qu
 import { CharacterAccess } from '../../application/services/character-access.service.js';
 import type { EntityAccess } from '../../../factions/application/services/faction-access.service.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CharacterDto, CharacterPageDto } from './dto/character.dto.js';
 import { CreateCharacterDto } from './dto/create-character.dto.js';
@@ -97,6 +97,7 @@ export class CharacterController {
   @Delete(':id')
   @HttpCode(204)
   @ApiErrors()
+  @ApiNoContentResponse({ description: 'The character is deleted' })
   @ApiOperation({ operationId: 'deleteCharacter', summary: 'Delete character by id' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Deleting character ${id} for user ${user.id}`);
@@ -125,7 +126,7 @@ export class CharacterController {
   @HttpCode(200)
   @ApiOperation({
     operationId: 'recalculateCharacter',
-    summary: 'Run the character processor again and store the sheet (admin only, workspace spec 077)',
+    summary: 'Run the character processor again and store the sheet (admin only)',
   })
   @ApiOkResponse({ type: CharacterDto, description: 'Success' })
   @ApiErrors({ 403: 'Not an admin', 404: 'Character not found' })

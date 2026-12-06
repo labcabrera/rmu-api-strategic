@@ -3,13 +3,13 @@ import { IsNotEmpty, IsString, MaxLength } from 'class-validator';
 import { AddStyleAbilityCommand } from '../../../application/cqrs/commands/add-style-ability.command.js';
 
 export class AddStyleAbilityDto {
-  @ApiProperty({ description: 'Fighting style: the specialization of the skill', example: 'fencing' })
+  @ApiProperty({ description: 'Fighting style: the specialization of the skill', examples: ['fencing'] })
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   specialization: string;
 
-  @ApiProperty({ description: 'Ability of the style', example: 'off-hand-dagger' })
+  @ApiProperty({ description: 'Ability of the style', examples: ['off-hand-dagger'] })
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)

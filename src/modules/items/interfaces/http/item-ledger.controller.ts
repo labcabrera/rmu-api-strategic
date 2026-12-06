@@ -24,7 +24,7 @@ export class ItemLedgerController {
   @Get('item-ledger')
   @ApiOperation({
     operationId: 'findItemLedger',
-    summary: 'Operations on items and gold, newest first (spec 023)',
+    summary: 'Operations on items and gold, newest first',
     description: 'RSQL on itemId, holderIds (a character or faction), gameId or kind.',
   })
   @ApiOkResponse({ type: ItemLedgerPageDto })
@@ -42,7 +42,7 @@ export class ItemLedgerController {
   }
 
   @Get('economy-rules')
-  @ApiOperation({ operationId: 'getEconomyRules', summary: 'House rules of sales and crafting materials (spec 023)' })
+  @ApiOperation({ operationId: 'getEconomyRules', summary: 'House rules of sales and crafting materials' })
   @ApiOkResponse({ type: EconomyRulesDto })
   economyRules() {
     return EconomyRulesDto.of(this.rules.rules());

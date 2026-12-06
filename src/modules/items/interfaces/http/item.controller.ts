@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { Page } from '../../../shared/application/pagination/page.js';
 import { CatalogPagedQueryDto } from '../../../shared/interfaces/http/dto/paged-rsql-query.js';
@@ -52,7 +52,7 @@ export class ItemController {
   ) {}
 
   @Post('purchases')
-  @ApiOperation({ operationId: 'purchaseItem', summary: 'Buy items of a catalog type for a character or a faction (spec 023)' })
+  @ApiOperation({ operationId: 'purchaseItem', summary: 'Buy items of a catalog type for a character or a faction' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 400: 'Invalid data or not enough gold', 403: 'Not allowed to spend that gold' })
   async purchase(@Body() dto: PurchaseItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -62,7 +62,7 @@ export class ItemController {
   @Post('purchase-orders')
   @ApiOperation({
     operationId: 'purchaseOrder',
-    summary: 'Buy several item types at once, with the same market conditions and Trading (spec 048)',
+    summary: 'Buy several item types at once, with the same market conditions and Trading',
   })
   @ApiCreatedResponse({ type: PurchaseOrderResultDto })
   @ApiErrors({
@@ -79,7 +79,7 @@ export class ItemController {
 
   @Post('purchase-orders/quote')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'quotePurchaseOrder', summary: 'Prices of a purchase order, without making it (spec 048)' })
+  @ApiOperation({ operationId: 'quotePurchaseOrder', summary: 'Prices of a purchase order, without making it' })
   @ApiOkResponse({ type: PurchaseOrderQuoteDto })
   @ApiErrors({ 400: 'Invalid data' })
   async quotePurchaseOrder(@Body() dto: QuotePurchaseOrderDto, @CurrentUser() user: AuthenticatedUser): Promise<PurchaseOrderQuoteDto> {
@@ -90,7 +90,7 @@ export class ItemController {
   }
 
   @Post('crafts')
-  @ApiOperation({ operationId: 'craftItem', summary: 'A craftsman makes an item of a catalog type (spec 023)' })
+  @ApiOperation({ operationId: 'craftItem', summary: 'A craftsman makes an item of a catalog type' })
   @ApiCreatedResponse({ type: ItemOperationResultDto, description: 'The item is null when the maneuver failed' })
   @ApiErrors({ 400: 'Invalid data or not enough gold', 403: 'Not allowed' })
   async craft(@Body() dto: CraftItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -101,7 +101,7 @@ export class ItemController {
   @HttpCode(200)
   @ApiOperation({
     operationId: 'quoteCraft',
-    summary: 'Cost, maneuver modifiers, hours and quality of a craft, without making it (workspace spec 043)',
+    summary: 'Cost, maneuver modifiers, hours and quality of a craft, without making it',
   })
   @ApiOkResponse({ description: 'The crafting plan', type: Object })
   @ApiErrors({ 400: 'Invalid data, material or quality' })
@@ -111,7 +111,7 @@ export class ItemController {
 
   @Post('price-quotes')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'quoteItemPrice', summary: 'Price of a purchase or a sale, without making it (spec 023)' })
+  @ApiOperation({ operationId: 'quoteItemPrice', summary: 'Price of a purchase or a sale, without making it' })
   @ApiOkResponse({ type: PriceQuoteDto })
   @ApiErrors({ 400: 'Invalid data' })
   async quote(@Body() dto: QuotePriceDto, @CurrentUser() user: AuthenticatedUser) {
@@ -122,7 +122,7 @@ export class ItemController {
   }
 
   @Post(':id/sale')
-  @ApiOperation({ operationId: 'sellItem', summary: 'Sell an item or units of a stack: its holder gets the gold (spec 023)' })
+  @ApiOperation({ operationId: 'sellItem', summary: 'Sell an item or units of a stack: its holder gets the gold' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 404: 'Item not found', 400: 'Invalid data' })
   async sell(@Param('id') id: string, @Body() dto: SellItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -130,7 +130,7 @@ export class ItemController {
   }
 
   @Post(':id/transfer')
-  @ApiOperation({ operationId: 'transferItem', summary: 'Give an item or units of a stack to another holder of the game (spec 023)' })
+  @ApiOperation({ operationId: 'transferItem', summary: 'Give an item or units of a stack to another holder of the game' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 404: 'Item not found', 400: 'Invalid data', 403: 'Not allowed' })
   async transfer(@Param('id') id: string, @Body() dto: TransferItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -138,7 +138,7 @@ export class ItemController {
   }
 
   @Post(':id/repairs')
-  @ApiOperation({ operationId: 'repairItem', summary: 'Repair a damaged or broken item (§6.2, spec 023)' })
+  @ApiOperation({ operationId: 'repairItem', summary: 'Repair a damaged or broken item (§6.2)' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 404: 'Item not found', 400: 'Not damaged, unrepairable or invalid data' })
   async repair(@Param('id') id: string, @Body() dto: RepairItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -146,7 +146,7 @@ export class ItemController {
   }
 
   @Post(':id/discard')
-  @ApiOperation({ operationId: 'discardItem', summary: 'Throw away an item or units of a stack, with a ledger entry (spec 023)' })
+  @ApiOperation({ operationId: 'discardItem', summary: 'Throw away an item or units of a stack, with a ledger entry' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 404: 'Item not found', 400: 'Invalid data' })
   async discard(@Param('id') id: string, @Body() dto: DiscardItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -154,7 +154,7 @@ export class ItemController {
   }
 
   @Post(':id/coating')
-  @ApiOperation({ operationId: 'coatItem', summary: 'Coat a weapon with a dose of a poison of its holder (spec 042)' })
+  @ApiOperation({ operationId: 'coatItem', summary: 'Coat a weapon with a dose of a poison of its holder' })
   @ApiCreatedResponse({ type: ItemOperationResultDto })
   @ApiErrors({ 404: 'Item not found', 400: 'Not a weapon, not a coating poison or another holder' })
   async coat(@Param('id') id: string, @Body() dto: CoatItemDto, @CurrentUser() user: AuthenticatedUser) {
@@ -162,7 +162,7 @@ export class ItemController {
   }
 
   @Delete(':id/coating')
-  @ApiOperation({ operationId: 'removeCoating', summary: 'Remove the poison of a weapon (spec 042)' })
+  @ApiOperation({ operationId: 'removeCoating', summary: 'Remove the poison of a weapon' })
   @ApiOkResponse({ type: ItemDto })
   @ApiErrors({ 404: 'Item not found' })
   async removeCoating(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
@@ -226,7 +226,8 @@ export class ItemController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteGame', summary: 'Delete game by id' })
+  @ApiNoContentResponse({ description: 'The item is deleted' })
+  @ApiOperation({ operationId: 'deleteItem', summary: 'Delete item by id' })
   @ApiErrors({ 404: 'Game not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;

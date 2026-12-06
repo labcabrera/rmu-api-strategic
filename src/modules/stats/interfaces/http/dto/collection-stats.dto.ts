@@ -1,15 +1,15 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class MonthCountDto {
-  @ApiProperty({ description: 'Month, YYYY-MM in UTC', example: '2026-10' })
+  @ApiProperty({ description: 'Month, YYYY-MM in UTC', examples: ['2026-10'] })
   month: string;
 
-  @ApiProperty({ description: 'Documents created that month', example: 3 })
+  @ApiProperty({ description: 'Documents created that month', examples: [3] })
   count: number;
 }
 
 export class CollectionStatsDto {
-  @ApiProperty({ description: 'Documents in the collection', example: 12 })
+  @ApiProperty({ description: 'Documents in the collection', examples: [12] })
   total: number;
 
   @ApiPropertyOptional({ description: 'Documents by status', type: 'object', additionalProperties: { type: 'number' } })

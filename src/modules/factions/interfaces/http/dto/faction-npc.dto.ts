@@ -4,19 +4,19 @@ import { FACTION_NPC_MAX_COUNT, FACTION_NPC_MIN_COUNT, type FactionNpc } from '.
 
 /** An NPC of the faction (workspace spec 055). */
 export class FactionNpcDto {
-  @ApiProperty({ description: 'Id of the entry (uuid)', example: '0b5e5b8e-4c1f-4f3e-9d47-2f3f4a1b2c3d' })
+  @ApiProperty({ description: 'Id of the entry (uuid)', examples: ['0b5e5b8e-4c1f-4f3e-9d47-2f3f4a1b2c3d'] })
   id: string;
 
-  @ApiProperty({ description: 'Id of the NPC in rmu-api-npcs', example: 'wolf' })
+  @ApiProperty({ description: 'Id of the NPC in rmu-api-npcs', examples: ['wolf'] })
   npcId: string;
 
-  @ApiProperty({ description: 'Alias of the NPC in the campaign', example: 'Gate guards' })
+  @ApiProperty({ description: 'Alias of the NPC in the campaign', examples: ['Gate guards'] })
   name: string;
 
-  @ApiProperty({ description: 'Number of specimens', minimum: FACTION_NPC_MIN_COUNT, maximum: FACTION_NPC_MAX_COUNT, example: 2 })
+  @ApiProperty({ description: 'Number of specimens', minimum: FACTION_NPC_MIN_COUNT, maximum: FACTION_NPC_MAX_COUNT, examples: [2] })
   count: number;
 
-  @ApiProperty({ type: String, nullable: true, description: 'Notes', example: null })
+  @ApiProperty({ type: String, nullable: true, description: 'Notes', examples: [null] })
   notes: string | null;
 
   static fromEntity(npc: FactionNpc): FactionNpcDto {
@@ -37,7 +37,7 @@ export class FactionNpcInputDto {
   @IsOptional()
   id?: string;
 
-  @ApiProperty({ description: 'Id of the NPC in rmu-api-npcs', example: 'wolf' })
+  @ApiProperty({ description: 'Id of the NPC in rmu-api-npcs', examples: ['wolf'] })
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
@@ -49,7 +49,7 @@ export class FactionNpcInputDto {
   @IsOptional()
   name?: string | null;
 
-  @ApiProperty({ description: 'Number of specimens', minimum: FACTION_NPC_MIN_COUNT, maximum: FACTION_NPC_MAX_COUNT, example: 2 })
+  @ApiProperty({ description: 'Number of specimens', minimum: FACTION_NPC_MIN_COUNT, maximum: FACTION_NPC_MAX_COUNT, examples: [2] })
   @IsInt()
   @Min(FACTION_NPC_MIN_COUNT)
   @Max(FACTION_NPC_MAX_COUNT)

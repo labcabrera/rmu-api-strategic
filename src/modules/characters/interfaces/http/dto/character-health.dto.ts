@@ -59,7 +59,7 @@ import {
 } from '../../../domain/value-objects/temporary-modifier.vo.js';
 
 export class InjurySourceDto {
-  @ApiProperty({ type: String, enum: INJURY_SOURCE_KINDS, example: 'critical' })
+  @ApiProperty({ type: String, enum: INJURY_SOURCE_KINDS, examples: ['critical'] })
   kind: InjurySourceKind;
   @ApiPropertyOptional()
   tacticalGameId?: string;
@@ -73,7 +73,7 @@ export class InjurySourceDto {
   attackerId?: string;
   @ApiPropertyOptional()
   attackerName?: string;
-  @ApiPropertyOptional({ example: 'S-C-91' })
+  @ApiPropertyOptional({ examples: ['S-C-91'] })
   criticalKey?: string;
 }
 
@@ -119,19 +119,19 @@ export class InjuryTreatmentDto {
   context: TreatmentContext;
   @ApiPropertyOptional()
   tacticalGameId?: string;
-  @ApiPropertyOptional({ description: 'Heat critical severity of a cauterization, for the game master', example: 'A' })
+  @ApiPropertyOptional({ description: 'Heat critical severity of a cauterization, for the game master', examples: ['A'] })
   heatCritical?: string;
-  @ApiPropertyOptional({ description: 'Herb used and its Medicine and recovery bonuses (workspace spec 062)', type: Object })
+  @ApiPropertyOptional({ description: 'Herb used and its Medicine and recovery bonuses', type: Object })
   herb?: TreatmentHerb;
-  @ApiPropertyOptional({ description: "Spec 068: e.g. 'completed-after-combat'" })
+  @ApiPropertyOptional({ description: "E.g. 'completed-after-combat'" })
   note?: string;
-  @ApiPropertyOptional({ type: String, enum: CAST_SUPPORTS, description: 'Spec 068: what holds up a cast leg' })
+  @ApiPropertyOptional({ type: String, enum: CAST_SUPPORTS, description: 'What holds up a cast leg' })
   castSupport?: CastSupport;
-  @ApiPropertyOptional({ description: 'Spec 068: recovery modifier of a salve chosen by the game master' })
+  @ApiPropertyOptional({ description: 'Recovery modifier of a salve chosen by the game master' })
   salveModifier?: number;
-  @ApiPropertyOptional({ description: 'Spec 068: d10 of hits of the heat of a cauterization (Table 13-1c)' })
+  @ApiPropertyOptional({ description: 'D10 of hits of the heat of a cauterization (Table 13-1c)' })
   heatHitsDice?: number;
-  @ApiPropertyOptional({ description: 'Spec 068: the unmodified roll of a cauterization was its unusual event' })
+  @ApiPropertyOptional({ description: 'The unmodified roll of a cauterization was its unusual event' })
   unusualEvent?: boolean;
 }
 
@@ -141,7 +141,7 @@ export class InjuryLimitsDto {
   pace?: Pace | null;
   @ApiPropertyOptional({ description: 'The limb cannot be used' })
   limbUnusable?: boolean;
-  @ApiPropertyOptional({ type: Number, nullable: true, description: 'Factor of the maneuver penalty of the injury', example: 0.5 })
+  @ApiPropertyOptional({ type: Number, nullable: true, description: 'Factor of the maneuver penalty of the injury', examples: [0.5] })
   maneuverPenaltyFactor?: number | null;
 }
 
@@ -175,7 +175,7 @@ export class LostLimbDto {
   at: string;
   @ApiPropertyOptional({ type: String, enum: LOST_LIMB_CAUSES })
   cause?: LostLimbCause;
-  @ApiPropertyOptional({ description: 'Day of the campaign (spec 065)' })
+  @ApiPropertyOptional({ description: 'Day of the campaign' })
   gameDay?: number;
   @ApiPropertyOptional()
   tacticalGameId?: string;
@@ -193,7 +193,7 @@ export class TemporaryModifierDto {
   id: string;
   @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_KINDS })
   kind: TemporaryModifierKind;
-  @ApiProperty({ example: 5 })
+  @ApiProperty({ examples: [5] })
   value: number;
   @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_SOURCES })
   source: TemporaryModifierSource;
@@ -216,7 +216,7 @@ export class InjuryRecoveryDto {
   roll: number;
   @ApiProperty()
   modifiers: number;
-  @ApiPropertyOptional({ description: 'The modifiers entry by entry, with their rules (workspace spec 052)', type: [Object] })
+  @ApiPropertyOptional({ description: 'The modifiers entry by entry, with their rules', type: [Object] })
   breakdown?: RollModifier[];
   @ApiPropertyOptional({ description: 'Where the days come from: table column and multipliers', type: Object })
   days?: RuleParams;
@@ -256,9 +256,9 @@ export class InjuryDto {
   location?: BodyLocation;
   @ApiPropertyOptional({ type: String, enum: BODY_SIDES })
   side?: BodySide;
-  @ApiProperty({ example: -20 })
+  @ApiProperty({ examples: [-20] })
   penalty: number;
-  @ApiProperty({ example: -30 })
+  @ApiProperty({ examples: [-30] })
   initialPenalty: number;
   @ApiPropertyOptional()
   bleeding?: number;
@@ -276,7 +276,7 @@ export class InjuryDto {
   recovery?: InjuryRecoveryDto;
   @ApiPropertyOptional({ type: InjuryPermanentDto })
   permanent?: InjuryPermanentDto;
-  @ApiPropertyOptional({ type: Object, description: 'A poisoning (workspace spec 042): stages, RR and antidotes' })
+  @ApiPropertyOptional({ type: Object, description: 'A poisoning: stages, RR and antidotes' })
   poison?: InjuryPoison;
   @ApiProperty({ type: String, enum: INJURY_STATUSES })
   status: InjuryStatus;
@@ -286,15 +286,15 @@ export class InjuryDto {
   updatedAt?: string;
   @ApiPropertyOptional()
   healedAt?: string;
-  @ApiPropertyOptional({ description: 'Day of the campaign when it was received (spec 065)' })
+  @ApiPropertyOptional({ description: 'Day of the campaign when it was received' })
   gameDay?: number;
-  @ApiPropertyOptional({ type: InjuryLimitsDto, nullable: true, description: 'Limits of a splint or a cast (spec 068)' })
+  @ApiPropertyOptional({ type: InjuryLimitsDto, nullable: true, description: 'Limits of a splint or a cast' })
   limits?: InjuryLimitsDto | null;
-  @ApiPropertyOptional({ type: String, enum: INJURY_REOPEN_ON, nullable: true, description: 'What reopens the wound (spec 068)' })
+  @ApiPropertyOptional({ type: String, enum: INJURY_REOPEN_ON, nullable: true, description: 'What reopens the wound' })
   reopenOn?: InjuryReopenOn | null;
-  @ApiPropertyOptional({ type: InjuryTourniquetDto, nullable: true, description: 'Tourniquet on the wound (spec 068)' })
+  @ApiPropertyOptional({ type: InjuryTourniquetDto, nullable: true, description: 'Tourniquet on the wound' })
   tourniquet?: InjuryTourniquetDto | null;
-  @ApiPropertyOptional({ type: InjuryStrenuousFailureDto, nullable: true, description: 'Failed strenuous activity (spec 079)' })
+  @ApiPropertyOptional({ type: InjuryStrenuousFailureDto, nullable: true, description: 'Failed strenuous activity' })
   strenuousFailure?: InjuryStrenuousFailureDto | null;
 
   static fromEntity(entity: Injury): InjuryDto {
@@ -315,7 +315,7 @@ export class CharacterConditionDto {
   createdAt: string;
   @ApiPropertyOptional()
   resolvedAt?: string;
-  @ApiPropertyOptional({ description: 'Day of the campaign when it began: the day of a death (spec 079)' })
+  @ApiPropertyOptional({ description: 'Day of the campaign when it began: the day of a death' })
   gameDay?: number;
 
   static fromEntity(entity: CharacterCondition): CharacterConditionDto {
@@ -324,11 +324,11 @@ export class CharacterConditionDto {
 }
 
 export class HealthSummaryDto {
-  @ApiProperty({ description: 'Sum of the active, recovering and permanent injury penalties', example: -25 })
+  @ApiProperty({ description: 'Sum of the active, recovering and permanent injury penalties', examples: [-25] })
   injuryPenalty: number;
-  @ApiProperty({ description: 'Active or recovering injuries', example: 2 })
+  @ApiProperty({ description: 'Active or recovering injuries', examples: [2] })
   activeInjuries: number;
-  @ApiProperty({ description: 'Hits per round of the injuries that are not healed', example: 0 })
+  @ApiProperty({ description: 'Hits per round of the injuries that are not healed', examples: [0] })
   bleeding: number;
 
   static fromEntity(entity: HealthSummary): HealthSummaryDto {
@@ -352,7 +352,7 @@ export class HealingLogEntryDto {
   tacticalGameId?: string;
   @ApiPropertyOptional()
   healerName?: string;
-  @ApiPropertyOptional({ description: 'Day of the campaign when it happened (spec 065)' })
+  @ApiPropertyOptional({ description: 'Day of the campaign when it happened' })
   gameDay?: number;
   @ApiProperty({ type: Object, description: 'Data to render with i18n' })
   summary: Record<string, unknown>;

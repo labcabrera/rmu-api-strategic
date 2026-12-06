@@ -11,17 +11,17 @@ import type { StatKey } from '../../../domain/value-objects/character-stat.vo.js
 import { CreateCharacterCultureDto } from './create-character-culture.dto.js';
 
 export class CreateCharacterDto {
-  @ApiProperty({ description: 'Character name', example: 'Sauron' })
+  @ApiProperty({ description: 'Character name', examples: ['Sauron'] })
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Game identifier', example: 'game-01' })
+  @ApiProperty({ description: 'Game identifier', examples: ['game-01'] })
   @IsString()
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ description: 'Faction identifier', example: 'faction-01' })
+  @ApiProperty({ description: 'Faction identifier', examples: ['faction-01'] })
   @IsString()
   @IsNotEmpty()
   factionId: string;
@@ -37,7 +37,7 @@ export class CreateCharacterDto {
   @IsObject()
   statistics: Record<StatKey, CharacterStatCreationDto>;
 
-  @ApiProperty({ description: 'Character level', example: 1 })
+  @ApiProperty({ description: 'Character level', examples: [1] })
   @IsNumber()
   level: number;
 
@@ -57,7 +57,7 @@ export class CreateCharacterDto {
   @IsObject()
   roleplay: CharacterRoleplayInfoDto;
 
-  @ApiProperty({ description: 'Character image URL', example: 'https://example.com/images/character.png' })
+  @ApiProperty({ description: 'Character image URL', examples: ['https://example.com/images/character.png'] })
   @IsString()
   @IsOptional()
   imageUrl?: string;

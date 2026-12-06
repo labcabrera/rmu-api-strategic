@@ -40,7 +40,7 @@ export class CharacterMagicController {
   @Get(':id/spellcasting')
   @ApiOperation({
     operationId: 'findCharacterSpellcasting',
-    summary: 'Known spells plus realms, realm stat bonus, level and power points: what a Spellcasting Roll needs (spec 030)',
+    summary: 'Known spells plus realms, realm stat bonus, level and power points: what a Spellcasting Roll needs',
   })
   @ApiOkResponse({ type: CharacterSpellcastingDto })
   async findSpellcasting(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<CharacterSpellcastingDto> {

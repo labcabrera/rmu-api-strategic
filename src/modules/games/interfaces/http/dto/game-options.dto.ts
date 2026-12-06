@@ -12,24 +12,24 @@ import {
 } from '../../../domain/value-objects/game-options.vo.js';
 
 export class GameOptionsDto {
-  @ApiProperty({ description: 'Experience multiplier', type: Number, default: 1.0, example: 1.0 })
+  @ApiProperty({ description: 'Experience multiplier', type: Number, default: 1.0, examples: [1.0] })
   @IsNumber()
   experienceMultiplier: number;
 
-  @ApiProperty({ description: 'Fatigue multiplier', type: Number, default: 1.0, example: 1.0 })
+  @ApiProperty({ description: 'Fatigue multiplier', type: Number, default: 1.0, examples: [1.0] })
   @IsNumber()
   fatigueMultiplier: number;
 
-  @ApiProperty({ description: 'Board scale multiplier', type: Number, default: 1.0, example: 1.0 })
+  @ApiProperty({ description: 'Board scale multiplier', type: Number, default: 1.0, examples: [1.0] })
   @IsNumber()
   boardScaleMultiplier: number;
 
-  @ApiProperty({ description: 'Game letality (custom bonus to all attacks)', type: Number, default: 0, example: 0 })
+  @ApiProperty({ description: 'Game letality (custom bonus to all attacks)', type: Number, default: 0, examples: [0] })
   @IsNumber()
   letality: number;
 
   @ApiProperty({
-    description: 'Intense training (workspace spec 076): one skill per level may take more than two ranks, all of them at the second cost',
+    description: 'Intense training: one skill per level may take more than two ranks, all of them at the second cost',
     type: Boolean,
     required: false,
     default: false,
@@ -39,7 +39,7 @@ export class GameOptionsDto {
   intenseTraining?: boolean;
 
   @ApiPropertyOptional({
-    description: 'Deprecated alias of intenseTraining (workspace spec 076): accepted on input, never returned',
+    description: 'Deprecated alias of intenseTraining: accepted on input, never returned',
     type: Boolean,
     deprecated: true,
   })
@@ -48,7 +48,7 @@ export class GameOptionsDto {
   allowThirdRank?: boolean;
 
   @ApiProperty({
-    description: 'The game master allows keeping unspent development points for the next level (workspace spec 076)',
+    description: 'The game master allows keeping unspent development points for the next level',
     type: Boolean,
     required: false,
     default: false,
@@ -96,7 +96,7 @@ export class GameOptionsDto {
 
   @ApiProperty({
     description:
-      'Optional purchase rules of talents and flaws (workspace spec 077): prerequisites per tier, flaws that hinder, linked flaws and one loose flaw up to -20',
+      'Optional purchase rules of talents and flaws: prerequisites per tier, flaws that hinder, linked flaws and one loose flaw up to -20',
     type: Boolean,
     required: false,
     default: false,
@@ -108,7 +108,7 @@ export class GameOptionsDto {
   @ApiProperty({
     type: String,
     description:
-      "Starting wealth of the new characters (workspace spec 079, Core Law table 6-0b): 'none' (default) or a wealth category; the character gets its silver pieces per level as gold coins",
+      "Starting wealth of the new characters (Core Law table 6-0b): 'none' (default) or a wealth category; the character gets its silver pieces per level as gold coins",
     enum: STARTING_WEALTHS,
     required: false,
     default: 'none',

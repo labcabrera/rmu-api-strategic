@@ -3,7 +3,7 @@ import { ItemWeaponMode } from '../../../domain/value-objects/item-weapon-mode.v
 import { ItemWeaponRangeDto } from './item-weapon-range.dto.js';
 
 export class ItemWeaponModeDto {
-  @ApiProperty({ description: 'Item identifier', type: String, required: true, example: 'item-001' })
+  @ApiProperty({ description: 'Item identifier', type: String, required: true, examples: ['item-001'] })
   type: string;
 
   attackTypes: string[];
@@ -12,7 +12,7 @@ export class ItemWeaponModeDto {
   sizeAdjustment: number;
   ranges: ItemWeaponRangeDto[] | null;
 
-  @ApiProperty({ description: 'OB modifier of the mode, such as an improvised weapon penalty (spec 041)', required: false })
+  @ApiProperty({ description: 'OB modifier of the mode, such as an improvised weapon penalty', required: false })
   obModifier?: number;
 
   static fromEntity(entity: ItemWeaponMode): ItemWeaponModeDto {

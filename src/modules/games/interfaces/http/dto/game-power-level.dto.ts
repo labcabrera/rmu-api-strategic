@@ -78,7 +78,7 @@ export class GamePowerLevelDto {
   knackBonus?: number;
 
   @ApiProperty({
-    description: 'Power level preset the values came from (Core Law table 12-1, workspace spec 079); informative, the values stay editable',
+    description: 'Power level preset the values came from (Core Law table 12-1); informative, the values stay editable',
     enum: GAME_POWER_LEVEL_PRESETS,
     required: false,
     nullable: true,
@@ -88,7 +88,7 @@ export class GamePowerLevelDto {
   preset?: GamePowerLevelPreset | null;
 
   @ApiProperty({
-    description: 'Percent of the power points recovered every rest period of 2 hours (workspace spec 079); 10 by default',
+    description: 'Percent of the power points recovered every rest period of 2 hours; 10 by default',
     type: Number,
     required: false,
     default: 10,

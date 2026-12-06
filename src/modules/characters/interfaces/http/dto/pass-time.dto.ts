@@ -13,27 +13,27 @@ export class PassTimeCharacterDto {
   @IsString()
   characterId: string;
 
-  @ApiProperty({ enum: PASS_TIME_ACTIVITIES, description: 'full-rest, rest (default), active (travel or work, spec 079) or excluded' })
+  @ApiProperty({ enum: PASS_TIME_ACTIVITIES, description: 'full-rest, rest (default), active (travel or work) or excluded' })
   @IsIn(PASS_TIME_ACTIVITIES)
   activity: PassTimeActivity;
 }
 
 export class PassTimeDto {
-  @ApiProperty({ minimum: 0, maximum: MAX_PASS_DAYS, example: 1 })
+  @ApiProperty({ minimum: 0, maximum: MAX_PASS_DAYS, examples: [1] })
   @Type(() => Number)
   @IsInt()
   @Min(0)
   @Max(MAX_PASS_DAYS)
   days: number;
 
-  @ApiProperty({ minimum: 0, maximum: 23, example: 8 })
+  @ApiProperty({ minimum: 0, maximum: 23, examples: [8] })
   @Type(() => Number)
   @IsInt()
   @Min(0)
   @Max(23)
   hours: number;
 
-  @ApiPropertyOptional({ maxLength: 500, example: 'Journey to Bree' })
+  @ApiPropertyOptional({ maxLength: 500, examples: ['Journey to Bree'] })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -51,7 +51,7 @@ export class PassTimeDto {
   @IsOptional()
   dryRun?: boolean;
 
-  @ApiProperty({ description: 'Version of the game the client read: a different stored version is a 409', example: 3 })
+  @ApiProperty({ description: 'Version of the game the client read: a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)

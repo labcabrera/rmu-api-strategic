@@ -13,7 +13,7 @@ export class GroupXpDto {
     description: 'Experience each character gets (the whole amount, not a share)',
     minimum: 1,
     maximum: MAX_GROUP_XP,
-    example: 500,
+    examples: [500],
   })
   @Type(() => Number)
   @IsInt()

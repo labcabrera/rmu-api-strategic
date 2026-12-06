@@ -8,25 +8,25 @@ import {
 
 /** A chapter in the listing: everything but its content (workspace spec 102, decision 8). */
 export class ChronicleChapterSummaryDto {
-  @ApiProperty({ example: '0b6f8a52-3c9e-4f0e-9a51-2a1d4e7f9c10' })
+  @ApiProperty({ examples: ['0b6f8a52-3c9e-4f0e-9a51-2a1d4e7f9c10'] })
   id: string;
 
-  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', example: 0 })
+  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
 
   @ApiProperty({ description: 'Strategic game' })
   gameId: string;
 
-  @ApiProperty({ maxLength: 200, example: 'The ford of the river' })
+  @ApiProperty({ maxLength: 200, examples: ['The ford of the river'] })
   title: string;
 
   @ApiProperty({ enum: CHRONICLE_CHAPTER_VISIBILITIES, description: 'public: members of the game; master: owner and masters only' })
   visibility: ChronicleChapterVisibility;
 
-  @ApiProperty({ description: 'Position in the chronicle; the listing is sorted by it (gaps are possible)', example: 0 })
+  @ApiProperty({ description: 'Position in the chronicle; the listing is sorted by it (gaps are possible)', examples: [0] })
   order: number;
 
-  @ApiProperty({ type: Number, nullable: true, description: 'Day of the campaign calendar (currentDay, 1 or more)', example: 12 })
+  @ApiProperty({ type: Number, nullable: true, description: 'Day of the campaign calendar (currentDay, 1 or more)', examples: [12] })
   campaignDate: number | null;
 
   @ApiProperty({ description: 'User who created it' })

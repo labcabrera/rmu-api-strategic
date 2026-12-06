@@ -5,7 +5,7 @@ import { TransferGoldCommand } from '../../../application/cqrs/commands/transfer
 export class TransferGoldDto {
   @ApiProperty({
     description: 'Transfer amount. If positive, the gold will be transferred to the character.',
-    example: 10,
+    examples: [10],
   })
   @IsNumber()
   amount: number;

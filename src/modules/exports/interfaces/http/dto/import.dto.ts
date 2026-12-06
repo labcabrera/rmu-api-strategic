@@ -5,7 +5,7 @@ import type { ImportPreview, ImportResult } from '../../../application/services/
 import { toStrictBoolean } from '../../../../shared/interfaces/http/dto/strict-boolean.js';
 
 export class ImportQueryDto {
-  @ApiPropertyOptional({ description: 'Returns the preview without writing anything', type: Boolean, example: true })
+  @ApiPropertyOptional({ description: 'Returns the preview without writing anything', type: Boolean, examples: [true] })
   @IsBoolean()
   @IsOptional()
   @Transform(toStrictBoolean)
@@ -13,7 +13,7 @@ export class ImportQueryDto {
 }
 
 export class CharacterImportQueryDto extends ImportQueryDto {
-  @ApiPropertyOptional({ description: 'The character to take from a faction file', example: 'c2' })
+  @ApiPropertyOptional({ description: 'The character to take from a faction file', examples: ['c2'] })
   @IsString()
   @IsOptional()
   @Matches(/^c[1-9][0-9]{0,5}$/)
@@ -21,58 +21,58 @@ export class CharacterImportQueryDto extends ImportQueryDto {
 }
 
 export class ImportIssueDto {
-  @ApiProperty({ description: 'Stable code for the translations', example: 'export-missing-reference' })
+  @ApiProperty({ description: 'Stable code for the translations', examples: ['export-missing-reference'] })
   code: string;
 
-  @ApiProperty({ example: 'The race race-001 does not exist here' })
+  @ApiProperty({ examples: ['The race race-001 does not exist here'] })
   message: string;
 
-  @ApiPropertyOptional({ description: 'JSON path in the file', example: 'data.character.info.raceId' })
+  @ApiPropertyOptional({ description: 'JSON path in the file', examples: ['data.character.info.raceId'] })
   path?: string;
 
-  @ApiPropertyOptional({ example: 'race' })
+  @ApiPropertyOptional({ examples: ['race'] })
   kind?: string;
 
-  @ApiPropertyOptional({ example: 'race-001' })
+  @ApiPropertyOptional({ examples: ['race-001'] })
   id?: string;
 
-  @ApiPropertyOptional({ nullable: true, example: 'Elf' })
+  @ApiPropertyOptional({ nullable: true, examples: ['Elf'] })
   name?: string | null;
 }
 
 class ImportStepDto {
-  @ApiProperty({ example: 0 })
+  @ApiProperty({ examples: [0] })
   from: number;
 
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1] })
   to: number;
 
-  @ApiProperty({ example: 'Renames hits to hp' })
+  @ApiProperty({ examples: ['Renames hits to hp'] })
   description: string;
 }
 
 class ImportSummaryDto {
-  @ApiProperty({ example: 3 })
+  @ApiProperty({ examples: [3] })
   characters: number;
 
-  @ApiProperty({ example: 12 })
+  @ApiProperty({ examples: [12] })
   items: number;
 
-  @ApiProperty({ description: 'Gold of the faction plus the gold coins of the items', example: 120.5 })
+  @ApiProperty({ description: 'Gold of the faction plus the gold coins of the items', examples: [120.5] })
   gold: number;
 }
 
 class ImportFileCharacterDto {
-  @ApiProperty({ example: 'c1' })
+  @ApiProperty({ examples: ['c1'] })
   ref: string;
 
-  @ApiProperty({ example: 'Aragorn' })
+  @ApiProperty({ examples: ['Aragorn'] })
   name: string;
 
-  @ApiProperty({ example: 3 })
+  @ApiProperty({ examples: [3] })
   level: number;
 
-  @ApiProperty({ example: 'Human' })
+  @ApiProperty({ examples: ['Human'] })
   raceName: string;
 }
 
@@ -100,19 +100,19 @@ export class ImportPreviewDto {
   @ApiProperty({ description: 'Name of the character or faction to create' })
   name: string;
 
-  @ApiProperty({ description: 'Format version of the file', example: 1 })
+  @ApiProperty({ description: 'Format version of the file', examples: [1] })
   formatVersion: number;
 
-  @ApiProperty({ example: 1 })
+  @ApiProperty({ examples: [1] })
   currentFormatVersion: number;
 
-  @ApiProperty({ description: 'Version of rmu-api-strategic that exported it', example: '0.6.0' })
+  @ApiProperty({ description: 'Version of rmu-api-strategic that exported it', examples: ['0.6.0'] })
   appVersion: string;
 
-  @ApiProperty({ example: '0.6.0' })
+  @ApiProperty({ examples: ['0.6.0'] })
   currentAppVersion: string;
 
-  @ApiPropertyOptional({ description: 'The file was upgraded from this format version', example: 0 })
+  @ApiPropertyOptional({ description: 'The file was upgraded from this format version', examples: [0] })
   upgradedFrom?: number;
 
   @ApiProperty({ type: [ImportStepDto] })
@@ -127,7 +127,7 @@ export class ImportPreviewDto {
   @ApiProperty({ type: [ImportFileCharacterDto], description: 'Characters of the file' })
   characters: ImportFileCharacterDto[];
 
-  @ApiPropertyOptional({ example: 'c1' })
+  @ApiPropertyOptional({ examples: ['c1'] })
   characterRef?: string;
 
   @ApiProperty({ type: [ImportIssueDto] })
@@ -157,7 +157,7 @@ export class ImportResultDto {
   @ApiProperty({ type: [String] })
   characterIds: string[];
 
-  @ApiProperty({ example: 12 })
+  @ApiProperty({ examples: [12] })
   itemCount: number;
 
   @ApiProperty({ type: [ImportIssueDto] })

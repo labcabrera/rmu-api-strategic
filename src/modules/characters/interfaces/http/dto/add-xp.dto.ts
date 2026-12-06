@@ -3,7 +3,7 @@ import { IsNumber } from 'class-validator';
 import { AddXPCommand } from '../../../application/cqrs/commands/add-xp.command.js';
 
 export class AddXPDto {
-  @ApiProperty({ description: 'Amount of XP to add', example: 500 })
+  @ApiProperty({ description: 'Amount of XP to add', examples: [500] })
   @IsNumber()
   xp: number;
 

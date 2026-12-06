@@ -11,29 +11,29 @@ import { FactionNpcInputDto } from './faction-npc.dto.js';
  * which only the owner of the game or an admin may call. A `management` field sent by a client is dropped.
  */
 export class UpdateFactionDto {
-  @ApiProperty({ description: 'Game name', example: 'Mordor Campaign', required: false })
+  @ApiProperty({ description: 'Game name', examples: ['Mordor Campaign'], required: false })
   @IsString()
   @IsOptional()
   name: string;
 
-  @ApiProperty({ type: String, description: 'Faction short description', example: 'Game short description' })
+  @ApiProperty({ type: String, description: 'Faction short description', examples: ['Game short description'] })
   @IsString()
   @IsOptional()
   shortDescription: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Faction description', example: 'A thrilling campaign set in Middle-earth' })
+  @ApiProperty({ type: String, description: 'Faction description', examples: ['A thrilling campaign set in Middle-earth'] })
   @IsString()
   @IsOptional()
   description: string | undefined;
 
-  @ApiProperty({ type: String, description: 'Faction image URL', example: 'foo/bar/images.png' })
+  @ApiProperty({ type: String, description: 'Faction image URL', examples: ['foo/bar/images.png'] })
   @IsString()
   @IsOptional()
   imageUrl: string | undefined;
 
   @ApiPropertyOptional({
     type: [FactionNpcInputDto],
-    description: 'Spec 055: the whole list of NPCs of the faction, which replaces the stored one',
+    description: 'The whole list of NPCs of the faction, which replaces the stored one',
   })
   @IsArray()
   @ArrayMaxSize(MAX_FACTION_NPCS)
@@ -44,7 +44,7 @@ export class UpdateFactionDto {
 
   @ApiPropertyOptional({
     type: [String],
-    description: 'Spec 072: the whole list of players of the faction (players of the game), which replaces the stored one',
+    description: 'The whole list of players of the faction (players of the game), which replaces the stored one',
   })
   @IsArray()
   @ArrayMaxSize(MAX_FACTION_PLAYERS)
@@ -52,7 +52,7 @@ export class UpdateFactionDto {
   @IsOptional()
   players?: string[];
 
-  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)

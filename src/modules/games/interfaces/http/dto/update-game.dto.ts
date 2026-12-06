@@ -8,7 +8,7 @@ import { GamePowerLevelDto } from './game-power-level.dto.js';
 import { UpdateGameCalendarDto } from './game-calendar.dto.js';
 
 export class UpdateGameDto {
-  @ApiProperty({ description: 'Game name', example: 'Mordor Campaign', required: false })
+  @ApiProperty({ description: 'Game name', examples: ['Mordor Campaign'], required: false })
   @IsString()
   @IsOptional()
   name?: string;
@@ -27,23 +27,23 @@ export class UpdateGameDto {
   @Type(() => GamePowerLevelDto)
   powerLevel?: GamePowerLevelDto;
 
-  @ApiProperty({ description: 'Game short description', example: 'Game short description', required: false })
+  @ApiProperty({ description: 'Game short description', examples: ['Game short description'], required: false })
   @IsString()
   @IsOptional()
   shortDescription?: string;
 
-  @ApiProperty({ description: 'Game description', example: 'A thrilling campaign set in Middle-earth', required: false })
+  @ApiProperty({ description: 'Game description', examples: ['A thrilling campaign set in Middle-earth'], required: false })
   @IsString()
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ description: 'Game image URL', example: '/foo/bar/image.png', required: false })
+  @ApiProperty({ description: 'Game image URL', examples: ['/foo/bar/image.png'], required: false })
   @IsString()
   @IsOptional()
   imageUrl?: string;
 
   @ApiProperty({
-    description: 'Start date and correction of the elapsed days (spec 065, decision 6)',
+    description: 'Start date and correction of the elapsed days',
     type: UpdateGameCalendarDto,
     required: false,
   })
@@ -53,12 +53,12 @@ export class UpdateGameDto {
   @Type(() => UpdateGameCalendarDto)
   calendar?: UpdateGameCalendarDto;
 
-  @ApiPropertyOptional({ enum: ['public', 'private'], description: 'Visibility (spec 071): only the owner changes it' })
+  @ApiPropertyOptional({ enum: ['public', 'private'], description: 'Visibility: only the owner changes it' })
   @IsOptional()
   @IsIn(['public', 'private'])
   accessType?: AccessType;
 
-  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)

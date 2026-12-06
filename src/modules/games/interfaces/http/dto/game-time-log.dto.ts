@@ -8,7 +8,7 @@ import {
 } from '../../../domain/value-objects/game-time-log-entry.vo.js';
 
 export class GameTimeLogErrorDto {
-  @ApiProperty({ example: 'version-conflict' })
+  @ApiProperty({ examples: ['version-conflict'] })
   code: string;
   @ApiProperty()
   message: string;

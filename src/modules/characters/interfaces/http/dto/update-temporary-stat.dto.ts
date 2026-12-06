@@ -6,12 +6,12 @@ import { UpdateTemporaryStatCommand } from '../../../application/cqrs/commands/u
 import { STAT_KEYS, type StatKey } from '../../../domain/value-objects/character-stat.vo.js';
 
 export class UpdateTemporaryStatDto {
-  @ApiProperty({ description: 'Stat to update', example: 'ag', required: true, type: String, enum: STAT_KEYS })
+  @ApiProperty({ description: 'Stat to update', examples: ['ag'], required: true, type: String, enum: STAT_KEYS })
   @IsString()
   @IsIn(STAT_KEYS, { message: 'Invalid stat key' })
   stat: StatKey;
 
-  @ApiProperty({ description: 'Stat update roll', example: 3, required: true, minimum: 0, maximum: 10 })
+  @ApiProperty({ description: 'Stat update roll', examples: [3], required: true, minimum: 0, maximum: 10 })
   @IsNumber()
   @Min(0, { message: 'Roll must be at least 0' })
   @Max(10, { message: 'Roll must be at most 10' })

@@ -2,13 +2,13 @@ import { ApiProperty } from '@nestjs/swagger';
 import { ItemWeaponRange } from '../../../domain/value-objects/item-weapon-range.vo.js';
 
 export class ItemWeaponRangeDto {
-  @ApiProperty({ description: 'From', type: Number, required: true, example: '0' })
+  @ApiProperty({ description: 'From', type: Number, required: true, examples: ['0'] })
   from: number;
 
-  @ApiProperty({ description: 'To', type: Number, required: true, example: '30' })
+  @ApiProperty({ description: 'To', type: Number, required: true, examples: ['30'] })
   to: number;
 
-  @ApiProperty({ description: 'Bonus', type: Number, required: true, example: '10' })
+  @ApiProperty({ description: 'Bonus', type: Number, required: true, examples: ['10'] })
   bonus: number;
 
   static fromEntity(entity: ItemWeaponRange): ItemWeaponRangeDto {

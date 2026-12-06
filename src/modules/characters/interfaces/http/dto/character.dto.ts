@@ -26,23 +26,23 @@ export class CharacterDto {
   @ApiProperty({
     enum: ['manage', 'write', 'read'],
     required: false,
-    description: 'Spec 072: what the user can do with the character (manage: masters; write: players of its faction)',
+    description: 'What the user can do with the character (manage: masters; write: players of its faction)',
   })
   access?: 'manage' | 'write' | 'read';
 
-  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', example: 0 })
+  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
 
-  @ApiProperty({ description: 'Character identifier', example: 'character-001' })
+  @ApiProperty({ description: 'Character identifier', examples: ['character-001'] })
   id: string;
 
-  @ApiProperty({ description: 'Strategic game identifier', example: 'game-001' })
+  @ApiProperty({ description: 'Strategic game identifier', examples: ['game-001'] })
   gameId: string;
 
   @ApiProperty({ description: 'Faction of the character', type: NamedEntityDto })
   faction: NamedEntityDto;
 
-  @ApiProperty({ description: 'Name of the character', example: 'Sauron' })
+  @ApiProperty({ description: 'Name of the character', examples: ['Sauron'] })
   name: string;
 
   @ApiProperty({ description: 'General information about the character', type: CharacterInfoDto })
@@ -90,7 +90,7 @@ export class CharacterDto {
   @ApiProperty({ description: 'Character talents and flaws', type: [CharacterTraitDto] })
   traits: CharacterTraitDto[];
 
-  @ApiProperty({ type: String, description: 'Character status', enum: ['partially_created', 'created', 'dead'], example: 'created' })
+  @ApiProperty({ type: String, description: 'Character status', enum: ['partially_created', 'created', 'dead'], examples: ['created'] })
   status: CharacterStatus;
 
   @ApiProperty({ description: 'Injuries, including the healed ones', type: [InjuryDto] })
@@ -105,19 +105,19 @@ export class CharacterDto {
   @ApiProperty({ description: 'Tactical games whose outcome has been applied', type: [String] })
   appliedTacticalGames: string[];
 
-  @ApiProperty({ description: 'Lasting morale and fear modifiers (spec 068)', type: [TemporaryModifierDto] })
+  @ApiProperty({ description: 'Lasting morale and fear modifiers', type: [TemporaryModifierDto] })
   temporaryModifiers: TemporaryModifierDto[];
 
-  @ApiProperty({ description: 'Limbs lost for good (spec 079): a lost arm is useless, a lost leg crawls', type: [LostLimbDto] })
+  @ApiProperty({ description: 'Limbs lost for good: a lost arm is useless, a lost leg crawls', type: [LostLimbDto] })
   lostLimbs: LostLimbDto[];
 
-  @ApiProperty({ type: String, description: 'Character description', example: 'The Dark Lord of Mordor' })
+  @ApiProperty({ type: String, description: 'Character description', examples: ['The Dark Lord of Mordor'] })
   description: string | undefined;
 
-  @ApiProperty({ description: 'Character image URL', example: 'images/foo/bar.png', required: false })
+  @ApiProperty({ description: 'Character image URL', examples: ['images/foo/bar.png'], required: false })
   imageUrl?: string;
 
-  @ApiProperty({ description: 'Character owner', example: 'user-001' })
+  @ApiProperty({ description: 'Character owner', examples: ['user-001'] })
   owner: string;
 
   static fromEntity(entity: Character) {
