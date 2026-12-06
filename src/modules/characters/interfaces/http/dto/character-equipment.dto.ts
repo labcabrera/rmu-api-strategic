@@ -1,18 +1,20 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterEquipment, type EquipmentSlot } from '../../../domain/value-objects/character-equipment.vo.js';
 
 /** Workspace spec 077, decision B1.5. */
+@ApiSchema({ description: 'Weight a character carries and its penalty.' })
 export class CharacterLoadDto {
-  @ApiProperty({ description: 'Weight (lb) of the equipped items, worn armor scaled to the body it was made for', example: 45 })
+  @ApiProperty({ description: 'Weight (lb) of the equipped items, worn armor scaled to the body it was made for', examples: [45] })
   worn: number;
 
-  @ApiProperty({ description: 'Weight (lb) of the carried items that are not equipped', example: 30 })
+  @ApiProperty({ description: 'Weight (lb) of the carried items that are not equipped', examples: [30] })
   carried: number;
 
-  @ApiProperty({ description: 'Worn plus carried, in % of the body weight (0 with no body weight)', example: 34 })
+  @ApiProperty({ description: 'Worn plus carried, in % of the body weight (0 with no body weight)', examples: [34] })
   percent: number;
 }
 
+@ApiSchema({ description: 'Items a character has equipped, by slot.' })
 export class CharacterEquipmentDto {
   slots: Record<EquipmentSlot, string | null>;
   weight: number | undefined;
@@ -24,15 +26,15 @@ export class CharacterEquipmentDto {
   perceptionPenalty: number;
   movementBaseDifficulty: string | undefined;
 
-  @ApiProperty({ description: 'Sum of the Enc % of the worn armor pieces that still protect (spec 077)', example: 25 })
+  @ApiProperty({ description: 'Sum of the Enc % of the worn armor pieces that still protect', examples: [25] })
   armorEncumbrance: number;
 
-  @ApiProperty({ type: CharacterLoadDto, description: 'Load breakdown (spec 077)' })
+  @ApiProperty({ type: CharacterLoadDto, description: 'Load breakdown' })
   load: CharacterLoadDto;
 
   @ApiProperty({
-    description: 'Load penalty the dodge takes: without the allowance of Beast of Burden (spec 079, D2)',
-    example: -10,
+    description: 'Load penalty the dodge takes: without the allowance of Beast of Burden (D2)',
+    examples: [-10],
   })
   dodgeEncumbrancePenalty: number;
 

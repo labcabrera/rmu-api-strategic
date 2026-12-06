@@ -1,5 +1,7 @@
+import { ApiSchema } from '@nestjs/swagger';
 import { CharacterResistance } from '../../../domain/value-objects/character-resistances.vo.js';
 
+@ApiSchema({ description: 'Bonus of a character to one kind of resistance roll.' })
 export class CharacterResistanceDto {
   resistance: string;
   statBonus: number;

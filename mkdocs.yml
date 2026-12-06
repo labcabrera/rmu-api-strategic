@@ -1,0 +1,21 @@
+site_name: RMU Strategic API
+site_description: Internal documentation of the rmu-api-strategic project.
+docs_dir: docs
+
+nav:
+  - Home: index.md
+  - Architecture:
+      - Architecture: architecture/architecture.md
+      - Configuration: architecture/configuration.md
+      - Persistence: architecture/persistence.md
+  - Integrations and messaging:
+      - Integrations: architecture/integrations.md
+      - Messaging: architecture/messaging.md
+  - Security: architecture/security.md
+  - Observability: architecture/observability.md
+  - Quality and delivery:
+      - Testing: development/testing.md
+      - Deployment: deployment/deployment.md
+
+plugins:
+  - techdocs-core

@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsNotEmpty, IsOptional, IsString, ValidateNested } from 'class-validator';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
@@ -7,13 +7,14 @@ import { GameOptionsDto } from './game-options.dto.js';
 import { GamePowerLevelDto } from './game-power-level.dto.js';
 import { CreateGameCalendarDto } from './game-calendar.dto.js';
 
+@ApiSchema({ description: 'Data of a new game.' })
 export class CreateGameDto {
-  @ApiProperty({ description: 'Game name', example: 'Mordor Campaign' })
+  @ApiProperty({ description: 'Game name', examples: ['Mordor Campaign'] })
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Realm identifier from core module', example: 'lotr' })
+  @ApiProperty({ description: 'Realm identifier from core module', examples: ['lotr'] })
   @IsString()
   @IsNotEmpty()
   realmId: string;
@@ -30,23 +31,23 @@ export class CreateGameDto {
   @Type(() => GamePowerLevelDto)
   powerLevel: GamePowerLevelDto;
 
-  @ApiProperty({ type: String, description: 'Game short description', example: 'Short game description' })
+  @ApiProperty({ type: String, description: 'Game short description', examples: ['Short game description'] })
   @IsString()
   @IsOptional()
   shortDescription: string | null;
 
-  @ApiProperty({ type: String, description: 'Game description', example: 'A thrilling campaign set in Middle-earth with largue text' })
+  @ApiProperty({ type: String, description: 'Game description', examples: ['A thrilling campaign set in Middle-earth with largue text'] })
   @IsString()
   @IsOptional()
   description: string | null;
 
-  @ApiProperty({ type: String, description: 'Game description', example: 'A thrilling campaign set in Middle-earth with largue text' })
+  @ApiProperty({ type: String, description: 'Game description', examples: ['A thrilling campaign set in Middle-earth with largue text'] })
   @IsString()
   @IsOptional()
   imageUrl: string | null;
 
   @ApiProperty({
-    description: 'Calendar of the campaign: only its start date, a new game is at day 1 (spec 065)',
+    description: 'Calendar of the campaign: only its start date, a new game is at day 1',
     type: CreateGameCalendarDto,
     required: false,
   })
@@ -55,7 +56,7 @@ export class CreateGameDto {
   @Type(() => CreateGameCalendarDto)
   calendar?: CreateGameCalendarDto;
 
-  @ApiProperty({ enum: ['public', 'private'], required: false, description: 'Visibility (spec 071): private by default' })
+  @ApiProperty({ enum: ['public', 'private'], required: false, description: 'Visibility: private by default' })
   @IsOptional()
   @IsIn(['public', 'private'])
   accessType?: AccessType;

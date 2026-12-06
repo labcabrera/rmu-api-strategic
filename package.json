@@ -23,6 +23,9 @@
     "test:watch": "vitest --project unit",
     "test:cov": "vitest run --coverage",
     "test:e2e": "vitest run --project e2e",
+    "openapi:export": "nest build && node scripts/export-openapi.mjs",
+    "openapi:check": "nest build && node scripts/export-openapi.mjs --check",
+    "openapi:lint": "spectral lint docs/apis/provided/rmu-api-strategic-v1.yaml",
     "check": "pnpm run lint && pnpm run typecheck && pnpm test",
     "prepare": "husky",
     "release": "semantic-release --no-ci"
@@ -46,7 +49,7 @@
     "joi": "^18.3.1",
     "jwks-rsa": "^4.1.0",
     "kafkajs": "^2.2.4",
-    "mongoose": "^9.11.4",
+    "mongoose": "^9.13.2",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "reflect-metadata": "^0.2.2",
@@ -57,11 +60,12 @@
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^9.39.5",
-    "@nestjs/cli": "^12.0.11",
+    "@nestjs/cli": "^12.0.15",
     "@nestjs/schematics": "^12.0.12",
     "@nestjs/testing": "^12.3.2",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
+    "@stoplight/spectral-cli": "^6.17.1",
     "@swc/cli": "^0.8.2",
     "@swc/core": "^1.16.21",
     "@types/express": "^5.0.6",
@@ -82,7 +86,8 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.1",
     "unplugin-swc": "^2.0.0",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "yaml": "^2.9.1"
   },
   "engines": {
     "node": ">=24",

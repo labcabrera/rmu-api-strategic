@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiProperty, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiProperty, ApiTags, ApiSchema, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { PagedQueryDto } from '../../../shared/interfaces/http/dto/paged-rsql-query.js';
 import { Page } from '../../../shared/application/pagination/page.js';
@@ -32,6 +32,7 @@ import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
 import type { AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
 
+@ApiSchema({ description: 'A character after a recovery roll, with what the roll asks for next.' })
 export class CharacterRecoveryDto extends CharacterDto {
   @ApiProperty({
     description: 'Untreated injury, or medium or severe with doubles: a permanent injury roll is required',
@@ -58,12 +59,13 @@ export class CharacterHealthController {
   @Post(':id/tactical-outcomes')
   @HttpCode(200)
   @ApiBody({ type: TacticalOutcomeDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'applyTacticalOutcome',
     summary: 'Apply the outcome of a tactical game to the character',
     description: 'Idempotent by tacticalGameId. Allowed to the service account, administrators and the game owner.',
   })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async applyTacticalOutcome(
     @Param('id') id: string,
     @Body() dto: TacticalOutcomeDto,
@@ -76,8 +78,13 @@ export class CharacterHealthController {
   @Post(':id/injuries')
   @HttpCode(200)
   @ApiBody({ type: AddInjuryDto })
-  @ApiOperation({ operationId: 'addInjury', summary: 'Add a manual injury (game master)' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'addInjury',
+    description: 'Adds an injury to a character by hand. The masters of its game can do it.',
+    summary: 'Add a manual injury (game master)',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character, with the injury' })
   async addInjury(@Param('id') id: string, @Body() dto: AddInjuryDto, @CurrentUser() user: AuthenticatedUser): Promise<CharacterDto> {
     const command = AddInjuryDto.toCommand(id, dto, user.id, user.roles);
     return CharacterDto.fromEntity(await this.commandBus.execute<typeof command, Character>(command));
@@ -85,8 +92,14 @@ export class CharacterHealthController {
 
   @Patch(':id/injuries/:injuryId')
   @ApiBody({ type: UpdateInjuryDto })
-  @ApiOperation({ operationId: 'updateInjury', summary: 'Edit an injury (game master)' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
+  @ApiOperation({
+    operationId: 'updateInjury',
+    description: 'Changes the fields sent of an injury by hand. The masters of the game can do it.',
+    summary: 'Edit an injury (game master)',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async updateInjury(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -100,8 +113,15 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/treatments')
   @HttpCode(200)
   @ApiBody({ type: TreatInjuryDto })
-  @ApiOperation({ operationId: 'treatInjury', summary: 'Treat an injury with a healer of the game or an external one' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
+  @ApiOperation({
+    operationId: 'treatInjury',
+    description:
+      'Applies a procedure to an injury with the roll of a healer: a character of the game or somebody from outside. The result stops the bleeding or counts for the recovery roll.',
+    summary: 'Treat an injury with a healer of the game or an external one',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the treatment' })
   async treatInjury(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -113,11 +133,14 @@ export class CharacterHealthController {
   }
 
   @Get(':id/injuries/:injuryId/treatment-difficulty')
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
   @ApiOperation({
     operationId: 'getTreatmentDifficulty',
+    description: 'Returns the difficulty the service gives to a procedure on an injury, from its severity, its location and its bleeding.',
     summary: 'Difficulty the server uses for a procedure on the injury (core table, head and bleeding)',
   })
-  @ApiOkResponse({ type: TreatmentDifficultyDto })
+  @ApiOkResponse({ type: TreatmentDifficultyDto, description: 'The difficulty of the procedure' })
   async getTreatmentDifficulty(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -131,12 +154,14 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/recovery')
   @HttpCode(200)
   @ApiBody({ type: InjuryRollDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
   @ApiOperation({
     operationId: 'rollInjuryRecovery',
     summary: 'Recovery roll of an injury: sets its days to heal',
     description: 'One roll per treatment: a second roll without a new treatment answers 409 err-injury-recovery-rolled.',
   })
-  @ApiOkResponse({ type: CharacterRecoveryDto })
+  @ApiOkResponse({ type: CharacterRecoveryDto, description: 'The character after the roll, with what the roll asks for next' })
   async rollRecovery(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -153,8 +178,14 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/permanent')
   @HttpCode(200)
   @ApiBody({ type: InjuryRollDto })
-  @ApiOperation({ operationId: 'rollPermanentInjury', summary: 'Permanent injury roll: sets the penalty that stays' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
+  @ApiOperation({
+    operationId: 'rollPermanentInjury',
+    description: 'Applies the permanent injury roll of an injury and sets the penalty that stays after it heals.',
+    summary: 'Permanent injury roll: sets the penalty that stays',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the roll' })
   async rollPermanent(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -168,8 +199,13 @@ export class CharacterHealthController {
   @Post(':id/rest')
   @HttpCode(200)
   @ApiBody({ type: RestDto })
-  @ApiOperation({ operationId: 'restCharacter', summary: 'Pass time resting: hits, power points and injury recovery' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'restCharacter',
+    description: 'Passes time for one character at rest: it recovers hits and power points, and its injuries heal.',
+    summary: 'Pass time resting: hits, power points and injury recovery',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the rest' })
   async rest(@Param('id') id: string, @Body() dto: RestDto, @CurrentUser() user: AuthenticatedUser): Promise<CharacterDto> {
     const command = RestDto.toCommand(id, dto, user.id, user.roles);
     return CharacterDto.fromEntity(await this.commandBus.execute<typeof command, Character>(command));
@@ -178,15 +214,16 @@ export class CharacterHealthController {
   @Post(':id/amputations')
   @HttpCode(200)
   @ApiBody({ type: AmputateLimbDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'amputateLimb',
-    summary: 'Amputate an arm or a leg with a Medicine roll (spec 079): surgical (-50) or emergency (-30)',
+    summary: 'Amputate an arm or a leg with a Medicine roll: surgical (-50) or emergency (-30)',
     description:
       'The limb is lost whatever the result and the stump heals as -40 bone, muscle and skin injuries (plus a burn when ' +
       'cauterized). A failure answers the critical the game master rolls (S, D, one result lower); an absolute failure, ' +
       'system shock. 409 err-limb-already-lost.',
   })
-  @ApiOkResponse({ type: AmputationResultDto })
+  @ApiOkResponse({ type: AmputationResultDto, description: 'The result of the amputation' })
   async amputate(@Param('id') id: string, @Body() dto: AmputateLimbDto, @CurrentUser() user: AuthenticatedUser) {
     const command = AmputateLimbDto.toCommand(id, dto, user.id, user.roles);
     return AmputationResultDto.from(await this.commandBus.execute<typeof command, AmputationResult>(command));
@@ -195,12 +232,14 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/strenuous-failure')
   @HttpCode(200)
   @ApiBody({ type: StrenuousFailureDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
   @ApiOperation({
     operationId: 'injuryStrenuousFailure',
-    summary: 'A strenuous activity failed while the injury recovered (spec 079): it is active again and needs a new treatment',
+    summary: 'A strenuous activity failed while the injury recovered: it is active again and needs a new treatment',
     description: 'An absolute failure doubles the penalty left. 400 err-injury-not-treated when no successful treatment.',
   })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async strenuousFailure(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -214,8 +253,14 @@ export class CharacterHealthController {
   @Post(':id/poisonings')
   @HttpCode(200)
   @ApiBody({ type: PoisonCharacterDto })
-  @ApiOperation({ operationId: 'poisonCharacter', summary: 'Poison RR of an exposure; a failure poisons the character (spec 042)' })
-  @ApiOkResponse({ type: PoisonCharacterResultDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'poisonCharacter',
+    description:
+      'Resolves the resistance roll of a character exposed to a poison. A failure poisons the character with the effects of the poison.',
+    summary: 'Poison RR of an exposure; a failure poisons the character',
+  })
+  @ApiOkResponse({ type: PoisonCharacterResultDto, description: 'The result of the exposure' })
   async poison(@Param('id') id: string, @Body() dto: PoisonCharacterDto, @CurrentUser() user: AuthenticatedUser) {
     const command = PoisonCharacterDto.toCommand(id, dto, user.id, user.roles);
     return PoisonCharacterResultDto.from(await this.commandBus.execute<typeof command, PoisonCharacterResult>(command));
@@ -224,8 +269,14 @@ export class CharacterHealthController {
   @Post(':id/injuries/:injuryId/antidote')
   @HttpCode(200)
   @ApiBody({ type: GiveAntidoteDto })
-  @ApiOperation({ operationId: 'giveAntidote', summary: 'Give an antidote for a poisoning (spec 042)' })
-  @ApiOkResponse({ type: AntidoteResultDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'injuryId', description: 'Identifier of the injury' })
+  @ApiOperation({
+    operationId: 'giveAntidote',
+    description: 'Gives an antidote for a poisoning. An antidote of enough level given in time stops the poison.',
+    summary: 'Give an antidote for a poisoning',
+  })
+  @ApiOkResponse({ type: AntidoteResultDto, description: 'The result of the antidote' })
   async antidote(
     @Param('id') id: string,
     @Param('injuryId') injuryId: string,
@@ -239,14 +290,15 @@ export class CharacterHealthController {
   @Post(':id/herb-uses')
   @HttpCode(200)
   @ApiBody({ type: UseHerbDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'useHerb',
-    summary: 'Use a dose of a healing herb of the character (spec 062)',
+    summary: 'Use a dose of a healing herb of the character',
     description:
       'Heals the roll (or a roll in the range of the herb) up to the maximum hits and spends one dose. ' +
       'A herb without a heal effect is 400 herb-without-effect (stun relief is tactical only).',
   })
-  @ApiOkResponse({ type: UseHerbResultDto })
+  @ApiOkResponse({ type: UseHerbResultDto, description: 'The result of the herb' })
   async useHerb(@Param('id') id: string, @Body() dto: UseHerbDto, @CurrentUser() user: AuthenticatedUser): Promise<UseHerbResultDto> {
     const command = UseHerbDto.toCommand(id, dto, user.id, user.roles);
     return UseHerbResultDto.from(await this.commandBus.execute<typeof command, UseHerbResult>(command));
@@ -255,14 +307,15 @@ export class CharacterHealthController {
   @Post(':id/herb-searches')
   @HttpCode(200)
   @ApiBody({ type: SearchHerbsDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'searchHerbs',
-    summary: 'Search for herbs (Treasure Law 2.3, spec 062): the doses found go to the character',
+    summary: 'Search for herbs (Treasure Law 2.3): the doses found go to the character',
     description:
       'An absolute maneuver per herb with its Find difficulty, -10 per previous search and the several herbs ' +
       'penalty. A herb that does not grow in the biome is not-here. Doses: 1d10 + 1 per full 10 over 100.',
   })
-  @ApiOkResponse({ type: HerbSearchResultDto })
+  @ApiOkResponse({ type: HerbSearchResultDto, description: 'The result of the search' })
   async searchHerbs(
     @Param('id') id: string,
     @Body() dto: SearchHerbsDto,
@@ -274,8 +327,14 @@ export class CharacterHealthController {
 
   @Post(':id/conditions/:conditionId/resolve')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'resolveCondition', summary: 'Resolve a condition (game master)' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'conditionId', description: 'Identifier of the condition' })
+  @ApiOperation({
+    operationId: 'resolveCondition',
+    description: 'Ends a condition of a character, such as being unconscious. The masters of the game can do it.',
+    summary: 'Resolve a condition (game master)',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async resolveCondition(
     @Param('id') id: string,
     @Param('conditionId') conditionId: string,
@@ -287,11 +346,14 @@ export class CharacterHealthController {
 
   @Delete(':id/temporary-modifiers/:modifierId')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'modifierId', description: 'Identifier of the modifier' })
   @ApiOperation({
     operationId: 'removeTemporaryModifier',
-    summary: 'Remove a temporary morale or fear modifier (game master, workspace spec 068)',
+    description: 'Removes a temporary morale or fear modifier of a character. The masters of the game can do it.',
+    summary: 'Remove a temporary morale or fear modifier (game master)',
   })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async removeTemporaryModifier(
     @Param('id') id: string,
     @Param('modifierId') modifierId: string,
@@ -302,8 +364,13 @@ export class CharacterHealthController {
   }
 
   @Get(':id/healing-log')
-  @ApiOperation({ operationId: 'getHealingLog', summary: 'Healing log of the character, newest first' })
-  @ApiOkResponse({ type: HealingLogPageDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'getHealingLog',
+    description: 'Returns the treatments, rolls and rests of a character, newest first.',
+    summary: 'Healing log of the character, newest first',
+  })
+  @ApiOkResponse({ type: HealingLogPageDto, description: 'The page of the healing log asked for' })
   async getHealingLog(
     @Param('id') id: string,
     @Query() dto: PagedQueryDto,

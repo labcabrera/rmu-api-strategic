@@ -1,23 +1,24 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
+@ApiSchema({ description: 'Body of every error response.' })
 export class ErrorDto {
-  @ApiProperty({ description: 'HTTP status code', example: 404 })
+  @ApiProperty({ description: 'HTTP status code', examples: [404] })
   statusCode: number;
 
-  @ApiProperty({ description: 'Error class', example: 'NotFoundError' })
+  @ApiProperty({ description: 'Error class', examples: ['NotFoundError'] })
   error: string;
 
   @ApiProperty({
     description:
       'Stable error code for clients: not-found, forbidden, validation, bad-request, conflict, version-conflict, duplicate-key...',
-    example: 'not-found',
+    examples: ['not-found'],
   })
   code: string;
 
   @ApiProperty({
     description: 'Error message; a list of messages for request validation errors',
     oneOf: [{ type: 'string' }, { type: 'array', items: { type: 'string' } }],
-    example: 'Character 6f1c2a9e-3b7d-4c55-9a43-0d2e8f1b7c11 not found',
+    examples: ['Character 6f1c2a9e-3b7d-4c55-9a43-0d2e8f1b7c11 not found'],
   })
   message: string | string[];
 
@@ -28,9 +29,9 @@ export class ErrorDto {
   })
   details?: unknown;
 
-  @ApiProperty({ description: 'Timestamp', example: '2023-01-01T00:00:00Z' })
+  @ApiProperty({ description: 'Timestamp', examples: ['2023-01-01T00:00:00Z'] })
   timestamp: string;
 
-  @ApiProperty({ description: 'Request path, without the query string', example: '/v1/characters/6f1c2a9e-3b7d-4c55-9a43-0d2e8f1b7c11' })
+  @ApiProperty({ description: 'Request path, without the query string', examples: ['/v1/characters/6f1c2a9e-3b7d-4c55-9a43-0d2e8f1b7c11'] })
   path: string;
 }

@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { GetFactionQuery } from '../../application/cqrs/queries/get-faction.query.js';
@@ -21,6 +21,7 @@ import { Page } from '../../../shared/application/pagination/page.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
 import type { AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 
 @UseGuards(JwtAuthGuard)
 @Controller('v1/factions')
@@ -33,8 +34,13 @@ export class FactionController {
   ) {}
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findFactionById', summary: 'Find faction by id' })
-  @ApiOkResponse({ type: FactionDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiOperation({
+    operationId: 'findFactionById',
+    description: 'Returns a faction with its gold, players and NPCs. The members of its game read it.',
+    summary: 'Find faction by id',
+  })
+  @ApiOkResponse({ type: FactionDto, description: 'The faction' })
   @ApiErrors({ 404: 'Faction not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const query = new GetFactionQuery(id, user.id, user.roles);
@@ -43,8 +49,13 @@ export class FactionController {
   }
 
   @Get('')
-  @ApiOperation({ operationId: 'findFactions', summary: 'Find factions by RSQL' })
-  @ApiOkResponse({ type: FactionPageDto })
+  @ApiOperation({
+    operationId: 'findFactions',
+    description:
+      'Searches the factions of the games the caller is a member of. The search is an RSQL expression in `q`, such as `gameId==<id>`.',
+    summary: 'Find factions by RSQL',
+  })
+  @ApiOkResponse({ type: FactionPageDto, description: 'The page of factions asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const query = new GetFactionsQuery(dto.q, dto.page, dto.size, user.id, user.roles);
@@ -57,8 +68,12 @@ export class FactionController {
   }
 
   @Post('')
-  @ApiOperation({ operationId: 'createFaction', summary: 'Create a new faction' })
-  @ApiCreatedResponse({ type: FactionDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createFaction',
+    description: 'Creates a faction in a game. The members of the game can do it; a player who creates one plays it.',
+    summary: 'Create a new faction',
+  })
+  @ApiCreated(FactionDto, 'The faction created')
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async create(@Body() createFactionDto: CreateFactionDto, @CurrentUser() user: AuthenticatedUser) {
     const command = CreateFactionDto.toCommand(createFactionDto, user.id, user.roles);
@@ -67,8 +82,14 @@ export class FactionController {
   }
 
   @Patch(':id')
-  @ApiOperation({ operationId: 'updateFaction', summary: 'Update faction by id' })
-  @ApiOkResponse({ type: FactionDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiOperation({
+    operationId: 'updateFaction',
+    description:
+      'Changes the fields sent of a faction and leaves the rest as they are. The masters of its game and the players of the faction can do it. A stale `version` is rejected.',
+    summary: 'Update faction by id',
+  })
+  @ApiOkResponse({ type: FactionDto, description: 'The faction after the change' })
   @ApiErrors({ 404: 'Faction not found', 400: 'Bad request, invalid data' })
   async updateFaction(@Param('id') id: string, @Body() updateFactionDto: UpdateFactionDto, @CurrentUser() user: AuthenticatedUser) {
     const command = UpdateFactionDto.toCommand(id, updateFactionDto, user.id, user.roles);
@@ -78,7 +99,13 @@ export class FactionController {
 
   @Delete(':id')
   @HttpCode(204)
-  @ApiOperation({ operationId: 'deleteFaction', summary: 'Delete faction by id' })
+  @ApiNoContentResponse({ description: 'The faction is deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiOperation({
+    operationId: 'deleteFaction',
+    description: 'Deletes a faction. The masters of its game can do it.',
+    summary: 'Delete faction by id',
+  })
   @ApiErrors({ 404: 'Faction not found' })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const command = new DeleteFactionCommand(id, undefined, user.id, user.roles);
@@ -87,8 +114,13 @@ export class FactionController {
 
   @Post(':id/add-gold')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'addFactionGold', summary: 'Add gold to faction' })
-  @ApiOkResponse({ type: FactionDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiOperation({
+    operationId: 'addFactionGold',
+    description: 'Adds gold to a faction, or takes it with a negative amount. The masters of its game can do it.',
+    summary: 'Add gold to faction',
+  })
+  @ApiOkResponse({ type: FactionDto, description: 'The faction after the change' })
   @ApiErrors({ 403: 'Forbidden, insufficient permissions', 400: 'Bad request, invalid data' })
   async addGold(@Param('id') id: string, @Body() addFactionGoldDto: AddFactionGoldDto, @CurrentUser() user: AuthenticatedUser) {
     const command = AddFactionGoldDto.toCommand(id, addFactionGoldDto, user.id, user.roles);
@@ -97,11 +129,15 @@ export class FactionController {
   }
 
   @Put(':id/players/:userId')
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiParam({ name: 'userId', description: 'Identifier of the user' })
   @ApiOperation({
     operationId: 'addFactionPlayer',
-    summary: 'Spec 072: a master adds a player of the game; a player of the faction adds a friend (who joins the game)',
+    description:
+      'Lets a user play the faction. A master adds a player of the game; a player of the faction adds a friend, who joins the game as a player.',
+    summary: 'A master adds a player of the game; a player of the faction adds a friend (who joins the game)',
   })
-  @ApiOkResponse({ type: FactionDto })
+  @ApiOkResponse({ type: FactionDto, description: 'The faction after the change' })
   @ApiErrors({ 400: 'Not a player of the game, or not a friend', 403: 'Not a player of the faction', 404: 'Faction not found' })
   async addPlayer(@Param('id') id: string, @Param('userId') playerId: string, @CurrentUser() user: AuthenticatedUser) {
     const faction = await this.commandBus.execute<AddFactionPlayerCommand, Faction>(
@@ -111,8 +147,14 @@ export class FactionController {
   }
 
   @Delete(':id/players/:userId')
-  @ApiOperation({ operationId: 'removeFactionPlayer', summary: 'Spec 072: a master takes a player out; `me` leaves the faction' })
-  @ApiOkResponse({ type: FactionDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiParam({ name: 'userId', description: 'Identifier of the user, or `me` for the caller' })
+  @ApiOperation({
+    operationId: 'removeFactionPlayer',
+    description: 'Takes a player out of the faction. A master takes any player out; a player leaves with `me`.',
+    summary: 'A master takes a player out; `me` leaves the faction',
+  })
+  @ApiOkResponse({ type: FactionDto, description: 'The faction after the change' })
   @ApiErrors({ 403: 'Only the masters take other players out', 404: 'Faction or player not found' })
   async removePlayer(@Param('id') id: string, @Param('userId') playerId: string, @CurrentUser() user: AuthenticatedUser) {
     const command = new RemoveFactionPlayerCommand(id, playerId === 'me' ? user.id : playerId, user.id, user.roles);

@@ -1,12 +1,13 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsArray, IsIn } from 'class-validator';
 import { SetUpProfessionalSkillCommand } from '../../../application/cqrs/commands/setup-professional-skill.command.js';
 import type { ProfessionalBonusType } from '../../../domain/value-objects/professional-bonus-type.vo.js';
 
+@ApiSchema({ description: 'Choice of a professional skill.' })
 export class UpdateProfessionalSkillDto {
   @ApiProperty({
     description: 'Professional bonus types',
-    example: ['professional'],
+    examples: [['professional']],
     required: true,
     isArray: true,
     type: String,

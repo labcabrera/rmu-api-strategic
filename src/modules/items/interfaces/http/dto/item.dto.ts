@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Item } from '../../../domain/aggregates/item.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import { ItemWeaponDto } from './item-weapon.dto.js';
@@ -13,32 +13,33 @@ import type { ItemMaterial } from '../../../domain/value-objects/item-material.v
 import type { ItemCharges, ItemEnchantment, ItemGemSetting } from '../../../domain/value-objects/item-enchantment.vo.js';
 import { ITEM_SIZES, type ItemSize, JEWELRY_CLASSES, type JewelryClass } from '../../../domain/services/item-unit-value.js';
 
+@ApiSchema({ description: 'An item held by a character or a faction.' })
 export class ItemDto {
-  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', example: 0 })
+  @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
 
-  @ApiProperty({ description: 'Item identifier', type: String, required: true, example: 'item-001' })
+  @ApiProperty({ description: 'Item identifier', type: String, required: true, examples: ['item-001'] })
   id: string;
 
-  @ApiProperty({ description: 'Game identifier', type: String, required: true, example: 'strategic-game-001' })
+  @ApiProperty({ description: 'Game identifier', type: String, required: true, examples: ['strategic-game-001'] })
   gameId: string;
 
-  @ApiProperty({ description: 'Faction identifier', type: String, required: false, example: 'faction-001' })
+  @ApiProperty({ description: 'Faction identifier', type: String, required: false, examples: ['faction-001'] })
   factionId: string | null;
 
-  @ApiProperty({ description: 'Character identifier', type: String, required: false, example: 'character-001' })
+  @ApiProperty({ description: 'Character identifier', type: String, required: false, examples: ['character-001'] })
   characterId: string | null;
 
-  @ApiProperty({ description: 'Item type identifier', type: String, required: true, example: 'arming-sword' })
+  @ApiProperty({ description: 'Item type identifier', type: String, required: true, examples: ['arming-sword'] })
   itemTypeId: string;
 
-  @ApiProperty({ description: 'Game name', type: String, required: true, example: 'Narsil' })
+  @ApiProperty({ description: 'Game name', type: String, required: true, examples: ['Narsil'] })
   name: string;
 
-  @ApiProperty({ description: 'Item category', type: String, required: true, example: 'weapon' })
+  @ApiProperty({ description: 'Item category', type: String, required: true, examples: ['weapon'] })
   category: string;
 
-  @ApiProperty({ description: 'Whether the item is currently carried by a character', type: Boolean, required: true, example: true })
+  @ApiProperty({ description: 'Whether the item is currently carried by a character', type: Boolean, required: true, examples: [true] })
   carried: boolean;
 
   @ApiProperty({ description: 'Weapon details if the item is a weapon', type: ItemWeaponDto, required: false })
@@ -50,33 +51,33 @@ export class ItemDto {
   @ApiProperty({ description: 'Shield details if the item is a shield', type: ItemShieldDto, required: false })
   shield: ItemShieldDto | null;
 
-  @ApiProperty({ description: 'Amount of items in the stack if stackable', type: Number, required: false, example: 10 })
+  @ApiProperty({ description: 'Amount of items in the stack if stackable', type: Number, required: false, examples: [10] })
   amount: number | null;
 
   @ApiProperty({
     description: 'Item description',
     type: String,
     required: false,
-    example: 'A legendary sword forged in the fires of Mount Doom.',
+    examples: ['A legendary sword forged in the fires of Mount Doom.'],
   })
   description: string | null;
 
   @ApiProperty({ description: 'Item information', type: ItemInfoDto, required: true })
   info: ItemInfoDto;
 
-  @ApiProperty({ description: 'Modifiers of the item: breakage, quality... (spec 019)', type: [ItemModifierDto] })
+  @ApiProperty({ description: 'Modifiers of the item: breakage, quality...', type: [ItemModifierDto] })
   modifiers: ItemModifierDto[];
 
   @ApiProperty({ description: 'Breakage state derived from the modifiers', type: ItemConditionDto })
   condition: ItemConditionDto;
 
-  @ApiProperty({ description: 'Who holds it (spec 023): the character or the faction of characterId/factionId' })
+  @ApiProperty({ description: 'Who holds it: the character or the faction of characterId/factionId' })
   holder: ItemHolder;
 
-  @ApiProperty({ description: 'Copy of the catalog type: cost, rarity, production hours, image (spec 023)', nullable: true })
+  @ApiProperty({ description: 'Copy of the catalog type: cost, rarity, production hours, image', nullable: true })
   catalog: ItemCatalogInfo | null;
 
-  @ApiProperty({ description: 'Reference gold of one unit: its value, or the average cost of the type', example: 25 })
+  @ApiProperty({ description: 'Reference gold of one unit: its value, or the average cost of the type', examples: [25] })
   value: number;
 
   @ApiProperty({ description: 'Gold paid for one unit when it was bought or crafted', nullable: true })
@@ -85,35 +86,35 @@ export class ItemDto {
   @ApiProperty({ description: 'Game owner', type: String })
   owner: string;
 
-  @ApiProperty({ description: 'Poison on the weapon (workspace spec 042)', type: Object, nullable: true, required: false })
+  @ApiProperty({ description: 'Poison on the weapon', type: Object, nullable: true, required: false })
   coating?: ItemCoating | null;
 
-  @ApiProperty({ description: 'Superior material it was crafted of (workspace spec 043)', type: Object, nullable: true, required: false })
+  @ApiProperty({ description: 'Superior material it was crafted of', type: Object, nullable: true, required: false })
   material?: ItemMaterial | null;
 
-  @ApiProperty({ description: 'Size of the item, null is medium (workspace spec 062)', enum: ITEM_SIZES, nullable: true })
+  @ApiProperty({ description: 'Size of the item, null is medium', enum: ITEM_SIZES, nullable: true })
   size: ItemSize | null;
 
-  @ApiProperty({ description: 'Carats of a gem (workspace spec 062)', nullable: true, example: 5 })
+  @ApiProperty({ description: 'Carats of a gem', nullable: true, examples: [5] })
   carats: number | null;
 
-  @ApiProperty({ description: 'Class of a jewel (workspace spec 062)', enum: JEWELRY_CLASSES, nullable: true })
+  @ApiProperty({ description: 'Class of a jewel', enum: JEWELRY_CLASSES, nullable: true })
   jewelryClass: JewelryClass | null;
 
-  @ApiProperty({ description: 'Modern cut multiplier of a gem (workspace spec 062)', nullable: true, example: 5 })
+  @ApiProperty({ description: 'Modern cut multiplier of a gem', nullable: true, examples: [5] })
   cutFactor: number | null;
 
   @ApiProperty({
-    description: 'What an alchemist enchanted it with: item level, spells and properties (workspace spec 064)',
+    description: 'What an alchemist enchanted it with: item level, spells and properties',
     type: Object,
     nullable: true,
   })
   enchantment: ItemEnchantment | null;
 
-  @ApiProperty({ description: 'Charges of a charged item: max and current (workspace spec 067)', type: Object, nullable: true })
+  @ApiProperty({ description: 'Charges of a charged item: max and current', type: Object, nullable: true })
   charges: ItemCharges | null;
 
-  @ApiProperty({ description: 'Gems set in the item, with a copy of their data and magic traits (workspace spec 067)', type: [Object] })
+  @ApiProperty({ description: 'Gems set in the item, with a copy of their data and magic traits', type: [Object] })
   settings: ItemGemSetting[];
 
   static fromEntity(entity: Item): ItemDto {
@@ -160,6 +161,7 @@ export class ItemDto {
   }
 }
 
+@ApiSchema({ description: 'A page of items.' })
 export class ItemPageDto {
   @ApiProperty({
     type: [ItemDto],

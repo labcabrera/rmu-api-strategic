@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiExcludeController } from '@nestjs/swagger';
 import { SkipThrottle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../../infrastructure/security/jwt-auth.guard.js';
 
@@ -24,10 +24,10 @@ const PACKAGE = ((): Pick<ApiInfo, 'name' | 'version'> => {
 @SkipThrottle()
 @UseGuards(JwtAuthGuard)
 @Controller('v1/info')
-@ApiTags('Health')
+// Operational endpoint: for the platform, not part of the contract of the API.
+@ApiExcludeController()
 export class InfoController {
   @Get()
-  @ApiOperation({ operationId: 'getInfo', summary: 'Name, version and uptime of the API' })
   info(): ApiInfo {
     return { ...PACKAGE, uptimeSeconds: Math.round(process.uptime()) };
   }

@@ -1,0 +1,29 @@
+@startuml c4-context
+!include <C4/C4_Context>
+
+title rmu-api-strategic - System context
+
+Person(player, "Player or game master", "Uses the RMU Engine web application.")
+System(strategic, "rmu-api-strategic", "Campaigns of RMU Engine: games, factions, characters and their items.")
+System_Ext(frontends, "RMU Engine frontends", "Shell and micro frontends (strategic, tactical, tactical board).")
+System_Ext(tactical_api, "rmu-api-tactical", "Combats of a game, which reads characters and items.")
+System_Ext(catalog_apis, "RMU catalog APIs", "core, items, spells and npcs, which hold the catalogs characters are built from.")
+System_Ext(users_api, "rmu-api-users", "Users and friendships.")
+System_Ext(media_api, "rmu-api-media", "Images.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+System_Ext(kafka, "Kafka", "Event broker.")
+System_Ext(mongodb, "MongoDB", "Document database.")
+
+Rel(player, frontends, "Plays with")
+Rel(frontends, strategic, "Read and change games, factions, characters and items", "REST/HTTPS")
+Rel(tactical_api, strategic, "Reads characters and items, and applies the outcome of a combat", "REST/HTTP")
+Rel(strategic, catalog_apis, "Reads races, professions, skills, items, spells and NPCs", "REST/HTTP")
+Rel(strategic, users_api, "Reads friendships and user names", "REST/HTTP")
+Rel(strategic, media_api, "Deletes the images of a deleted game", "REST/HTTP")
+Rel(strategic, keycloak, "Reads the signing keys and gets its service token", "HTTP")
+Rel(strategic, kafka, "Publishes game, faction, character and item events", "Kafka")
+Rel(kafka, strategic, "Delivers realm, race, user and its own events", "Kafka")
+Rel(strategic, mongodb, "Stores games, factions, characters and items", "MongoDB wire protocol")
+
+SHOW_LEGEND()
+@enduml

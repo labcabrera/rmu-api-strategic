@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, ValidateNested } from 'class-validator';
 import { TreatInjuryCommand } from '../../../application/cqrs/commands/treat-injury.command.js';
@@ -7,24 +7,26 @@ import type { CastSupport, HealingType, TreatmentProcedure } from '../../../doma
 import { DIFFICULTIES, type Difficulty } from '../../../domain/value-objects/difficulty.vo.js';
 import type { TreatmentDifficulty } from '../../../domain/services/healing/injury-treatment-rules.js';
 
+@ApiSchema({ description: 'A healer from outside the game.' })
 export class ExternalHealerDto {
-  @ApiProperty({ example: 'Village healer' })
+  @ApiProperty({ examples: ['Village healer'], description: 'Name of the healer' })
   @IsString()
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Medicine bonus', example: 45 })
+  @ApiProperty({ description: 'Medicine bonus', examples: [45] })
   @IsInt()
   bonus: number;
 
-  @ApiPropertyOptional({ description: 'Herbalism bonus', example: 30 })
+  @ApiPropertyOptional({ description: 'Herbalism bonus', examples: [30] })
   @IsInt()
   @IsOptional()
   herbalismBonus?: number;
 }
 
+@ApiSchema({ description: 'Herbalism roll of a treatment with herbs.' })
 export class HerbalismRollDto {
-  @ApiProperty({ description: 'Unmodified Herbalism roll', example: 72 })
+  @ApiProperty({ description: 'Unmodified Herbalism roll', examples: [72] })
   @IsInt()
   roll: number;
 
@@ -33,14 +35,15 @@ export class HerbalismRollDto {
   @IsOptional()
   healerCharacterId?: string;
 
-  @ApiPropertyOptional({ description: 'Herbalism bonus (overrides the character one)', example: 30 })
+  @ApiPropertyOptional({ description: 'Herbalism bonus (overrides the character one)', examples: [30] })
   @IsInt()
   @IsOptional()
   bonus?: number;
 }
 
+@ApiSchema({ description: 'A treatment to apply to an injury, with its roll.' })
 export class TreatInjuryDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, example: 'splint' })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['splint'], description: 'Procedure to apply' })
   @IsIn(TREATMENT_PROCEDURES)
   procedure: TreatmentProcedure;
 
@@ -55,14 +58,14 @@ export class TreatInjuryDto {
   @IsOptional()
   healer?: ExternalHealerDto;
 
-  @ApiPropertyOptional({ description: 'Unmodified Medicine roll (not needed for magic)', example: 84 })
+  @ApiPropertyOptional({ description: 'Unmodified Medicine roll (not needed for magic)', examples: [84] })
   @IsInt()
   @IsOptional()
   roll?: number;
 
   @ApiPropertyOptional({
     description: 'Difficulty modifier chosen by the game master. Without it the server computes it from the core table',
-    example: 0,
+    examples: [0],
   })
   @IsInt()
   @IsOptional()
@@ -81,7 +84,7 @@ export class TreatInjuryDto {
 
   @ApiPropertyOptional({
     description:
-      'Herb item of the patient or of a character of its game (spec 062): +25 to Medicine and, when it treats the injury, ' +
+      'Herb item of the patient or of a character of its game: +25 to Medicine and, when it treats the injury, ' +
       '+50 to the recovery roll (+75 with magic). One dose is spent',
   })
   @IsString()
@@ -91,15 +94,15 @@ export class TreatInjuryDto {
   @ApiPropertyOptional({
     type: String,
     enum: CAST_SUPPORTS,
-    description: 'Cast on a leg (spec 068): the fastest pace is that of the cast alone, with a cane or with crutches',
+    description: 'Cast on a leg: the fastest pace is that of the cast alone, with a cane or with crutches',
   })
   @IsIn(CAST_SUPPORTS)
   @IsOptional()
   castSupport?: CastSupport;
 
   @ApiPropertyOptional({
-    description: 'Salve (spec 068): recovery modifier chosen by the game master, within the range of the core tables',
-    example: 10,
+    description: 'Salve: recovery modifier chosen by the game master, within the range of the core tables',
+    examples: [10],
   })
   @IsInt()
   @Min(-100)
@@ -130,28 +133,29 @@ export class TreatInjuryDto {
 }
 
 export class TreatmentDifficultyQueryDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, example: 'stitches' })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'], description: 'Procedure to apply' })
   @IsIn(TREATMENT_PROCEDURES)
   procedure: TreatmentProcedure;
 }
 
+@ApiSchema({ description: 'Difficulty of a procedure on an injury.' })
 export class TreatmentDifficultyDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, description: 'Procedure asked about' })
   procedure: TreatmentProcedure;
 
   @ApiPropertyOptional({ type: String, enum: DIFFICULTIES, description: 'Difficulty key, the head step included' })
   grade?: Difficulty;
 
-  @ApiProperty({ description: 'Steps harder because the injury is on the head', example: 0 })
+  @ApiProperty({ description: 'Steps harder because the injury is on the head', examples: [0] })
   headSteps: number;
 
-  @ApiProperty({ description: 'Modifier of the difficulty, the head step included', example: 0 })
+  @ApiProperty({ description: 'Modifier of the difficulty, the head step included', examples: [0] })
   base: number;
 
-  @ApiProperty({ description: 'Extra modifier of cauterizing a bleeding wound', example: 0 })
+  @ApiProperty({ description: 'Extra modifier of cauterizing a bleeding wound', examples: [0] })
   bleedingModifier: number;
 
-  @ApiProperty({ description: 'Difficulty modifier of the Medicine roll', example: 0 })
+  @ApiProperty({ description: 'Difficulty modifier of the Medicine roll', examples: [0] })
   difficulty: number;
 
   @ApiProperty({ description: 'A row of the core table matched (false: the medium default)' })

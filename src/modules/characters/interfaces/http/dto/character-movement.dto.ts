@@ -1,5 +1,7 @@
+import { ApiSchema } from '@nestjs/swagger';
 import { CharacterMovement } from '../../../domain/value-objects/character-movement.vo.js';
 
+@ApiSchema({ description: 'Movement rates of a character.' })
 export class CharacterMovementDto {
   baseMovementRate: number;
   modifiers: Record<string, number>;

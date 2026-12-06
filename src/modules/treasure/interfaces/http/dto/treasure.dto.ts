@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -28,8 +28,9 @@ import type { TreasureDie, TreasureLine } from '../../../domain/services/treasur
 const LINE_KINDS = ['gold', 'item', 'note'] as const;
 const MAX_TREASURE_DICE = 500;
 
+@ApiSchema({ description: 'A random treasure to work out, with the dice rolled.' })
 export class TreasureRollRequestDto {
-  @ApiProperty({ required: false, nullable: true, type: String, description: 'Codes of the book, e.g. "c, n, x"', example: 'c, n, x' })
+  @ApiProperty({ required: false, nullable: true, type: String, description: 'Codes of the book, e.g. "c, n, x"', examples: ['c, n, x'] })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -42,26 +43,26 @@ export class TreasureRollRequestDto {
   @IsOptional()
   wealth?: TreasureQuality[];
 
-  @ApiProperty({ required: false, enum: TREASURE_QUALITIES, isArray: true })
+  @ApiProperty({ required: false, enum: TREASURE_QUALITIES, isArray: true, description: 'Qualities of the lifestyle hoards to roll' })
   @IsArray()
   @ArrayMaxSize(20)
   @IsIn(TREASURE_QUALITIES, { each: true })
   @IsOptional()
   lifestyle?: TreasureQuality[];
 
-  @ApiProperty({ required: false, enum: TREASURE_QUALITIES, isArray: true })
+  @ApiProperty({ required: false, enum: TREASURE_QUALITIES, isArray: true, description: 'Qualities of the magic hoards to roll' })
   @IsArray()
   @ArrayMaxSize(20)
   @IsIn(TREASURE_QUALITIES, { each: true })
   @IsOptional()
   magic?: TreasureQuality[];
 
-  @ApiProperty({ required: false, description: 'Sum of the modifiers of 7-1c', example: 10 })
+  @ApiProperty({ required: false, description: 'Sum of the modifiers of 7-1c', examples: [10] })
   @IsNumber()
   @IsOptional()
   wealthModifier?: number;
 
-  @ApiProperty({ required: false, nullable: true, type: String })
+  @ApiProperty({ required: false, nullable: true, type: String, description: 'Identifier of the game, for its house rules' })
   @IsString()
   @IsOptional()
   gameId?: string | null;
@@ -75,7 +76,7 @@ export class TreasureRollRequestDto {
     required: false,
     type: [Number],
     description: 'The dice rolled by the client so far, in order. The answer has `pending` while another one is needed',
-    example: [45, 12],
+    examples: [[45, 12]],
   })
   @IsArray()
   @ArrayMaxSize(MAX_TREASURE_DICE)
@@ -101,8 +102,9 @@ export class TreasureRollRequestDto {
   }
 }
 
+@ApiSchema({ description: 'A line of a treasure.' })
 export class TreasureLineDto {
-  @ApiProperty({ enum: LINE_KINDS })
+  @ApiProperty({ enum: LINE_KINDS, description: 'Kind of line: gold, an item or a note for the game master' })
   @IsIn(LINE_KINDS)
   kind: (typeof LINE_KINDS)[number];
 
@@ -112,19 +114,19 @@ export class TreasureLineDto {
   @IsOptional()
   gold?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Identifier of the item type in the catalog' })
   @IsString()
   @IsNotEmpty()
   @IsOptional()
   itemTypeId?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Name of what the line gives' })
   @IsString()
   @MaxLength(200)
   @IsOptional()
   name?: string;
 
-  @ApiProperty({ required: false, nullable: true, type: Number })
+  @ApiProperty({ required: false, nullable: true, type: Number, description: 'Units of the item, or the gold of a line of gold' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
@@ -136,13 +138,13 @@ export class TreasureLineDto {
   @IsOptional()
   value?: number;
 
-  @ApiProperty({ required: false, nullable: true, type: Number })
+  @ApiProperty({ required: false, nullable: true, type: Number, description: 'Carats of a gem' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
   carats?: number | null;
 
-  @ApiProperty({ required: false, nullable: true, enum: JEWELRY_CLASSES })
+  @ApiProperty({ required: false, nullable: true, enum: JEWELRY_CLASSES, description: 'Class of a piece of jewelry' })
   @IsIn(JEWELRY_CLASSES)
   @IsOptional()
   jewelryClass?: JewelryClass | null;
@@ -152,7 +154,7 @@ export class TreasureLineDto {
   @IsOptional()
   size?: string | null;
 
-  @ApiProperty({ required: false, nullable: true, type: MagicItemRequestDto })
+  @ApiProperty({ required: false, nullable: true, type: MagicItemRequestDto, description: 'The magic item of the line' })
   @ValidateNested()
   @Type(() => MagicItemRequestDto)
   @IsOptional()
@@ -195,8 +197,9 @@ export class TreasureLineDto {
   }
 }
 
+@ApiSchema({ description: 'Lines of a treasure to give to a faction or a character.' })
 export class TreasureAwardDto {
-  @ApiProperty({ example: 'strategic-game-001' })
+  @ApiProperty({ examples: ['strategic-game-001'], description: 'Identifier of the game' })
   @IsString()
   @IsNotEmpty()
   gameId: string;
@@ -206,7 +209,7 @@ export class TreasureAwardDto {
   @Type(() => ItemHolderDto)
   holder: ItemHolderDto;
 
-  @ApiProperty({ type: [TreasureLineDto] })
+  @ApiProperty({ type: [TreasureLineDto], description: 'Lines of the treasure to give' })
   @IsArray()
   @ArrayMaxSize(MAX_AWARD_LINES)
   @ValidateNested({ each: true })
@@ -224,8 +227,9 @@ export class TreasureAwardDto {
   }
 }
 
+@ApiSchema({ description: 'What a treasure award created.' })
 export class TreasureAwardResultDto {
-  @ApiProperty({ type: [ItemDto] })
+  @ApiProperty({ type: [ItemDto], description: 'Items created by the award' })
   items: ItemDto[];
 
   @ApiProperty({ description: 'Gold given to the holder' })

@@ -1,9 +1,10 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 import { UpdateSkillCommand } from '../../../application/cqrs/commands/update-skill.command.js';
 
+@ApiSchema({ description: 'Changes to a skill of a character.' })
 export class UpdateSkillDto {
-  @ApiProperty({ description: 'The number of ranks in the skill', example: 3 })
+  @ApiProperty({ description: 'The number of ranks in the skill', examples: [3] })
   @IsNumber()
   ranks: number;
 

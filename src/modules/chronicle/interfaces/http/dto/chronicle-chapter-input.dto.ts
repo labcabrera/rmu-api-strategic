@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsIn, IsInt, IsNotEmpty, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import {
@@ -15,13 +15,14 @@ import {
 
 // The content has no @MaxLength: the aggregate rejects a longer one with the code chapter-content-too-long.
 
+@ApiSchema({ description: 'Data of a new chapter.' })
 export class CreateChronicleChapterDto {
   @ApiProperty({ description: 'Strategic game' })
   @IsString()
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ maxLength: MAX_CHAPTER_TITLE_LENGTH, example: 'The ford of the river' })
+  @ApiProperty({ maxLength: MAX_CHAPTER_TITLE_LENGTH, examples: ['The ford of the river'], description: 'Title of the chapter' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(MAX_CHAPTER_TITLE_LENGTH)
@@ -32,7 +33,11 @@ export class CreateChronicleChapterDto {
   @IsOptional()
   content?: string;
 
-  @ApiPropertyOptional({ enum: CHRONICLE_CHAPTER_VISIBILITIES, default: 'public' })
+  @ApiPropertyOptional({
+    enum: CHRONICLE_CHAPTER_VISIBILITIES,
+    default: 'public',
+    description: 'Who reads the chapter: every member of the game or only its masters',
+  })
   @IsIn(CHRONICLE_CHAPTER_VISIBILITIES)
   @IsOptional()
   visibility?: ChronicleChapterVisibility;
@@ -48,8 +53,9 @@ export class CreateChronicleChapterDto {
   }
 }
 
+@ApiSchema({ description: 'Changes to a chapter. Only the fields sent are changed.' })
 export class UpdateChronicleChapterDto {
-  @ApiPropertyOptional({ maxLength: MAX_CHAPTER_TITLE_LENGTH })
+  @ApiPropertyOptional({ maxLength: MAX_CHAPTER_TITLE_LENGTH, description: 'Title of the chapter' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(MAX_CHAPTER_TITLE_LENGTH)
@@ -61,7 +67,10 @@ export class UpdateChronicleChapterDto {
   @IsOptional()
   content?: string;
 
-  @ApiPropertyOptional({ enum: CHRONICLE_CHAPTER_VISIBILITIES })
+  @ApiPropertyOptional({
+    enum: CHRONICLE_CHAPTER_VISIBILITIES,
+    description: 'Who reads the chapter: every member of the game or only its masters',
+  })
   @IsIn(CHRONICLE_CHAPTER_VISIBILITIES)
   @IsOptional()
   visibility?: ChronicleChapterVisibility;
@@ -72,7 +81,7 @@ export class UpdateChronicleChapterDto {
   @IsOptional()
   campaignDate?: number | null;
 
-  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', example: 3 })
+  @ApiPropertyOptional({ description: 'Version the client read (from the GET); a different stored version is a 409', examples: [3] })
   @Type(() => Number)
   @IsInt()
   @Min(0)
@@ -93,6 +102,7 @@ export class UpdateChronicleChapterDto {
   }
 }
 
+@ApiSchema({ description: 'Identifiers of the chapters of a chronicle in their new order.' })
 export class ReorderChronicleChaptersDto {
   @ApiProperty({ description: 'Strategic game' })
   @IsString()

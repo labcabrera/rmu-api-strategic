@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -34,12 +34,13 @@ import {
 import { ITEM_HOLDER_KINDS, type ItemHolder } from '../../../domain/value-objects/item-holder.vo.js';
 import type { MagicItemQuote } from '../../../domain/services/magic-item-pricing.js';
 
+@ApiSchema({ description: 'A bonus of a magic item.' })
 export class MagicItemBonusDto {
-  @ApiProperty({ enum: MAGIC_BONUS_KINDS, example: 'ob' })
+  @ApiProperty({ enum: MAGIC_BONUS_KINDS, examples: ['ob'], description: 'What the bonus applies to' })
   @IsIn(MAGIC_BONUS_KINDS)
   kind: MagicBonusKind;
 
-  @ApiProperty({ example: 10 })
+  @ApiProperty({ examples: [10], description: 'Bonus it gives' })
   @IsNumber()
   value: number;
 
@@ -56,14 +57,15 @@ export class MagicItemBonusDto {
   against?: string | null;
 }
 
+@ApiSchema({ description: 'A spell held by a magic item.' })
 export class MagicItemSpellDto {
-  @ApiProperty({ example: 'Shock Bolt' })
+  @ApiProperty({ examples: ['Shock Bolt'], description: 'Name of the spell' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(200)
   name: string;
 
-  @ApiProperty({ example: 3 })
+  @ApiProperty({ examples: [3], description: 'Level of the spell' })
   @IsInt()
   @Min(0)
   @Max(100)
@@ -75,23 +77,28 @@ export class MagicItemSpellDto {
   @IsOptional()
   list?: string | null;
 
-  @ApiProperty({ enum: MAGIC_SPELL_USES, example: 'daily' })
+  @ApiProperty({
+    enum: MAGIC_SPELL_USES,
+    examples: ['daily'],
+    description: 'How the spell is used, such as constant, daily or with charges',
+  })
   @IsIn(MAGIC_SPELL_USES)
   use: MagicSpellUse;
 
-  @ApiProperty({ required: false, nullable: true, type: Number })
+  @ApiProperty({ required: false, nullable: true, type: Number, description: 'Uses a day, for a spell used daily' })
   @IsInt()
   @Min(0)
   @IsOptional()
   perDay?: number | null;
 }
 
+@ApiSchema({ description: 'A standard magic enhancement, priced from a table.' })
 export class StandardMagicRequestDto {
-  @ApiProperty({ enum: STANDARD_MAGIC_TABLES, example: 'weapon' })
+  @ApiProperty({ enum: STANDARD_MAGIC_TABLES, examples: ['weapon'], description: 'Price table of standard magic items to use' })
   @IsIn(STANDARD_MAGIC_TABLES)
   table: StandardMagicTable;
 
-  @ApiProperty({ example: 10 })
+  @ApiProperty({ examples: [10], description: 'Bonus of the item, the row of the table' })
   @IsInt()
   bonus: number;
 
@@ -102,36 +109,37 @@ export class StandardMagicRequestDto {
 }
 
 /** `MagicItemRequest` of workspace spec 067, plan section 3. */
+@ApiSchema({ description: 'A magic item to make from a base item.' })
 export class MagicItemRequestDto {
-  @ApiProperty({ example: 'longsword' })
+  @ApiProperty({ examples: ['longsword'], description: 'Identifier of the item type the magic item is made from' })
   @IsString()
   @IsNotEmpty()
   baseItemTypeId: string;
 
-  @ApiProperty({ required: false, nullable: true, type: String })
+  @ApiProperty({ required: false, nullable: true, type: String, description: 'Name of the magic item' })
   @IsString()
   @MaxLength(200)
   @IsOptional()
   name?: string | null;
 
-  @ApiProperty({ enum: MAGIC_ITEM_KINDS, example: 'weapon' })
+  @ApiProperty({ enum: MAGIC_ITEM_KINDS, examples: ['weapon'], description: 'Kind of magic item' })
   @IsIn(MAGIC_ITEM_KINDS)
   kind: MagicItemKind;
 
-  @ApiProperty({ required: false, nullable: true, type: Number })
+  @ApiProperty({ required: false, nullable: true, type: Number, description: 'Level of the item, for resistance rolls against it' })
   @IsInt()
   @Min(0)
   @IsOptional()
   itemLevel?: number | null;
 
-  @ApiProperty({ type: [MagicItemBonusDto] })
+  @ApiProperty({ type: [MagicItemBonusDto], description: 'Bonuses the item gives' })
   @IsArray()
   @ArrayMaxSize(20)
   @ValidateNested({ each: true })
   @Type(() => MagicItemBonusDto)
   bonuses: MagicItemBonusDto[];
 
-  @ApiProperty({ type: [MagicItemSpellDto] })
+  @ApiProperty({ type: [MagicItemSpellDto], description: 'Spells the item holds' })
   @IsArray()
   @ArrayMaxSize(20)
   @ValidateNested({ each: true })
@@ -144,7 +152,7 @@ export class MagicItemRequestDto {
   @IsOptional()
   charges?: number | null;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Whether the item must be attuned before it is used' })
   @IsBoolean()
   @IsOptional()
   attunement?: boolean;
@@ -197,18 +205,19 @@ export class MagicItemRequestDto {
   }
 }
 
+@ApiSchema({ description: 'A magic item to give to a character or a faction.' })
 export class CreateMagicItemDto extends MagicItemRequestDto {
-  @ApiProperty({ example: 'strategic-game-001' })
+  @ApiProperty({ examples: ['strategic-game-001'], description: 'Identifier of the game' })
   @IsString()
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Identifier of the faction that gets the item; instead of a character' })
   @IsString()
   @IsOptional()
   factionId?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Identifier of the character who gets the item; instead of a faction' })
   @IsString()
   @IsOptional()
   characterId?: string;
@@ -252,14 +261,15 @@ export class CreateMagicItemDto extends MagicItemRequestDto {
   }
 }
 
+@ApiSchema({ description: 'Price of a magic item and how it is worked out.' })
 export class MagicItemQuoteDto {
-  @ApiProperty({ example: 7 })
+  @ApiProperty({ examples: [7], description: 'Days an alchemist would take to make it' })
   days: number;
 
-  @ApiProperty({ example: 5 })
+  @ApiProperty({ examples: [5], description: 'Level of the item' })
   itemLevel: number;
 
-  @ApiProperty({ description: 'Gold of one unit, base item included', example: 25.5 })
+  @ApiProperty({ description: 'Gold of one unit, base item included', examples: [25.5] })
   price: number;
 
   @ApiProperty({ type: [String], description: 'How the price was made, for the game master' })
@@ -270,8 +280,9 @@ export class MagicItemQuoteDto {
   }
 }
 
+@ApiSchema({ description: 'Change to the charges of an item.' })
 export class ChangeItemChargesDto {
-  @ApiProperty({ required: false, description: 'Charges to add; negative spends them', example: -1 })
+  @ApiProperty({ required: false, description: 'Charges to add; negative spends them', examples: [-1] })
   @IsInt()
   @IsOptional()
   delta?: number;
@@ -290,14 +301,16 @@ export class ChangeItemChargesDto {
   }
 }
 
+@ApiSchema({ description: 'Cut to give to a gem.' })
 export class CutGemDto {
-  @ApiProperty({ enum: [5, 10], example: 5 })
+  @ApiProperty({ enum: [5, 10], examples: [5], description: 'Factor the cut multiplies the value of the gem by: 5 or 10' })
   @IsIn([5, 10])
   cutFactor: number;
 }
 
+@ApiSchema({ description: 'Gem to set in an item.' })
 export class SetGemDto {
-  @ApiProperty({ example: 'item-gem-001' })
+  @ApiProperty({ examples: ['item-gem-001'], description: 'Identifier of the gem to set, held by the same holder' })
   @IsString()
   @IsNotEmpty()
   gemItemId: string;

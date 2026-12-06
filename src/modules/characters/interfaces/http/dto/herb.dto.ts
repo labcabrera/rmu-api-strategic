@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -32,6 +32,7 @@ import {
 } from '../../../application/cqrs/handlers/herb.handlers.js';
 import { CharacterHPDto } from './character-hp.dto.js';
 
+@ApiSchema({ description: 'A dose of a healing herb to use.' })
 export class UseHerbDto {
   @ApiProperty({ description: 'Herb item of the character with a heal effect' })
   @IsString()
@@ -39,7 +40,7 @@ export class UseHerbDto {
   @MaxLength(100)
   itemId: string;
 
-  @ApiPropertyOptional({ description: 'Hits healed by the dose; rolled in the range of the herb when missing', example: 7 })
+  @ApiPropertyOptional({ description: 'Hits healed by the dose; rolled in the range of the herb when missing', examples: [7] })
   @IsInt()
   @Min(0)
   @IsOptional()
@@ -50,14 +51,15 @@ export class UseHerbDto {
   }
 }
 
+@ApiSchema({ description: 'Result of using a dose of a healing herb.' })
 export class UseHerbResultDto {
-  @ApiProperty({ description: 'Hits healed (the maximum hits cap the roll)', example: 5 })
+  @ApiProperty({ description: 'Hits healed (the maximum hits cap the roll)', examples: [5] })
   healed: number;
 
-  @ApiProperty({ description: 'Hits of the dose: the one sent or rolled', example: 7 })
+  @ApiProperty({ description: 'Hits of the dose: the one sent or rolled', examples: [7] })
   roll: number;
 
-  @ApiProperty({ type: CharacterHPDto })
+  @ApiProperty({ type: CharacterHPDto, description: 'Hits of the character after the herb' })
   hp: CharacterHPDto;
 
   @ApiProperty({ type: ItemDto, nullable: true, description: 'The herb after the dose; null when it was the last one' })
@@ -73,20 +75,22 @@ export class UseHerbResultDto {
   }
 }
 
+@ApiSchema({ description: 'A modifier of a search for herbs.' })
 export class HerbSearchModifierDto {
-  @ApiProperty({ example: 'herbalism' })
+  @ApiProperty({ examples: ['herbalism'], description: 'Key of the modifier' })
   @IsString()
   @IsNotEmpty()
   @MaxLength(100)
   key: string;
 
-  @ApiProperty({ example: 15 })
+  @ApiProperty({ examples: [15], description: 'Bonus or penalty it gives' })
   @IsNumber()
   value: number;
 }
 
+@ApiSchema({ description: 'A search for herbs in a biome, with its roll.' })
 export class SearchHerbsDto {
-  @ApiProperty({ enum: BIOMES, description: 'Biome code of Treasure Law table 2-3b', example: 'F' })
+  @ApiProperty({ enum: BIOMES, description: 'Biome code of Treasure Law table 2-3b', examples: ['F'] })
   @IsIn(BIOMES)
   biome: Biome;
 
@@ -103,21 +107,21 @@ export class SearchHerbsDto {
   @MaxLength(100, { each: true })
   herbItemTypeIds: string[];
 
-  @ApiProperty({ enum: HERB_SEARCH_SKILLS, example: 'survival' })
+  @ApiProperty({ enum: HERB_SEARCH_SKILLS, examples: ['survival'], description: 'Skill the search is rolled with' })
   @IsIn(HERB_SEARCH_SKILLS)
   skillId: HerbSearchSkill;
 
-  @ApiPropertyOptional({ description: 'Specialization of the skill (the biome of Survival)', example: 'forest' })
+  @ApiPropertyOptional({ description: 'Specialization of the skill (the biome of Survival)', examples: ['forest'] })
   @IsString()
   @MaxLength(100)
   @IsOptional()
   specialization?: string;
 
-  @ApiProperty({ description: 'Open-ended roll', example: 87 })
+  @ApiProperty({ description: 'Open-ended roll', examples: [87] })
   @IsInt()
   roll: number;
 
-  @ApiPropertyOptional({ description: 'Unmodified roll (66 is an unusual event)', example: 87 })
+  @ApiPropertyOptional({ description: 'Unmodified roll (66 is an unusual event)', examples: [87] })
   @IsInt()
   @IsOptional()
   unmodifiedRoll?: number;
@@ -169,12 +173,13 @@ export class SearchHerbsDto {
   }
 }
 
+@ApiSchema({ description: 'A herb looked for and what was found.' })
 export class HerbSearchHerbDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the item type in the catalog' })
   itemTypeId: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'Name of the herb' })
   name: string;
-  @ApiProperty({ nullable: true, description: 'Find code of the herb', example: 'h' })
+  @ApiProperty({ nullable: true, description: 'Find code of the herb', examples: ['h'] })
   difficulty: string | null;
   @ApiProperty({ type: [HerbSearchModifierDto], description: 'Difficulty, previous searches and several herbs' })
   modifiers: { key: string; value: number }[];
@@ -182,7 +187,10 @@ export class HerbSearchHerbDto {
   total: number;
   @ApiPropertyOptional({ description: 'Result of the absolute maneuver of core' })
   maneuverResult?: string;
-  @ApiProperty({ enum: ['found', 'not-found', 'absolute-failure', 'not-here'] })
+  @ApiProperty({
+    enum: ['found', 'not-found', 'absolute-failure', 'not-here'],
+    description: 'Result of the maneuver for this herb; none when it does not grow there',
+  })
   result: HerbSearchHerbResult['result'];
   @ApiPropertyOptional({ description: 'd10 of the doses, when found' })
   d10?: number;
@@ -192,26 +200,27 @@ export class HerbSearchHerbDto {
   itemIds: string[];
 }
 
+@ApiSchema({ description: 'Result of a search for herbs.' })
 export class HerbSearchResultDto {
-  @ApiProperty({ enum: BIOMES })
+  @ApiProperty({ enum: BIOMES, description: 'Biome searched' })
   biome: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'Whether the search was at high altitude' })
   highAltitude: boolean;
-  @ApiProperty({ enum: HERB_SEARCH_SKILLS })
+  @ApiProperty({ enum: HERB_SEARCH_SKILLS, description: 'Skill the search was rolled with' })
   skillId: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll of the maneuver sent' })
   roll: number;
   @ApiProperty({ description: 'Skill bonus used' })
   bonus: number;
-  @ApiProperty({ type: [HerbSearchModifierDto] })
+  @ApiProperty({ type: [HerbSearchModifierDto], description: 'Modifiers applied to the roll' })
   modifiers: { key: string; value: number }[];
   @ApiProperty({ description: 'Roll + bonus + modifiers, before the modifiers of each herb' })
   base: number;
-  @ApiProperty({ description: 'Hours of the search (half in a familiar area); the campaign clock does not advance', example: 10 })
+  @ApiProperty({ description: 'Hours of the search (half in a familiar area); the campaign clock does not advance', examples: [10] })
   hours: number;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Whether the roll was an unusual event, which the game master decides' })
   unusualEvent?: boolean;
-  @ApiProperty({ type: [HerbSearchHerbDto] })
+  @ApiProperty({ type: [HerbSearchHerbDto], description: 'Herbs looked for and what was found of each' })
   herbs: HerbSearchHerbDto[];
   @ApiProperty({ type: [ItemDto], description: 'Items with the doses found' })
   items: ItemDto[];

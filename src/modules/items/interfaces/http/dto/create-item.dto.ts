@@ -1,35 +1,36 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 import { CreateItemCommand } from '../../../application/cqrs/commands/create-item.command.js';
 import { WEAPON_WIELDER_SIZES } from '../../../domain/value-objects/item-weapon.vo.js';
 
+@ApiSchema({ description: 'Data of a new item.' })
 export class CreateItemDto {
-  @ApiProperty({ description: 'Game identifier', example: 'game-001', required: true })
+  @ApiProperty({ description: 'Game identifier', examples: ['game-001'], required: true })
   @IsString()
   @IsNotEmpty()
   gameId: string;
 
-  @ApiProperty({ type: String, description: 'Faction identifier', example: 'faction-001', required: false })
+  @ApiProperty({ type: String, description: 'Faction identifier', examples: ['faction-001'], required: false })
   @IsString()
   @IsOptional()
   factionId: string | null;
 
-  @ApiProperty({ description: 'Realm identifier from core module', example: 'character-001', required: false })
+  @ApiProperty({ description: 'Realm identifier from core module', examples: ['character-001'], required: false })
   @IsString()
   @IsOptional()
   characterId: string;
 
-  @ApiProperty({ description: 'Item type identifier', example: 'item-type-001', required: true })
+  @ApiProperty({ description: 'Item type identifier', examples: ['item-type-001'], required: true })
   @IsString()
   @IsNotEmpty()
   itemTypeId: string;
 
-  @ApiProperty({ type: String, description: 'Item name', example: 'Narsil', required: false })
+  @ApiProperty({ type: String, description: 'Item name', examples: ['Narsil'], required: false })
   @IsString()
   @IsOptional()
   name: string | null;
 
-  @ApiProperty({ type: Number, description: 'Amount of items (for stackable items)', example: '10', required: false })
+  @ApiProperty({ type: Number, description: 'Amount of items (for stackable items)', examples: ['10'], required: false })
   @IsNumber()
   @IsOptional()
   amount: number | null;
@@ -37,14 +38,14 @@ export class CreateItemDto {
   @ApiProperty({
     type: Number,
     description: 'Item cost in gold coints. If item is stackable cost is for each single item',
-    example: '0.42',
+    examples: ['0.42'],
     required: false,
   })
   @IsNumber()
   @IsOptional()
   cost: number | null;
 
-  @ApiProperty({ type: String, description: 'Game short description', example: 'Short game description' })
+  @ApiProperty({ type: String, description: 'Game short description', examples: ['Short game description'] })
   @IsString()
   @IsOptional()
   description: string | null;
@@ -52,7 +53,7 @@ export class CreateItemDto {
   @ApiProperty({
     type: String,
     description: 'Size the weapon is made for (weapons only). When missing, the wielder size is assumed',
-    example: 'medium',
+    examples: ['medium'],
     required: false,
     enum: WEAPON_WIELDER_SIZES,
   })

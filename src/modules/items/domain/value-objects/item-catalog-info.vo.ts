@@ -106,7 +106,7 @@ export type HerbGroup = 'antidote' | 'general' | 'injury' | 'life' | 'minor-heal
 /** Injury type a herb treats (Core Law 13-1a), or any. */
 export type HerbTreats = InjuryType | 'any';
 
-/** What a rule reads of the effect of a herb (workspace spec 062); the rest stays in the description. */
+/** What a rule reads of the effect of a herb; the rest stays in the description. */
 export interface HerbEffects {
   /** Hits restored, as a dice range. */
   heal: { min: number; max: number } | null;
