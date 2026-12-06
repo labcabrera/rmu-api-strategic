@@ -1,3 +1,15 @@
+# [0.8.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.7.0...0.8.0) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** mongoose 9.13.2 ([d883b74](https://github.com/labcabrera/rmu-api-strategic/commit/d883b747525196532c108dc8135988b989d8bcad))
+
+
+### Features
+
+* location header on created responses and described contract ([070f1fa](https://github.com/labcabrera/rmu-api-strategic/commit/070f1fac6cbec77587a82d1491c8672372fb1b0c))
+
 # [0.7.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.6.0...0.7.0) (2026-11-11)
 
 
