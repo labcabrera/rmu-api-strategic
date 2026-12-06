@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ItemArmor } from '../../../domain/value-objects/item-armor.vo.js';
 
+@ApiSchema({ description: 'Protection values of a piece of armor.' })
 export class ItemArmorDto {
   @ApiProperty({ description: 'Armor slot', type: String, required: true, examples: ['head'] })
   slot: string;

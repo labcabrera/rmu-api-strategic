@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsString, ValidateNested } from 'class-validator';
 import type { CharacterInfo } from '../../../domain/value-objects/character-info.vo.js';
 import { characterRealms, type CharacterRealm } from '../../../domain/value-objects/character-realm.vo.js';
 import { Type } from 'class-transformer';
 import { NamedEntityDto } from '../../../../shared/interfaces/http/dto/named-entity.dto.js';
 
+@ApiSchema({ description: 'Race, profession, realm and other basic data of a character.' })
 export class CharacterInfoDto {
   @ApiProperty({ description: 'Race identifier', type: NamedEntityDto })
   @ValidateNested()

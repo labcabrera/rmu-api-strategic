@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, ValidateNested } from 'class-validator';
 import { PassTimeCommand } from '../../../application/cqrs/commands/pass-time.command.js';
@@ -8,8 +8,9 @@ import { PASS_TIME_ACTIVITIES, type PassTimeActivity } from '../../../../games/d
 import { GameDto } from '../../../../games/interfaces/http/dto/game.dto.js';
 import { GameTimeLogCharacterDto } from '../../../../games/interfaces/http/dto/game-time-log.dto.js';
 
+@ApiSchema({ description: 'What one character does while time passes.' })
 export class PassTimeCharacterDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the character' })
   @IsString()
   characterId: string;
 
@@ -18,22 +19,23 @@ export class PassTimeCharacterDto {
   activity: PassTimeActivity;
 }
 
+@ApiSchema({ description: 'Time to pass in a campaign and what its characters do meanwhile.' })
 export class PassTimeDto {
-  @ApiProperty({ minimum: 0, maximum: MAX_PASS_DAYS, examples: [1] })
+  @ApiProperty({ minimum: 0, maximum: MAX_PASS_DAYS, examples: [1], description: 'Whole days that pass' })
   @Type(() => Number)
   @IsInt()
   @Min(0)
   @Max(MAX_PASS_DAYS)
   days: number;
 
-  @ApiProperty({ minimum: 0, maximum: 23, examples: [8] })
+  @ApiProperty({ minimum: 0, maximum: 23, examples: [8], description: 'Hours that pass besides the days' })
   @Type(() => Number)
   @IsInt()
   @Min(0)
   @Max(23)
   hours: number;
 
-  @ApiPropertyOptional({ maxLength: 500, examples: ['Journey to Bree'] })
+  @ApiPropertyOptional({ maxLength: 500, examples: ['Journey to Bree'], description: 'Free text for the time log' })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -72,22 +74,23 @@ export class PassTimeDto {
   }
 }
 
+@ApiSchema({ description: 'Result of passing time in a campaign.' })
 export class PassTimeResultDto {
   @ApiProperty({ type: GameDto, description: 'The game with its calendar after the step (unchanged on a dry run)' })
   game: GameDto;
-  @ApiProperty()
+  @ApiProperty({ description: 'Day of the campaign before the time passed' })
   fromDay: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Day of the campaign after it' })
   toDay: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Whole days that passed' })
   days: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Hours that passed besides the days' })
   hours: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Whether it was only a preview and nothing was stored' })
   dryRun: boolean;
-  @ApiProperty({ type: [GameTimeLogCharacterDto] })
+  @ApiProperty({ type: [GameTimeLogCharacterDto], description: 'What each character did and recovered' })
   characters: GameTimeLogCharacterDto[];
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the entry of the time log; null in a preview' })
   logEntryId?: string;
 
   static from(result: PassTimeResult): PassTimeResultDto {

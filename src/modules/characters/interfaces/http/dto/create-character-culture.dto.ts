@@ -1,8 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsInt, IsNotEmpty, IsOptional, IsString, Min, ValidateNested } from 'class-validator';
 import type { CreateCharacterCulture } from '../../../application/cqrs/commands/create-character.command.js';
 
+@ApiSchema({ description: 'Ranks of a culture given to one skill.' })
 export class CreateCharacterCultureAssignmentDto {
   @ApiProperty({ description: 'Index of the entry in culture.skillRanks', examples: [2] })
   @IsInt()
@@ -25,6 +26,7 @@ export class CreateCharacterCultureAssignmentDto {
   ranks: number;
 }
 
+@ApiSchema({ description: 'Culture of a new character and where its ranks go.' })
 export class CreateCharacterCultureDto {
   @ApiProperty({ description: 'Culture identifier', examples: ['urban'] })
   @IsString()

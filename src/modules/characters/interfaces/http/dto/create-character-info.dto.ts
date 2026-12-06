@@ -1,8 +1,9 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { ArrayMaxSize, IsArray, IsIn, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 import { CreateCharacterInfo } from '../../../application/cqrs/commands/create-character.command.js';
 import { CHARACTER_REALMS, type CharacterRealm } from '../../../domain/value-objects/character-realm.vo.js';
 
+@ApiSchema({ description: 'Race, profession, realm and other basic data of a new character.' })
 export class CreateCharacterInfoDto {
   @ApiProperty({ description: 'Race identifier' })
   @IsString()

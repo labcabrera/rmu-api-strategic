@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsNotEmpty, IsNumber, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { CharacterSkillCreationDto } from './character-skill.dto.js';
@@ -10,6 +10,7 @@ import { CreateCharacterInfoDto } from './create-character-info.dto.js';
 import type { StatKey } from '../../../domain/value-objects/character-stat.vo.js';
 import { CreateCharacterCultureDto } from './create-character-culture.dto.js';
 
+@ApiSchema({ description: 'Data of a new character.' })
 export class CreateCharacterDto {
   @ApiProperty({ description: 'Character name', examples: ['Sauron'] })
   @IsString()

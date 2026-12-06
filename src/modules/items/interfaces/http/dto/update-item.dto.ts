@@ -1,9 +1,10 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsNotEmpty, IsOptional, IsString, IsInt, Min } from 'class-validator';
 import { UpdateItemCommand } from '../../../application/cqrs/commands/update-item.command.js';
 import { WEAPON_WIELDER_SIZES } from '../../../domain/value-objects/item-weapon.vo.js';
 
+@ApiSchema({ description: 'Changes to an item. Only the fields sent are changed.' })
 export class UpdateItemDto {
   @ApiProperty({ type: String, description: 'Item name', examples: ['Narsil'], required: false })
   @IsString()

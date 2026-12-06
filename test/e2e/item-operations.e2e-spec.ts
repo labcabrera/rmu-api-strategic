@@ -200,6 +200,10 @@ describe('item operations (e2e)', () => {
     const sold = await as('other').post(`/v1/items/${item.id}/sale`, {});
     expect(sold.status, JSON.stringify(sold.body)).toBe(201);
     expect((sold.body as Body).item).toBeNull();
+    // Nothing is left of the item: Location takes to the entry of the ledger
+    const soldAt = new URL(sold.headers.location, `http://localhost/v1/items/${item.id}/sale`);
+    const ledgerOfSale = await as('other').get(soldAt.pathname + soldAt.search);
+    expect((ledgerOfSale.body as Body).content).toEqual([expect.objectContaining({ id: (sold.body as Body).entry.id, kind: 'sale' })]);
     expect((sold.body as Body).entry.price).toMatchObject({
       unitBase: 30,
       salePercent: 50,

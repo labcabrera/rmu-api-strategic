@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMinSize,
@@ -30,48 +30,50 @@ import {
 } from '../../../domain/value-objects/poison.vo.js';
 import { CharacterDto } from './character.dto.js';
 
+@ApiSchema({ description: 'A range of values of a poison.' })
 export class PoisonRangeDto {
-  @ApiProperty({ examples: [1] })
+  @ApiProperty({ examples: [1], description: 'Lowest value' })
   @IsInt()
   min: number;
 
-  @ApiProperty({ examples: [10] })
+  @ApiProperty({ examples: [10], description: 'Highest value' })
   @IsInt()
   max: number;
 }
 
+@ApiSchema({ description: 'A poison a character is exposed to.' })
 export class PoisonDataDto implements PoisonData {
   @ApiPropertyOptional({ description: 'Catalog item of the poison' })
   @IsOptional()
   @IsString()
   itemTypeId?: string;
 
-  @ApiProperty({ examples: ['Sleeping draught'] })
+  @ApiProperty({ examples: ['Sleeping draught'], description: 'Name of the poison' })
   @IsString()
   @MinLength(1)
   @MaxLength(200)
   name: string;
 
-  @ApiProperty({ type: String, enum: POISON_CATEGORIES })
+  @ApiProperty({ type: String, enum: POISON_CATEGORIES, description: 'Category of the poison, which decides its effects' })
   @IsIn(POISON_CATEGORIES)
   category: PoisonCategory;
 
-  @ApiProperty({ examples: [5] })
+  @ApiProperty({ examples: [5], description: 'Level of the poison, the attack level of the resistance roll' })
   @IsInt()
   @Min(0)
   level: number;
 
-  @ApiPropertyOptional({ type: String, enum: POISON_FORMS })
+  @ApiPropertyOptional({ type: String, enum: POISON_FORMS, description: 'How it gets into the body' })
   @IsOptional()
   @IsIn(POISON_FORMS)
   form?: PoisonForm;
 
-  @ApiPropertyOptional({ type: String, enum: POISON_SEVERITIES, nullable: true })
+  @ApiPropertyOptional({ type: String, enum: POISON_SEVERITIES, nullable: true, description: 'Worst severity the poison can reach' })
   @IsOptional()
   @IsIn(POISON_SEVERITIES)
   maxSeverity?: PoisonSeverity | null;
 
-  @ApiPropertyOptional({ type: PoisonRangeDto, nullable: true })
+  @ApiPropertyOptional({ type: PoisonRangeDto, nullable: true, description: 'Range of the hits it takes at once' })
   @IsOptional()
   @ValidateNested()
   @Type(() => PoisonRangeDto)
@@ -84,19 +86,21 @@ export class PoisonDataDto implements PoisonData {
   onsetRounds?: PoisonRangeDto | null;
 }
 
+@ApiSchema({ description: 'A modifier of the resistance roll against a poison.' })
 export class PoisonRrModifierDto implements PoisonRrModifier {
-  @ApiProperty({ examples: ['half-dose'] })
+  @ApiProperty({ examples: ['half-dose'], description: 'Key of the modifier' })
   @IsString()
   key: string;
 
-  @ApiProperty({ examples: [50] })
+  @ApiProperty({ examples: [50], description: 'Bonus or penalty it gives to the resistance roll' })
   @IsNumber()
   value: number;
 }
 
 /** `POST /v1/characters/:id/poisonings` (workspace spec 042). */
+@ApiSchema({ description: 'Exposure of a character to a poison, with its resistance roll.' })
 export class PoisonCharacterDto {
-  @ApiProperty({ type: PoisonDataDto })
+  @ApiProperty({ type: PoisonDataDto, description: 'The poison the character is exposed to' })
   @ValidateNested()
   @Type(() => PoisonDataDto)
   poison: PoisonDataDto;
@@ -111,7 +115,7 @@ export class PoisonCharacterDto {
   @IsNumber()
   bonus?: number;
 
-  @ApiPropertyOptional({ type: [PoisonRrModifierDto] })
+  @ApiPropertyOptional({ type: [PoisonRrModifierDto], description: 'Modifiers of the resistance roll' })
   @IsOptional()
   @IsArray()
   @ValidateNested({ each: true })
@@ -124,8 +128,9 @@ export class PoisonCharacterDto {
 }
 
 /** `POST /v1/characters/:id/injuries/:injuryId/antidote` (workspace spec 042). */
+@ApiSchema({ description: 'An antidote given for a poisoning.' })
 export class GiveAntidoteDto {
-  @ApiProperty({ type: String, enum: ANTIDOTE_SOURCES })
+  @ApiProperty({ type: String, enum: ANTIDOTE_SOURCES, description: 'Where the antidote comes from' })
   @IsIn(ANTIDOTE_SOURCES)
   source: AntidoteSource;
 
@@ -147,13 +152,13 @@ export class GiveAntidoteDto {
   @IsIn([...POISON_CATEGORIES, ANY_POISON], { each: true })
   categories?: string[];
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Level of the antidote' })
   @IsOptional()
   @IsInt()
   @Min(0)
   level?: number;
 
-  @ApiPropertyOptional({ nullable: true })
+  @ApiPropertyOptional({ nullable: true, description: 'Hours since the poisoning' })
   @IsOptional()
   @IsNumber()
   withinHours?: number | null;
@@ -163,8 +168,9 @@ export class GiveAntidoteDto {
   }
 }
 
+@ApiSchema({ description: 'Result of the exposure of a character to a poison.' })
 export class PoisonCharacterResultDto {
-  @ApiProperty({ type: CharacterDto })
+  @ApiProperty({ type: CharacterDto, description: 'The character after the exposure' })
   character: CharacterDto;
 
   @ApiProperty({ type: Object, description: 'roll, bonus, attack level, breakdown, total, required, resisted, failure, severity' })
@@ -182,14 +188,15 @@ export class PoisonCharacterResultDto {
   }
 }
 
+@ApiSchema({ description: 'Result of an antidote.' })
 export class AntidoteResultDto {
-  @ApiProperty({ type: CharacterDto })
+  @ApiProperty({ type: CharacterDto, description: 'The character after the antidote' })
   character: CharacterDto;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the poisoning treated' })
   injuryId: string;
 
-  @ApiProperty()
+  @ApiProperty({ description: 'Whether the antidote stopped the poison' })
   neutralized: boolean;
 
   static from(result: GiveAntidoteResult): AntidoteResultDto {

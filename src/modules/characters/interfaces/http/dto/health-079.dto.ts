@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsBoolean, IsIn, IsInt, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { AmputateLimbCommand, StrenuousFailureCommand } from '../../../application/cqrs/commands/health-079.commands.js';
@@ -11,16 +11,17 @@ import { LostLimbDto } from './character-health.dto.js';
 import { ExternalHealerDto } from './treat-injury.dto.js';
 
 /** Workspace spec 079, C1: an amputation with a Medicine roll. */
+@ApiSchema({ description: 'Amputation of an arm or a leg, with its Medicine roll.' })
 export class AmputateLimbDto {
   @ApiProperty({ type: String, enum: AMPUTATION_METHODS, description: 'surgical (-50, hours) or emergency (-30, cauterized)' })
   @IsIn(AMPUTATION_METHODS)
   method: AmputationMethod;
 
-  @ApiProperty({ type: String, enum: LOST_LIMB_LOCATIONS })
+  @ApiProperty({ type: String, enum: LOST_LIMB_LOCATIONS, description: 'Limb to amputate: an arm or a leg' })
   @IsIn(LOST_LIMB_LOCATIONS)
   location: LostLimbLocation;
 
-  @ApiProperty({ type: String, enum: BODY_SIDES })
+  @ApiProperty({ type: String, enum: BODY_SIDES, description: 'Side of the body, for an arm or a leg' })
   @IsIn(BODY_SIDES)
   side: BodySide;
 
@@ -72,15 +73,17 @@ export class AmputateLimbDto {
   }
 }
 
+@ApiSchema({ description: 'Critical a failed amputation causes.' })
 export class AmputationCriticalDto {
-  @ApiProperty({ examples: ['S'] })
+  @ApiProperty({ examples: ['S'], description: 'Type of the critical the failed amputation causes' })
   criticalType: string;
-  @ApiProperty({ examples: ['D'] })
+  @ApiProperty({ examples: ['D'], description: 'Severity of that critical' })
   criticalSeverity: string;
   @ApiProperty({ description: 'Results to move on the table (one lower)', examples: [-1] })
   resultShift: number;
 }
 
+@ApiSchema({ description: 'What a failed amputation causes.' })
 export class AmputationConsequenceDto {
   @ApiPropertyOptional({ type: AmputationCriticalDto, description: 'Failure: the critical the game master rolls' })
   critical?: AmputationCriticalDto;
@@ -88,24 +91,28 @@ export class AmputationConsequenceDto {
   systemShock?: { dice: number };
 }
 
+@ApiSchema({ description: 'Result of an amputation.' })
 export class AmputationResultDto {
-  @ApiProperty({ type: CharacterDto })
+  @ApiProperty({ type: CharacterDto, description: 'The character after the amputation' })
   character: CharacterDto;
-  @ApiProperty({ type: LostLimbDto })
+  @ApiProperty({ type: LostLimbDto, description: 'The limb lost; null when the amputation failed' })
   lostLimb: LostLimbDto;
-  @ApiProperty({ enum: ['absolute-failure', 'failure', 'partial-success', 'success', 'absolute-success'] })
+  @ApiProperty({
+    enum: ['absolute-failure', 'failure', 'partial-success', 'success', 'absolute-success'],
+    description: 'Outcome of the Medicine maneuver',
+  })
   result: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll of the maneuver sent' })
   roll: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Modifier of the difficulty: surgical or emergency' })
   difficulty: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll plus difficulty and modifiers' })
   total: number;
   @ApiProperty({ type: [Object], description: 'The total entry by entry with its rules' })
   breakdown: object[];
-  @ApiProperty({ type: [String] })
+  @ApiProperty({ type: [String], description: 'Identifiers of the injuries of the limb the amputation closed' })
   injuryIds: string[];
-  @ApiProperty({ type: AmputationConsequenceDto })
+  @ApiProperty({ type: AmputationConsequenceDto, description: 'What a failure causes; null on a success' })
   consequence: AmputationConsequenceDto;
 
   static from(result: AmputationResult): AmputationResultDto {
@@ -124,6 +131,7 @@ export class AmputationResultDto {
 }
 
 /** Workspace spec 079, C2: a strenuous activity failed while the injury recovered. */
+@ApiSchema({ description: 'A failed strenuous activity during the recovery of an injury.' })
 export class StrenuousFailureDto {
   @ApiPropertyOptional({ description: 'Absolute failure: the penalty left doubles', default: false })
   @IsBoolean()

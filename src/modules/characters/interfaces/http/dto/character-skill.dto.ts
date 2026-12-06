@@ -1,10 +1,11 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 import { CharacterSkill, type SkillDevPointsSpent } from '../../../domain/value-objects/character-skill.vo.js';
 import { isFightingStyleSkill } from '../../../domain/value-objects/fighting-styles.vo.js';
 import { freeStyleRanks, unallocatedStyleBonus } from '../../../domain/services/fighting-styles/style-allocation.js';
 import type { ProfessionalBonusType } from '../../../domain/value-objects/professional-bonus-type.vo.js';
 
+@ApiSchema({ description: 'An ability of a fighting style chosen by a character.' })
 export class StyleAbilitySelectionDto {
   @ApiProperty({ description: 'Ability of the fighting style', examples: ['lightning-reflexes'] })
   abilityId: string;
@@ -16,6 +17,7 @@ export class StyleAbilitySelectionDto {
   cost: number;
 }
 
+@ApiSchema({ description: 'A skill of a character with its ranks and bonus.' })
 export class CharacterSkillDto {
   @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   skillId: string;
@@ -130,6 +132,7 @@ export class CharacterSkillDto {
   }
 }
 
+@ApiSchema({ description: 'A skill of a new character.' })
 export class CharacterSkillCreationDto {
   @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   @IsString()

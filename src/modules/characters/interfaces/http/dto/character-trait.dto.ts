@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   CharacterTrait,
   type CharacterTraitSource,
@@ -9,6 +9,7 @@ import {
   type TraitRestriction,
 } from '../../../domain/value-objects/character-trait.vo.js';
 
+@ApiSchema({ description: 'A talent or flaw of a character.' })
 export class CharacterTraitDto {
   traitId: string;
   traitName: string;

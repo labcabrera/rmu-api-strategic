@@ -1,4 +1,4 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsBoolean, IsIn, IsInt, IsNumber, IsOptional, IsString, Max, Min, ValidateNested } from 'class-validator';
 import { UpdateInjuryCommand } from '../../../application/cqrs/commands/update-injury.command.js';
@@ -23,30 +23,42 @@ import type {
   InjuryType,
 } from '../../../domain/value-objects/injury.vo.js';
 
+@ApiSchema({ description: 'Permanent penalty of an injury, set by hand.' })
 export class UpdateInjuryPermanentDto {
   @ApiPropertyOptional({ description: 'Permanent penalty (negative)', examples: [-10] })
   @IsInt()
   penalty: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Permanent injury roll that set the penalty' })
   @IsInt()
   @IsOptional()
   roll?: number;
 }
 
 /** Workspace spec 068: limits of a splinted or cast limb, set by the game master. */
+@ApiSchema({ description: 'Limits of a splinted or cast limb, set by hand.' })
 export class UpdateInjuryLimitsDto {
-  @ApiPropertyOptional({ type: String, enum: PACES, nullable: true })
+  @ApiPropertyOptional({
+    type: String,
+    enum: PACES,
+    nullable: true,
+    description: 'Fastest pace a splinted or cast leg allows; null for no limit',
+  })
   @IsIn(PACES)
   @IsOptional()
   pace?: Pace | null;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Whether the limb cannot be used' })
   @IsBoolean()
   @IsOptional()
   limbUnusable?: boolean;
 
-  @ApiPropertyOptional({ type: Number, nullable: true, examples: [0.5] })
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    examples: [0.5],
+    description: 'Factor the maneuver penalty of the injury is multiplied by; null for none',
+  })
   @IsNumber()
   @Min(0)
   @Max(1)
@@ -54,55 +66,56 @@ export class UpdateInjuryLimitsDto {
   maneuverPenaltyFactor?: number | null;
 }
 
+@ApiSchema({ description: 'Changes to an injury. Only the fields sent are changed.' })
 export class UpdateInjuryDto {
-  @ApiPropertyOptional({ type: String, enum: INJURY_TYPES })
+  @ApiPropertyOptional({ type: String, enum: INJURY_TYPES, description: 'Kind of injury' })
   @IsIn(INJURY_TYPES)
   @IsOptional()
   type?: InjuryType;
 
-  @ApiPropertyOptional({ type: String, enum: INJURY_SEVERITIES })
+  @ApiPropertyOptional({ type: String, enum: INJURY_SEVERITIES, description: 'How serious it is' })
   @IsIn(INJURY_SEVERITIES)
   @IsOptional()
   severity?: InjurySeverity;
 
-  @ApiPropertyOptional({ type: String, enum: BODY_LOCATIONS })
+  @ApiPropertyOptional({ type: String, enum: BODY_LOCATIONS, description: 'Part of the body injured' })
   @IsIn(BODY_LOCATIONS)
   @IsOptional()
   location?: BodyLocation;
 
-  @ApiPropertyOptional({ type: String, enum: BODY_SIDES })
+  @ApiPropertyOptional({ type: String, enum: BODY_SIDES, description: 'Side of the body, for an arm or a leg' })
   @IsIn(BODY_SIDES)
   @IsOptional()
   side?: BodySide;
 
-  @ApiPropertyOptional({ examples: [-20] })
+  @ApiPropertyOptional({ examples: [-20], description: 'Penalty to maneuvers it gives now, as a negative number' })
   @IsInt()
   @IsOptional()
   penalty?: number;
 
-  @ApiPropertyOptional({ examples: [-30] })
+  @ApiPropertyOptional({ examples: [-30], description: 'Penalty it gave when it was suffered' })
   @IsInt()
   @IsOptional()
   initialPenalty?: number;
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Hits lost each round while it bleeds' })
   @IsInt()
   @Min(0)
   @IsOptional()
   bleeding?: number;
 
-  @ApiPropertyOptional({ type: String, enum: BLEEDING_CONTROLS })
+  @ApiPropertyOptional({ type: String, enum: BLEEDING_CONTROLS, description: 'How the bleeding was stopped; null while it is not' })
   @IsIn(BLEEDING_CONTROLS)
   @IsOptional()
   bleedingControl?: BleedingControl;
 
-  @ApiPropertyOptional({ enum: INJURY_FLAGS, isArray: true })
+  @ApiPropertyOptional({ enum: INJURY_FLAGS, isArray: true, description: 'Lasting risks of the injury, such as the loss of the limb' })
   @IsArray()
   @IsIn(INJURY_FLAGS, { each: true })
   @IsOptional()
   flags?: InjuryFlag[];
 
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Free text about the injury' })
   @IsString()
   @IsOptional()
   description?: string;
@@ -113,7 +126,7 @@ export class UpdateInjuryDto {
   @IsOptional()
   permanent?: UpdateInjuryPermanentDto;
 
-  @ApiPropertyOptional({ type: String, enum: INJURY_STATUSES })
+  @ApiPropertyOptional({ type: String, enum: INJURY_STATUSES, description: 'Whether it is active, recovering, permanent or healed' })
   @IsIn(INJURY_STATUSES)
   @IsOptional()
   status?: InjuryStatus;

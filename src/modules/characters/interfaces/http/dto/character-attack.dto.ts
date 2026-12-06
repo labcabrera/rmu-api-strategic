@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterAttack, type WeaponCategory } from '../../../domain/value-objects/character-attack.vo.js';
 import { CharacterAttackRange } from '../../../domain/value-objects/character-attack-range.vo.js';
 
@@ -20,6 +20,7 @@ export class CharacterAttackRangeDto {
   }
 }
 
+@ApiSchema({ description: 'An attack a character can make with what it has equipped.' })
 export class CharacterAttackDto {
   attackName: string;
   attackTable: string;

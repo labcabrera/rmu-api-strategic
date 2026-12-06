@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Item } from '../../../domain/aggregates/item.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import { ItemWeaponDto } from './item-weapon.dto.js';
@@ -13,6 +13,7 @@ import type { ItemMaterial } from '../../../domain/value-objects/item-material.v
 import type { ItemCharges, ItemEnchantment, ItemGemSetting } from '../../../domain/value-objects/item-enchantment.vo.js';
 import { ITEM_SIZES, type ItemSize, JEWELRY_CLASSES, type JewelryClass } from '../../../domain/services/item-unit-value.js';
 
+@ApiSchema({ description: 'An item held by a character or a faction.' })
 export class ItemDto {
   @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
@@ -160,6 +161,7 @@ export class ItemDto {
   }
 }
 
+@ApiSchema({ description: 'A page of items.' })
 export class ItemPageDto {
   @ApiProperty({
     type: [ItemDto],

@@ -1,8 +1,9 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { IsInt, IsOptional, IsString, MaxLength, Min } from 'class-validator';
 import { GameCalendar, START_DATE_MAX_LENGTH } from '../../../domain/value-objects/game-calendar.vo.js';
 
 /** Calendar of a campaign (workspace spec 065). */
+@ApiSchema({ description: 'Calendar of a campaign and its current date.' })
 export class GameCalendarDto {
   @ApiProperty({ description: 'Start date of the campaign, free text ("" when there is none)', examples: ['3 Víressë, 1640 T.A.'] })
   startDate: string;
@@ -26,6 +27,7 @@ export class GameCalendarDto {
   }
 }
 
+@ApiSchema({ description: 'Calendar of a new game.' })
 export class CreateGameCalendarDto {
   @ApiPropertyOptional({ description: 'Start date of the campaign, free text', examples: ['3 Víressë, 1640 T.A.'] })
   @IsString()
@@ -34,6 +36,7 @@ export class CreateGameCalendarDto {
   startDate?: string;
 }
 
+@ApiSchema({ description: 'Changes to the calendar of a game.' })
 export class UpdateGameCalendarDto extends CreateGameCalendarDto {
   @ApiPropertyOptional({ description: 'Correction of the elapsed days: it applies no effects on the characters', examples: [36] })
   @IsInt()

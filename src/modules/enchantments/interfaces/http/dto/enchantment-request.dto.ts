@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -31,13 +31,19 @@ import { POWER_LEVELS, type PowerLevel } from '../../../domain/value-objects/alc
 /** Spells an enchantment may embed. */
 const MAX_SPELLS = 30;
 
+@ApiSchema({ description: 'A spell to put into an item.' })
 export class EnchantmentSpellRequestDto {
   @ApiProperty({ description: 'Spell of rmu-api-spells the alchemist knows', examples: ['spell-001'] })
   @IsString()
   @IsNotEmpty()
   spellId: string;
 
-  @ApiProperty({ enum: ENCHANTMENT_SCOPES, required: false, default: 'normal' })
+  @ApiProperty({
+    enum: ENCHANTMENT_SCOPES,
+    required: false,
+    default: 'normal',
+    description: 'How much of the spell goes into the item, which sets its days and power points',
+  })
   @IsIn(ENCHANTMENT_SCOPES)
   @IsOptional()
   scope?: EnchantmentScope;
@@ -49,6 +55,7 @@ export class EnchantmentSpellRequestDto {
   target?: string | null;
 }
 
+@ApiSchema({ description: 'An enchantment to plan: the alchemist, the item and the spells.' })
 export class EnchantmentRequestDto {
   @ApiProperty({ description: 'Character that enchants', examples: ['character-001'] })
   @IsString()
@@ -60,7 +67,7 @@ export class EnchantmentRequestDto {
   @IsNotEmpty()
   itemId: string;
 
-  @ApiProperty({ type: [EnchantmentSpellRequestDto] })
+  @ApiProperty({ type: [EnchantmentSpellRequestDto], description: 'Spells to put into the item' })
   @IsArray()
   @ArrayMinSize(1)
   @ArrayMaxSize(MAX_SPELLS)
@@ -75,7 +82,12 @@ export class EnchantmentRequestDto {
   @IsOptional()
   batchSize?: number;
 
-  @ApiProperty({ enum: POWER_LEVELS, required: false, default: 'superior' })
+  @ApiProperty({
+    enum: POWER_LEVELS,
+    required: false,
+    default: 'superior',
+    description: 'Power level of the campaign, which multiplies the cost',
+  })
   @IsIn(POWER_LEVELS)
   @IsOptional()
   powerLevel?: PowerLevel;
@@ -99,6 +111,7 @@ export class EnchantmentRequestDto {
   }
 }
 
+@ApiSchema({ description: 'An enchantment to start, with its spellcasting rolls.' })
 export class CreateEnchantmentDto extends EnchantmentRequestDto {
   @ApiProperty({
     description: 'Open-ended SCR roll of each spell, by spell id',
@@ -126,6 +139,7 @@ export class CreateEnchantmentDto extends EnchantmentRequestDto {
   }
 }
 
+@ApiSchema({ description: 'Rolls on the failure tables for the failed spells of a project.' })
 export class EnchantmentFailureRollsDto {
   @ApiProperty({
     description: 'Open-ended failure roll of each failed spell, by spell id',
@@ -141,6 +155,7 @@ export class EnchantmentFailureRollsDto {
   }
 }
 
+@ApiSchema({ description: 'Days worked on a project.' })
 export class ProgressEnchantmentDto {
   @ApiProperty({ description: 'Days worked', minimum: 1, examples: [3] })
   @IsInt()
@@ -153,6 +168,7 @@ export class ProgressEnchantmentDto {
   }
 }
 
+@ApiSchema({ description: 'Changes to an enchantment project. Only the fields sent are changed.' })
 export class UpdateEnchantmentDto {
   @ApiProperty({ description: 'Extra days of the failure results (total)', required: false, minimum: 0 })
   @IsInt()
@@ -167,7 +183,7 @@ export class UpdateEnchantmentDto {
   @IsOptional()
   extraCost?: number;
 
-  @ApiProperty({ required: false, nullable: true })
+  @ApiProperty({ required: false, nullable: true, description: 'Free text about the project' })
   @IsString()
   @MaxLength(5000)
   @IsOptional()

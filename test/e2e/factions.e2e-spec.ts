@@ -36,6 +36,7 @@ describe('factions (e2e)', () => {
     it('creates a faction of the caller with empty management and publishes faction.created', async () => {
       const response = await as('owner').post('/v1/factions', { gameId, name: 'Rangers', shortDescription: 'Short' });
       expect(response.status).toBe(201);
+      expect(response.headers.location).toBe(`factions/${(response.body as { id: string }).id}`);
       expect(response.body).toMatchObject({
         gameId,
         name: 'Rangers',

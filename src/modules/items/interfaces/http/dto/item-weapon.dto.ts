@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ItemWeaponModeDto } from './item-weapon-mode.dto.js';
 import { ItemWeapon } from '../../../domain/value-objects/item-weapon.vo.js';
 
+@ApiSchema({ description: 'Combat values of a weapon.' })
 export class ItemWeaponDto {
   @ApiProperty({ description: 'Item identifier', type: String, required: true, examples: ['item-001'] })
   skillId: string;

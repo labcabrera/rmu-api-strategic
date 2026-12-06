@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsNotEmpty, IsOptional, IsString, ValidateNested } from 'class-validator';
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
@@ -7,6 +7,7 @@ import { GameOptionsDto } from './game-options.dto.js';
 import { GamePowerLevelDto } from './game-power-level.dto.js';
 import { CreateGameCalendarDto } from './game-calendar.dto.js';
 
+@ApiSchema({ description: 'Data of a new game.' })
 export class CreateGameDto {
   @ApiProperty({ description: 'Game name', examples: ['Mordor Campaign'] })
   @IsString()

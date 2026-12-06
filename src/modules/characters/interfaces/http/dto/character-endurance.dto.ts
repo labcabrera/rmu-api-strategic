@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 import { CharacterEndurance } from '../../../domain/value-objects/character-endurance.vo.js';
 
+@ApiSchema({ description: 'Endurance and fatigue of a character.' })
 export class CharacterEnduranceDto {
   @ApiProperty({ description: 'Custom bonus', examples: [5], default: 0 })
   @IsNumber()

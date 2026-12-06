@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterXP, type IntenseTrainingSkill, type StatGainPayment } from '../../../domain/value-objects/character-xp.vo.js';
 import type { WeaponDevelopmentType } from '../../../domain/value-objects/weapon-development-type.vo.js';
 
+@ApiSchema({ description: 'Experience, level and development points of a character.' })
 export class CharacterXPDto {
   @ApiProperty({ description: 'Current developed level of the character', examples: [2] })
   level: number;

@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Max, Min, ValidateNested } from 'class-validator';
 import { TreatInjuryCommand } from '../../../application/cqrs/commands/treat-injury.command.js';
@@ -7,8 +7,9 @@ import type { CastSupport, HealingType, TreatmentProcedure } from '../../../doma
 import { DIFFICULTIES, type Difficulty } from '../../../domain/value-objects/difficulty.vo.js';
 import type { TreatmentDifficulty } from '../../../domain/services/healing/injury-treatment-rules.js';
 
+@ApiSchema({ description: 'A healer from outside the game.' })
 export class ExternalHealerDto {
-  @ApiProperty({ examples: ['Village healer'] })
+  @ApiProperty({ examples: ['Village healer'], description: 'Name of the healer' })
   @IsString()
   @IsNotEmpty()
   name: string;
@@ -23,6 +24,7 @@ export class ExternalHealerDto {
   herbalismBonus?: number;
 }
 
+@ApiSchema({ description: 'Herbalism roll of a treatment with herbs.' })
 export class HerbalismRollDto {
   @ApiProperty({ description: 'Unmodified Herbalism roll', examples: [72] })
   @IsInt()
@@ -39,8 +41,9 @@ export class HerbalismRollDto {
   bonus?: number;
 }
 
+@ApiSchema({ description: 'A treatment to apply to an injury, with its roll.' })
 export class TreatInjuryDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['splint'] })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['splint'], description: 'Procedure to apply' })
   @IsIn(TREATMENT_PROCEDURES)
   procedure: TreatmentProcedure;
 
@@ -130,13 +133,14 @@ export class TreatInjuryDto {
 }
 
 export class TreatmentDifficultyQueryDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'] })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, examples: ['stitches'], description: 'Procedure to apply' })
   @IsIn(TREATMENT_PROCEDURES)
   procedure: TreatmentProcedure;
 }
 
+@ApiSchema({ description: 'Difficulty of a procedure on an injury.' })
 export class TreatmentDifficultyDto {
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, description: 'Procedure asked about' })
   procedure: TreatmentProcedure;
 
   @ApiPropertyOptional({ type: String, enum: DIFFICULTIES, description: 'Difficulty key, the head step included' })

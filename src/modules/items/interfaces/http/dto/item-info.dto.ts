@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ItemWeaponModeDto } from './item-weapon-mode.dto.js';
 import { ItemInfo } from '../../../domain/value-objects/item-info.vo.js';
 
+@ApiSchema({ description: 'Weight, price and other general data of an item.' })
 export class ItemInfoDto {
   @ApiProperty({ description: 'Item identifier', type: String, required: true, examples: ['item-001'] })
   length: number | null;

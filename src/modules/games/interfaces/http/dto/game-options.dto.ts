@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsIn, IsNumber, IsOptional } from 'class-validator';
 import {
   GameOptions,
@@ -11,6 +11,7 @@ import {
   type TalentPolicy,
 } from '../../../domain/value-objects/game-options.vo.js';
 
+@ApiSchema({ description: 'Optional rules of a game.' })
 export class GameOptionsDto {
   @ApiProperty({ description: 'Experience multiplier', type: Number, default: 1.0, examples: [1.0] })
   @IsNumber()

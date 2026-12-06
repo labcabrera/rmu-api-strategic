@@ -1,8 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsNumber, IsOptional, IsString } from 'class-validator';
 import { CreateItemCommand } from '../../../application/cqrs/commands/create-item.command.js';
 import { WEAPON_WIELDER_SIZES } from '../../../domain/value-objects/item-weapon.vo.js';
 
+@ApiSchema({ description: 'Data of a new item.' })
 export class CreateItemDto {
   @ApiProperty({ description: 'Game identifier', examples: ['game-001'], required: true })
   @IsString()

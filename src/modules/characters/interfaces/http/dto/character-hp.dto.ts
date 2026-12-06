@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterHP } from '../../../domain/value-objects/character-hp.vo.js';
 
+@ApiSchema({ description: 'Hits of a character.' })
 export class CharacterHPDto {
   @ApiProperty({ description: 'Maximum HP', examples: [100] })
   max: number;

@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 import { AddSkillCommand } from '../../../application/cqrs/commands/add-skill.command.js';
 
+@ApiSchema({ description: 'A skill to add to a character.' })
 export class AddSkillDto {
   @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   @IsString()

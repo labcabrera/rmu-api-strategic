@@ -1,5 +1,5 @@
 import { MAX_FACTION_PLAYERS } from '../../../domain/aggregates/faction.js';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { ArrayMaxSize, IsArray, IsOptional, IsString, IsInt, Min, ValidateNested } from 'class-validator';
 import { UpdateFactionCommand } from '../../../application/cqrs/commands/update-faction.command.js';
@@ -10,6 +10,7 @@ import { FactionNpcInputDto } from './faction-npc.dto.js';
  * The gold of a faction is not part of the PATCH (F-strategic-16): it changes through add-gold,
  * which only the owner of the game or an admin may call. A `management` field sent by a client is dropped.
  */
+@ApiSchema({ description: 'Changes to a faction. Only the fields sent are changed.' })
 export class UpdateFactionDto {
   @ApiProperty({ description: 'Game name', examples: ['Mordor Campaign'], required: false })
   @IsString()

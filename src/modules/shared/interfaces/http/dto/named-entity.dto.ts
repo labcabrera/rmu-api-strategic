@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { NamedEntity } from '../../../domain/entities/named-entity.js';
 
+@ApiSchema({ description: 'Reference to another entity by identifier and name.' })
 export class NamedEntityDto {
   @ApiProperty({ description: 'Entity identifier', minimum: 0, examples: ['foo-entity-001'], type: String })
   id: string;

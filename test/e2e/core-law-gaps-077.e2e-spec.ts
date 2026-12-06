@@ -86,10 +86,7 @@ describe('Core Law gaps (e2e, spec 077)', () => {
       const linked = await add({ traitId: 'e2e-weakness', tier: 2, linkedTo: { traitId: 'e2e-knack', specialization: 'perception' } });
       expect(linked.status, JSON.stringify(linked.body)).toBe(200);
       expect(traits(linked.body).find(t => t.traitId === 'e2e-weakness')).toMatchObject({ cost: -10, linkedTo: { traitId: 'e2e-knack' } });
-      const blocked = await as('owner').delete(`/v1/characters/${character.id}/traits`, {
-        traitId: 'e2e-knack',
-        specialization: 'perception',
-      });
+      const blocked = await as('owner').delete(`/v1/characters/${character.id}/traits?traitId=e2e-knack&specialization=perception`);
       expect(blocked.body).toMatchObject({ code: 'err-trait-has-linked-flaws' });
 
       const lowered = await add({ traitId: 'e2e-weakness', tier: 1 });

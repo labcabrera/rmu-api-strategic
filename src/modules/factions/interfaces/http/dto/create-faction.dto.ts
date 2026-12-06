@@ -1,9 +1,10 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNotEmpty, IsObject, IsOptional, IsString, ValidateNested } from 'class-validator';
 import { CreateFactionCommand } from '../../../application/cqrs/commands/create-faction.command.js';
 import { FactionManagementDto } from './faction.dto.js';
 
+@ApiSchema({ description: 'Data of a new faction.' })
 export class CreateFactionDto {
   @ApiProperty({ description: 'Strategic game identifier', examples: ['strategic-game-01'] })
   @IsString()

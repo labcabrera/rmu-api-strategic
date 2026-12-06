@@ -1,6 +1,7 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterArmor, CharacterDefense, CharacterShield } from '../../../domain/value-objects/character-defense.vo.js';
 
+@ApiSchema({ description: 'Armor a character wears and its effects.' })
 export class CharacterArmorDto {
   @ApiProperty({ type: Number, description: 'Armor type (AT)', required: false, examples: [5] })
   at: number | null;
@@ -47,6 +48,7 @@ export class CharacterShieldDto {
   }
 }
 
+@ApiSchema({ description: 'Defensive bonus of a character and what it is made of.' })
 export class CharacterDefenseDto {
   @ApiProperty({ description: 'Defensive bonus (BD)' })
   defensiveBonus: number;

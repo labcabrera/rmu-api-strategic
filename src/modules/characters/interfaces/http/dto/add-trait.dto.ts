@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -19,6 +19,7 @@ import { DEV_POINTS_POOL_CHOICES, type DevPointsPoolChoice } from '../../../doma
 import { MULTILINGUAL_SKILL_IDS, type MultilingualSkillId } from '../../../domain/services/traits/multilingual.js';
 import { DEV_POINTS_POOL_DESCRIPTION } from './dev-points-pool.dto.js';
 
+@ApiSchema({ description: 'Ranks in a language granted by a talent.' })
 export class LanguageRanksDto {
   @ApiProperty({ enum: MULTILINGUAL_SKILL_IDS, description: 'Spoken or written language', examples: ['language-spoken'] })
   @IsIn(MULTILINGUAL_SKILL_IDS)
@@ -36,6 +37,7 @@ export class LanguageRanksDto {
 }
 
 /** Workspace spec 077, C11: the prerequisite the game master grants (training or milestone). */
+@ApiSchema({ description: 'A prerequisite of a talent the game master grants.' })
 export class TraitPrerequisiteDto {
   @ApiProperty({
     enum: TRAIT_ACQUISITION_TYPES,
@@ -53,6 +55,7 @@ export class TraitPrerequisiteDto {
 }
 
 /** Workspace spec 077, C11: the talent of the character a flaw is taken with. */
+@ApiSchema({ description: 'The talent a flaw is taken with.' })
 export class TraitLinkDto {
   @ApiProperty({ description: 'Talent of the character', examples: ['prodigy'] })
   @IsString()
@@ -66,6 +69,7 @@ export class TraitLinkDto {
 }
 
 /** Workspace spec 077, C12. */
+@ApiSchema({ description: 'Situations a trait is limited to.' })
 export class TraitRestrictionDto {
   @ApiProperty({ description: 'The situations the trait acts in', examples: ['Only underground'] })
   @IsString()
@@ -73,6 +77,7 @@ export class TraitRestrictionDto {
   note: string;
 }
 
+@ApiSchema({ description: 'A talent or flaw to add to a character.' })
 export class AddTraitDto {
   @ApiProperty({ description: 'Trait identifier', examples: ['prodigy'] })
   @IsString()

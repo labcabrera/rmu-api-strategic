@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterDefenseDto } from './character-defense.dto.js';
 import { CharacterEnduranceDto } from './character-endurance.dto.js';
 import { effectiveSizeId } from '../../../domain/services/traits/effective-size.js';
@@ -22,6 +22,7 @@ import { STAT_KEYS, type StatKey } from '../../../domain/value-objects/character
 import type { CharacterStatus } from '../../../domain/value-objects/character-status.vo.js';
 import { CharacterConditionDto, HealthSummaryDto, InjuryDto, LostLimbDto, TemporaryModifierDto } from './character-health.dto.js';
 
+@ApiSchema({ description: 'A character with its whole sheet.' })
 export class CharacterDto {
   @ApiProperty({
     enum: ['manage', 'write', 'read'],
@@ -160,6 +161,7 @@ export class CharacterDto {
   }
 }
 
+@ApiSchema({ description: 'A page of characters.' })
 export class CharacterPageDto {
   @ApiProperty({ type: [CharacterDto], description: 'Characters' })
   content: CharacterDto[];

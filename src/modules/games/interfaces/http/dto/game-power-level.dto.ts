@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsInt, IsNumber, IsOptional, Max, Min } from 'class-validator';
 import {
   GAME_POWER_LEVEL_PRESETS,
@@ -7,6 +7,7 @@ import {
   resolvePowerLevel,
 } from '../../../domain/value-objects/game-power-level.vo.js';
 
+@ApiSchema({ description: 'Power level of a campaign: the values its characters are built with.' })
 export class GamePowerLevelDto {
   @ApiProperty({ description: 'Base development points', type: Number })
   @IsNumber()

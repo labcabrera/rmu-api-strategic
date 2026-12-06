@@ -1,6 +1,16 @@
 import { Body, Controller, Get, Headers, HttpCode, Param, Post, Query, Res, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiExtraModels, ApiHeader, ApiOkResponse, ApiOperation, ApiQuery, ApiTags, getSchemaPath } from '@nestjs/swagger';
+import {
+  ApiBody,
+  ApiExtraModels,
+  ApiHeader,
+  ApiOkResponse,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+  getSchemaPath,
+  ApiParam,
+} from '@nestjs/swagger';
 import type { Response } from 'express';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
@@ -37,7 +47,12 @@ export class ExportController {
   ) {}
 
   @Get('characters/:id/export')
-  @ApiOperation({ operationId: 'exportCharacter', summary: 'Export a character with its items to a file' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'exportCharacter',
+    description: 'Returns a character and its items as a JSON file to download. The file can be imported into any faction.',
+    summary: 'Export a character with its items to a file',
+  })
   @ApiOkResponse(EXPORT_FILE_DOC)
   @ApiErrors({ 403: 'Not the owner of the character, the owner of its game or an admin', 404: 'Character not found' })
   async exportCharacter(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser, @Res({ passthrough: true }) res: Response) {
@@ -48,7 +63,12 @@ export class ExportController {
   }
 
   @Get('factions/:id/export')
-  @ApiOperation({ operationId: 'exportFaction', summary: 'Export a faction with its armory, gold and characters to a file' })
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
+  @ApiOperation({
+    operationId: 'exportFaction',
+    description: 'Returns a faction with its armory, its gold and its characters as a JSON file to download.',
+    summary: 'Export a faction with its armory, gold and characters to a file',
+  })
   @ApiOkResponse(EXPORT_FILE_DOC)
   @ApiErrors({ 403: 'Not the owner of the game or an admin', 404: 'Faction not found' })
   async exportFaction(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser, @Res({ passthrough: true }) res: Response) {
@@ -58,8 +78,11 @@ export class ExportController {
 
   @Post('factions/:id/character-imports')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the faction' })
   @ApiOperation({
     operationId: 'importCharacter',
+    description:
+      'Imports a character into a faction from a character file, or one character of a faction file. With `dryRun` it only returns what the import would do. Files of older formats are brought up to the current one.',
     summary: 'Import a character into a faction, from a character file or one character of a faction file',
   })
   @ApiBody(EXPORT_FILE_DOC)
@@ -90,7 +113,13 @@ export class ExportController {
 
   @Post('strategic-games/:id/faction-imports')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'importFaction', summary: 'Import a faction with its armory and characters into a strategic game' })
+  @ApiParam({ name: 'id', description: 'Identifier of the game' })
+  @ApiOperation({
+    operationId: 'importFaction',
+    description:
+      'Imports a faction with its armory and its characters into a game. With `dryRun` it only returns what the import would do.',
+    summary: 'Import a faction with its armory and characters into a strategic game',
+  })
   @ApiBody(EXPORT_FILE_DOC)
   @ApiHeader({ name: FILE_NAME_HEADER, required: false, description: 'Name of the file, kept in the item ledger' })
   @ApiQuery({ name: 'dryRun', required: false, type: Boolean })

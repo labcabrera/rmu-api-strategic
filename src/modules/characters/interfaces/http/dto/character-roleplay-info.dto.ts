@@ -1,6 +1,8 @@
+import { ApiSchema } from '@nestjs/swagger';
 import { IsNumber, IsOptional, IsString } from 'class-validator';
 import type { CharacterGender, CharacterRoleplayInfo } from '../../../domain/value-objects/character-roleplay-info.vo.js';
 
+@ApiSchema({ description: 'Appearance and personality of a character.' })
 export class CharacterRoleplayInfoDto {
   @IsOptional()
   @IsString()

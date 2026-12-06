@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
@@ -94,12 +94,13 @@ export class ItemInstanceFieldsDto {
   }
 }
 
+@ApiSchema({ description: 'The character or faction that holds an item.' })
 export class ItemHolderDto {
-  @ApiProperty({ enum: ITEM_HOLDER_KINDS, examples: ['character'] })
+  @ApiProperty({ enum: ITEM_HOLDER_KINDS, examples: ['character'], description: 'Whether the holder is a character or a faction' })
   @IsIn(ITEM_HOLDER_KINDS)
   kind: ItemHolderKind;
 
-  @ApiProperty({ examples: ['character-001'] })
+  @ApiProperty({ examples: ['character-001'], description: 'Identifier of the character or faction' })
   @IsString()
   @IsNotEmpty()
   id: string;
@@ -109,23 +110,25 @@ export class ItemHolderDto {
   }
 }
 
+@ApiSchema({ description: 'A modifier of a roll.' })
 export class RollModifierDto {
-  @ApiProperty({ examples: ['merchant-trading'] })
+  @ApiProperty({ examples: ['merchant-trading'], description: 'Key of the modifier' })
   @IsString()
   @IsNotEmpty()
   key: string;
 
-  @ApiProperty({ examples: [-25] })
+  @ApiProperty({ examples: [-25], description: 'Bonus or penalty it gives to the roll' })
   @IsNumber()
   value: number;
 }
 
+@ApiSchema({ description: 'Trading maneuver that adjusts a price.' })
 export class TradingRequestDto {
   @ApiProperty({ description: 'Open-ended roll of the active side (the buyer, or the seller)', examples: [87] })
   @IsNumber()
   roll: number;
 
-  @ApiProperty({ required: false, examples: [87] })
+  @ApiProperty({ required: false, examples: [87], description: 'Dice of the roll before any bonus, to tell an unusual event' })
   @IsNumber()
   @IsOptional()
   unmodifiedRoll?: number;
@@ -153,6 +156,7 @@ export class TradingRequestDto {
   }
 }
 
+@ApiSchema({ description: 'A market condition that changes a price.' })
 export class PriceFactorSelectionDto {
   @ApiProperty({ description: 'Key of a market condition of the trading tables of core', examples: ['supply-demand'] })
   @IsString()
@@ -179,13 +183,14 @@ export class PriceFactorSelectionDto {
   }
 }
 
+@ApiSchema({ description: 'A line of a purchase order.' })
 export class PurchaseOrderLineDto extends ItemInstanceFieldsDto {
-  @ApiProperty({ examples: ['longsword'] })
+  @ApiProperty({ examples: ['longsword'], description: 'Identifier of the item type in the catalog' })
   @IsString()
   @IsNotEmpty()
   itemTypeId: string;
 
-  @ApiProperty({ examples: [1] })
+  @ApiProperty({ examples: [1], description: 'Units to buy' })
   @IsNumber()
   @Min(0.001)
   amount: number;
@@ -225,6 +230,7 @@ class PurchaseOrderTermsDto {
   powerLevel?: PowerLevel;
 }
 
+@ApiSchema({ description: 'Purchase of several item types at once.' })
 export class PurchaseOrderDto extends PurchaseOrderTermsDto {
   @ApiProperty({ type: ItemHolderDto, description: 'The character or faction that buys' })
   @ValidateNested()
@@ -258,6 +264,7 @@ export class PurchaseOrderDto extends PurchaseOrderTermsDto {
   }
 }
 
+@ApiSchema({ description: 'Purchase order to price without making it.' })
 export class QuotePurchaseOrderDto extends PurchaseOrderTermsDto {
   @ApiProperty({ type: ItemHolderDto, required: false, description: 'The buyer, for the Trading bonus of its sheet' })
   @ValidateNested()
@@ -276,13 +283,14 @@ export class QuotePurchaseOrderDto extends PurchaseOrderTermsDto {
   }
 }
 
+@ApiSchema({ description: 'Purchase of items of a catalog type.' })
 export class PurchaseItemDto extends ItemInstanceFieldsDto {
   @ApiProperty({ type: ItemHolderDto, description: 'The character or faction that buys' })
   @ValidateNested()
   @Type(() => ItemHolderDto)
   buyer: ItemHolderDto;
 
-  @ApiProperty({ examples: ['longsword'] })
+  @ApiProperty({ examples: ['longsword'], description: 'Identifier of the item type in the catalog' })
   @IsString()
   @IsNotEmpty()
   itemTypeId: string;
@@ -292,7 +300,7 @@ export class PurchaseItemDto extends ItemInstanceFieldsDto {
   @IsOptional()
   gameId?: string;
 
-  @ApiProperty({ required: false, examples: [1] })
+  @ApiProperty({ required: false, examples: [1], description: 'Units to buy' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
@@ -309,30 +317,38 @@ export class PurchaseItemDto extends ItemInstanceFieldsDto {
   @IsOptional()
   payer?: PayerMode;
 
-  @ApiProperty({ type: TradingRequestDto, required: false })
+  @ApiProperty({
+    type: TradingRequestDto,
+    required: false,
+    description: 'Trading maneuver that adjusts the price; without it the price is not negotiated',
+  })
   @ValidateNested()
   @Type(() => TradingRequestDto)
   @IsOptional()
   trading?: TradingRequestDto;
 
-  @ApiProperty({ required: false, examples: ['Narsil'] })
+  @ApiProperty({ required: false, examples: ['Narsil'], description: 'Name for the item; the name of its type when missing' })
   @IsString()
   @MaxLength(200)
   @IsOptional()
   name?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Free text about the item' })
   @IsString()
   @MaxLength(2000)
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ required: false, enum: WEAPON_WIELDER_SIZES })
+  @ApiProperty({
+    required: false,
+    enum: WEAPON_WIELDER_SIZES,
+    description: 'Size category the item is made for; the size of the holder when missing',
+  })
   @IsIn(WEAPON_WIELDER_SIZES)
   @IsOptional()
   wielderSize?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Whether the character carries it from the start' })
   @IsBoolean()
   @IsOptional()
   carried?: boolean;
@@ -365,6 +381,7 @@ export class PurchaseItemDto extends ItemInstanceFieldsDto {
   }
 }
 
+@ApiSchema({ description: 'Sale of an item or of units of a stack.' })
 export class SellItemDto {
   @ApiProperty({ required: false, description: 'Units of a stack; by default all of them' })
   @IsNumber()
@@ -391,7 +408,11 @@ export class SellItemDto {
   @IsOptional()
   factors?: PriceFactorSelectionDto[];
 
-  @ApiProperty({ type: TradingRequestDto, required: false })
+  @ApiProperty({
+    type: TradingRequestDto,
+    required: false,
+    description: 'Trading maneuver that adjusts the price; without it the price is not negotiated',
+  })
   @ValidateNested()
   @Type(() => TradingRequestDto)
   @IsOptional()
@@ -427,8 +448,9 @@ export class SellItemDto {
   }
 }
 
+@ApiSchema({ description: 'Transfer of an item to another holder.' })
 export class TransferItemDto {
-  @ApiProperty({ type: ItemHolderDto })
+  @ApiProperty({ type: ItemHolderDto, description: 'Character or faction that gets the item' })
   @ValidateNested()
   @Type(() => ItemHolderDto)
   to: ItemHolderDto;
@@ -444,14 +466,15 @@ export class TransferItemDto {
   }
 }
 
+@ApiSchema({ description: 'Units of an item to throw away.' })
 export class DiscardItemDto {
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Units to throw away; all of them when missing' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
   amount?: number;
 
-  @ApiProperty({ required: false, examples: ['Lost in the river'] })
+  @ApiProperty({ required: false, examples: ['Lost in the river'], description: 'Free text for the ledger entry' })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -463,6 +486,7 @@ export class DiscardItemDto {
 }
 
 /** `POST /v1/items/:id/coating` (workspace spec 042). */
+@ApiSchema({ description: 'Poison to coat a weapon with.' })
 export class CoatItemDto {
   @ApiProperty({ description: 'Liquid or paste poison of the same holder: one dose is spent' })
   @IsString()
@@ -474,18 +498,19 @@ export class CoatItemDto {
   }
 }
 
+@ApiSchema({ description: 'Maneuver rolled in an operation on an item.' })
 export class ItemManeuverDto {
   @ApiProperty({ required: false, description: 'Character who rolls (required to craft)' })
   @IsString()
   @IsOptional()
   actorId?: string;
 
-  @ApiProperty({ required: false, examples: ['metalcraft'] })
+  @ApiProperty({ required: false, examples: ['metalcraft'], description: 'Skill the maneuver is rolled with' })
   @IsString()
   @IsOptional()
   skillId?: string;
 
-  @ApiProperty({ required: false, examples: ['weapon-smith'] })
+  @ApiProperty({ required: false, examples: ['weapon-smith'], description: 'Specialization of that skill' })
   @IsString()
   @IsOptional()
   specialization?: string;
@@ -495,38 +520,39 @@ export class ItemManeuverDto {
   @IsOptional()
   bonus?: number;
 
-  @ApiProperty({ required: false, enum: DIFFICULTIES })
+  @ApiProperty({ required: false, enum: DIFFICULTIES, description: 'Difficulty of the maneuver' })
   @IsIn(DIFFICULTIES)
   @IsOptional()
   difficulty?: Difficulty;
 
-  @ApiProperty({ type: [RollModifierDto], required: false })
+  @ApiProperty({ type: [RollModifierDto], required: false, description: 'Other modifiers of the roll' })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => RollModifierDto)
   @IsOptional()
   modifiers?: RollModifierDto[];
 
-  @ApiProperty({ examples: [95] })
+  @ApiProperty({ examples: [95], description: 'Roll of the maneuver, dice only' })
   @IsNumber()
   roll: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Dice of the roll before any bonus, to tell an unusual event' })
   @IsNumber()
   @IsOptional()
   unmodifiedRoll?: number;
 }
 
+@ApiSchema({ description: 'An improvement a craftsman tries to give an item.' })
 export class CraftingEnhancementDto {
-  @ApiProperty({ enum: ITEM_MODIFIER_TARGETS, examples: ['attack'] })
+  @ApiProperty({ enum: ITEM_MODIFIER_TARGETS, examples: ['attack'], description: 'What the enhancement improves in the item' })
   @IsIn(ITEM_MODIFIER_TARGETS)
   appliesTo: ItemModifierTarget;
 
-  @ApiProperty({ examples: [5] })
+  @ApiProperty({ examples: [5], description: 'Bonus it gives' })
   @IsNumber()
   value: number;
 
-  @ApiProperty({ required: false, examples: ['Dwarven steel'] })
+  @ApiProperty({ required: false, examples: ['Dwarven steel'], description: 'Free text about the enhancement' })
   @IsString()
   @MaxLength(500)
   @IsOptional()
@@ -534,6 +560,7 @@ export class CraftingEnhancementDto {
 }
 
 /** Workspace spec 043, decision 2: the quality the craftsman aims at. */
+@ApiSchema({ description: 'Quality a craftsman aims at.' })
 export class CraftingQualityDto {
   @ApiProperty({ required: false, description: 'Superior material of rmu-api-core', examples: ['high-steel'] })
   @IsString()
@@ -577,19 +604,24 @@ export class CraftingQualityDto {
 }
 
 /** Workspace spec 043, decision 3: the plan of a craft without rolling or paying. */
+@ApiSchema({ description: 'Crafting to price without making it.' })
 export class QuoteCraftDto {
-  @ApiProperty({ examples: ['broadsword'] })
+  @ApiProperty({ examples: ['broadsword'], description: 'Identifier of the item type in the catalog' })
   @IsString()
   @IsNotEmpty()
   itemTypeId: string;
 
-  @ApiProperty({ required: false, examples: [1] })
+  @ApiProperty({ required: false, examples: [1], description: 'Units to make' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
   amount?: number;
 
-  @ApiProperty({ type: CraftingQualityDto, required: false })
+  @ApiProperty({
+    type: CraftingQualityDto,
+    required: false,
+    description: 'Quality aimed at, which changes the cost, the time and the difficulty',
+  })
   @ValidateNested()
   @Type(() => CraftingQualityDto)
   @IsOptional()
@@ -622,8 +654,9 @@ export class QuoteCraftDto {
   }
 }
 
+@ApiSchema({ description: 'Crafting of an item of a catalog type, with its maneuver.' })
 export class CraftItemDto {
-  @ApiProperty({ examples: ['longsword'] })
+  @ApiProperty({ examples: ['longsword'], description: 'Identifier of the item type in the catalog' })
   @IsString()
   @IsNotEmpty()
   itemTypeId: string;
@@ -650,7 +683,7 @@ export class CraftItemDto {
   @IsOptional()
   free?: boolean;
 
-  @ApiProperty({ required: false, examples: [1] })
+  @ApiProperty({ required: false, examples: [1], description: 'Units to make' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
@@ -662,7 +695,7 @@ export class CraftItemDto {
   @IsOptional()
   materialsCost?: number;
 
-  @ApiProperty({ type: [CraftingEnhancementDto], required: false })
+  @ApiProperty({ type: [CraftingEnhancementDto], required: false, description: 'Improvements the craftsman tries to give the item' })
   @IsArray()
   @ValidateNested({ each: true })
   @Type(() => CraftingEnhancementDto)
@@ -675,19 +708,23 @@ export class CraftItemDto {
   @IsOptional()
   enhancementsCost?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Name for the item; the name of its type when missing' })
   @IsString()
   @MaxLength(200)
   @IsOptional()
   name?: string;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Free text about the item' })
   @IsString()
   @MaxLength(2000)
   @IsOptional()
   description?: string;
 
-  @ApiProperty({ required: false, enum: WEAPON_WIELDER_SIZES })
+  @ApiProperty({
+    required: false,
+    enum: WEAPON_WIELDER_SIZES,
+    description: 'Size category the item is made for; the size of the holder when missing',
+  })
   @IsIn(WEAPON_WIELDER_SIZES)
   @IsOptional()
   wielderSize?: string;
@@ -724,6 +761,7 @@ export class CraftItemDto {
   }
 }
 
+@ApiSchema({ description: 'Repair of an item, with its maneuver.' })
 export class RepairItemDto {
   @ApiProperty({ type: ItemManeuverDto, description: 'The repair maneuver; actorId is the repairer (optional)' })
   @ValidateNested()
@@ -749,8 +787,9 @@ export class RepairItemDto {
 
 const PRICE_KINDS: PriceKind[] = ['purchase', 'sale'];
 
+@ApiSchema({ description: 'Purchase or sale to price without making it.' })
 export class QuotePriceDto extends ItemInstanceFieldsDto {
-  @ApiProperty({ enum: PRICE_KINDS })
+  @ApiProperty({ enum: PRICE_KINDS, description: 'Whether it is a purchase or a sale' })
   @IsIn(PRICE_KINDS)
   kind: PriceKind;
 
@@ -770,19 +809,19 @@ export class QuotePriceDto extends ItemInstanceFieldsDto {
   @IsOptional()
   holder?: ItemHolderDto;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Units bought or sold' })
   @IsNumber()
   @Min(0.001)
   @IsOptional()
   amount?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Price of one unit, in gold; the catalog price when missing' })
   @IsNumber()
   @Min(0)
   @IsOptional()
   unitPrice?: number;
 
-  @ApiProperty({ required: false })
+  @ApiProperty({ required: false, description: 'Percentage of the price a sale pays; the house rule when missing' })
   @IsNumber()
   @Min(0)
   @IsOptional()
@@ -795,7 +834,11 @@ export class QuotePriceDto extends ItemInstanceFieldsDto {
   @IsOptional()
   factors?: PriceFactorSelectionDto[];
 
-  @ApiProperty({ type: TradingRequestDto, required: false })
+  @ApiProperty({
+    type: TradingRequestDto,
+    required: false,
+    description: 'Trading maneuver that adjusts the price; without it the price is not negotiated',
+  })
   @ValidateNested()
   @Type(() => TradingRequestDto)
   @IsOptional()

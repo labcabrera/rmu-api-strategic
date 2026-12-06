@@ -16,8 +16,13 @@ export class StatsController {
   constructor(private readonly queryBus: QueryBus) {}
 
   @Get()
-  @ApiOperation({ operationId: 'getStats', summary: 'Counts for the administration dashboard (administrators only)' })
-  @ApiOkResponse({ type: StrategicStatsDto })
+  @ApiOperation({
+    operationId: 'getStats',
+    description:
+      'Returns how many games, factions, characters and items exist and how many were created each month. Only administrators can read it.',
+    summary: 'Counts for the administration dashboard (administrators only)',
+  })
+  @ApiOkResponse({ type: StrategicStatsDto, description: 'The counts' })
   @ApiErrors({ 403: 'Not an administrator' })
   get(@CurrentUser() user: AuthenticatedUser): Promise<StrategicStats> {
     return this.queryBus.execute<GetStatsQuery, StrategicStats>(new GetStatsQuery(user.roles));

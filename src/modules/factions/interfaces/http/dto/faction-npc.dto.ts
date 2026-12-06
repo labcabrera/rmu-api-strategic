@@ -1,8 +1,9 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsOptional, IsString, IsUUID, Max, MaxLength, Min } from 'class-validator';
 import { FACTION_NPC_MAX_COUNT, FACTION_NPC_MIN_COUNT, type FactionNpc } from '../../../domain/value-objects/faction-npc.vo.js';
 
 /** An NPC of the faction (workspace spec 055). */
+@ApiSchema({ description: 'An NPC that belongs to a faction.' })
 export class FactionNpcDto {
   @ApiProperty({ description: 'Id of the entry (uuid)', examples: ['0b5e5b8e-4c1f-4f3e-9d47-2f3f4a1b2c3d'] })
   id: string;
@@ -31,6 +32,7 @@ export class FactionNpcDto {
 }
 
 /** An entry of the PATCH: without id it is new, and without name it takes the NPC's. */
+@ApiSchema({ description: 'An NPC to add to a faction.' })
 export class FactionNpcInputDto {
   @ApiPropertyOptional({ description: 'Id of an existing entry; a new one gets a uuid' })
   @IsUUID()

@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import type { InjuryPoison } from '../../../domain/value-objects/poison.vo.js';
 import { PaginationDto } from '../../../../shared/interfaces/http/dto/page.dto.js';
 import {
@@ -58,33 +58,40 @@ import {
   type TemporaryModifierSource,
 } from '../../../domain/value-objects/temporary-modifier.vo.js';
 
+@ApiSchema({ description: 'What caused an injury or a condition.' })
 export class InjurySourceDto {
-  @ApiProperty({ type: String, enum: INJURY_SOURCE_KINDS, examples: ['critical'] })
+  @ApiProperty({
+    type: String,
+    enum: INJURY_SOURCE_KINDS,
+    examples: ['critical'],
+    description: 'What caused it: a critical, a fumble, fatigue, a poison, a hazard or the game master by hand',
+  })
   kind: InjurySourceKind;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the tactical game it happened in; null outside combat' })
   tacticalGameId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Name of the tactical game it happened in' })
   tacticalGameName?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the action of the tactical game that caused it' })
   actionId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Round of the tactical game it happened in' })
   round?: number;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the actor who caused it' })
   attackerId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Name of the actor who caused it' })
   attackerName?: string;
-  @ApiPropertyOptional({ examples: ['S-C-91'] })
+  @ApiPropertyOptional({ examples: ['S-C-91'], description: 'Key of the critical result that caused it' })
   criticalKey?: string;
 }
 
+@ApiSchema({ description: 'Who applied a treatment.' })
 export class InjuryHealerDto {
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the character who treats; null for an NPC or an external healer' })
   characterId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the actor of the tactical game who treats; null outside combat' })
   actorId?: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'Name of the healer' })
   name: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Whether the healer is somebody outside the game, hired or met' })
   external?: boolean;
   @ApiProperty({ description: 'Medicine bonus' })
   bonus: number;
@@ -92,32 +99,33 @@ export class InjuryHealerDto {
   penalty?: number;
 }
 
+@ApiSchema({ description: 'A treatment applied to an injury.' })
 export class InjuryTreatmentDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the treatment' })
   id: string;
-  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES })
+  @ApiProperty({ type: String, enum: TREATMENT_PROCEDURES, description: 'Procedure applied' })
   procedure: TreatmentProcedure;
-  @ApiProperty({ type: InjuryHealerDto })
+  @ApiProperty({ type: InjuryHealerDto, description: 'Who applied it' })
   healer: InjuryHealerDto;
-  @ApiProperty()
+  @ApiProperty({ description: 'Modifier of the difficulty of the maneuver' })
   difficulty: number;
   @ApiPropertyOptional({ enum: ['table', 'override'], description: 'Core table (or its default) or the game master' })
   difficultySource?: TreatmentDifficultySource;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll of the maneuver, with the skill bonus of the healer' })
   roll: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll plus difficulty and modifiers' })
   total: number;
-  @ApiProperty({ type: String, enum: TREATMENT_RESULTS })
+  @ApiProperty({ type: String, enum: TREATMENT_RESULTS, description: 'Outcome of the maneuver' })
   result: TreatmentResult;
-  @ApiProperty({ type: String, enum: HEALING_TYPES })
+  @ApiProperty({ type: String, enum: HEALING_TYPES, description: 'Kind of healing the treatment counts as in the recovery roll' })
   healingType: HealingType;
   @ApiProperty({ description: 'Recovery roll modifier of the medical maneuver table' })
   recoveryModifier: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it was applied (ISO 8601)' })
   at: string;
-  @ApiProperty({ type: String, enum: ['tactical', 'strategic'] })
+  @ApiProperty({ type: String, enum: ['tactical', 'strategic'], description: 'Whether it was applied during a combat or in the campaign' })
   context: TreatmentContext;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the tactical game it happened in; null outside combat' })
   tacticalGameId?: string;
   @ApiPropertyOptional({ description: 'Heat critical severity of a cauterization, for the game master', examples: ['A'] })
   heatCritical?: string;
@@ -136,6 +144,7 @@ export class InjuryTreatmentDto {
 }
 
 /** Workspace spec 068: limits of a splinted or cast limb. */
+@ApiSchema({ description: 'What a splinted or cast limb is limited to.' })
 export class InjuryLimitsDto {
   @ApiPropertyOptional({ type: String, enum: PACES, nullable: true, description: 'Fastest pace' })
   pace?: Pace | null;
@@ -146,16 +155,18 @@ export class InjuryLimitsDto {
 }
 
 /** Workspace spec 068: rounds of a tactical game when a tourniquet was tightened and loosened. */
+@ApiSchema({ description: 'Rounds in which a tourniquet was tightened and loosened.' })
 export class InjuryTourniquetDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Round of the tactical game in which the tourniquet was tightened' })
   tightSince: number;
-  @ApiProperty({ type: Number, nullable: true })
+  @ApiProperty({ type: Number, nullable: true, description: 'Round in which it was last loosened; null when it never was' })
   loosenedAt: number | null;
 }
 
 /** Workspace spec 079, C2: a strenuous activity failed while the injury recovered. */
+@ApiSchema({ description: 'A strenuous activity that failed while an injury recovered.' })
 export class InjuryStrenuousFailureDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'When the strenuous activity failed (ISO 8601)' })
   at: string;
   @ApiProperty({ description: 'An absolute failure doubled the penalty' })
   absolute: boolean;
@@ -166,20 +177,21 @@ export class InjuryStrenuousFailureDto {
 }
 
 /** Workspace spec 079, C1: a limb the character lost for good. */
+@ApiSchema({ description: 'A limb a character has lost.' })
 export class LostLimbDto {
-  @ApiProperty({ type: String, enum: LOST_LIMB_LOCATIONS })
+  @ApiProperty({ type: String, enum: LOST_LIMB_LOCATIONS, description: 'Limb lost: an arm or a leg' })
   location: LostLimbLocation;
-  @ApiProperty({ type: String, enum: ['left', 'right'] })
+  @ApiProperty({ type: String, enum: ['left', 'right'], description: 'Side of the body, for an arm or a leg' })
   side: BodySide;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it was lost (ISO 8601)' })
   at: string;
-  @ApiPropertyOptional({ type: String, enum: LOST_LIMB_CAUSES })
+  @ApiPropertyOptional({ type: String, enum: LOST_LIMB_CAUSES, description: 'How it was lost: an amputation or an injury' })
   cause?: LostLimbCause;
   @ApiPropertyOptional({ description: 'Day of the campaign' })
   gameDay?: number;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the tactical game it happened in; null outside combat' })
   tacticalGameId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the injury that took the limb; null for a plain amputation' })
   injuryId?: string;
 
   static fromEntity(entity: LostLimb): LostLimbDto {
@@ -188,20 +200,21 @@ export class LostLimbDto {
 }
 
 /** Workspace spec 068: a lasting morale or fear modifier and the day of the campaign it expires. */
+@ApiSchema({ description: 'A temporary morale or fear modifier of a character.' })
 export class TemporaryModifierDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the modifier' })
   id: string;
-  @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_KINDS })
+  @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_KINDS, description: 'What it modifies: morale maneuvers or fear resistance rolls' })
   kind: TemporaryModifierKind;
-  @ApiProperty({ examples: [5] })
+  @ApiProperty({ examples: [5], description: 'Bonus or penalty it gives' })
   value: number;
-  @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_SOURCES })
+  @ApiProperty({ type: String, enum: TEMPORARY_MODIFIER_SOURCES, description: 'What gave it' })
   source: TemporaryModifierSource;
   @ApiProperty({ type: Number, nullable: true, description: 'Days it lasts; null until the game master removes it' })
   days: number | null;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it was given (ISO 8601)' })
   createdAt: string;
-  @ApiProperty({ type: String, nullable: true })
+  @ApiProperty({ type: String, nullable: true, description: 'Identifier of the tactical game it happened in; null outside combat' })
   tacticalGameId: string | null;
   @ApiProperty({ type: Number, nullable: true, description: 'First day of the campaign it no longer applies; null until removed' })
   expiresGameDay: number | null;
@@ -211,26 +224,27 @@ export class TemporaryModifierDto {
   }
 }
 
+@ApiSchema({ description: 'Result of the recovery roll of an injury.' })
 export class InjuryRecoveryDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Recovery roll' })
   roll: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Sum of the modifiers of the roll' })
   modifiers: number;
   @ApiPropertyOptional({ description: 'The modifiers entry by entry, with their rules', type: [Object] })
   breakdown?: RollModifier[];
   @ApiPropertyOptional({ description: 'Where the days come from: table column and multipliers', type: Object })
   days?: RuleParams;
-  @ApiProperty()
+  @ApiProperty({ description: 'Roll plus modifiers' })
   total: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Days by the type and severity of the injury, before multipliers' })
   baseDays: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Multiplier of the days by the race and talents of the character' })
   multiplier: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Days the injury takes to heal, rounded up, at least 1' })
   totalDays: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'Days of rest still needed' })
   remainingDays: number;
-  @ApiProperty()
+  @ApiProperty({ description: 'When the recovery began (ISO 8601)' })
   startedAt: string;
   @ApiPropertyOptional({ description: 'Treatment the roll used: one recovery roll per treatment' })
   treatmentId?: string;
@@ -238,53 +252,55 @@ export class InjuryRecoveryDto {
   untreated?: boolean;
 }
 
+@ApiSchema({ description: 'Penalty an injury leaves for good.' })
 export class InjuryPermanentDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Penalty that stays for good' })
   penalty: number;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Permanent injury roll that set it' })
   roll?: number;
 }
 
+@ApiSchema({ description: 'An injury of a character.' })
 export class InjuryDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the injury' })
   id: string;
-  @ApiProperty({ type: String, enum: INJURY_TYPES })
+  @ApiProperty({ type: String, enum: INJURY_TYPES, description: 'Kind of injury' })
   type: InjuryType;
-  @ApiProperty({ type: String, enum: INJURY_SEVERITIES })
+  @ApiProperty({ type: String, enum: INJURY_SEVERITIES, description: 'How serious it is' })
   severity: InjurySeverity;
-  @ApiPropertyOptional({ type: String, enum: BODY_LOCATIONS })
+  @ApiPropertyOptional({ type: String, enum: BODY_LOCATIONS, description: 'Part of the body injured' })
   location?: BodyLocation;
-  @ApiPropertyOptional({ type: String, enum: BODY_SIDES })
+  @ApiPropertyOptional({ type: String, enum: BODY_SIDES, description: 'Side of the body, for an arm or a leg' })
   side?: BodySide;
-  @ApiProperty({ examples: [-20] })
+  @ApiProperty({ examples: [-20], description: 'Penalty to maneuvers it gives now, as a negative number' })
   penalty: number;
-  @ApiProperty({ examples: [-30] })
+  @ApiProperty({ examples: [-30], description: 'Penalty it gave when it was suffered; recovery takes it down from there' })
   initialPenalty: number;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Hits lost each round while it bleeds' })
   bleeding?: number;
-  @ApiPropertyOptional({ type: String, enum: BLEEDING_CONTROLS })
+  @ApiPropertyOptional({ type: String, enum: BLEEDING_CONTROLS, description: 'How the bleeding was stopped; null while it is not' })
   bleedingControl?: BleedingControl;
-  @ApiPropertyOptional({ enum: INJURY_FLAGS, isArray: true })
+  @ApiPropertyOptional({ enum: INJURY_FLAGS, isArray: true, description: 'Lasting risks of the injury, such as the loss of the limb' })
   flags?: InjuryFlag[];
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Free text about the injury' })
   description?: string;
-  @ApiProperty({ type: InjurySourceDto })
+  @ApiProperty({ type: InjurySourceDto, description: 'What caused the injury' })
   source: InjurySourceDto;
-  @ApiProperty({ type: [InjuryTreatmentDto] })
+  @ApiProperty({ type: [InjuryTreatmentDto], description: 'Treatments applied, oldest first' })
   treatments: InjuryTreatmentDto[];
-  @ApiPropertyOptional({ type: InjuryRecoveryDto })
+  @ApiPropertyOptional({ type: InjuryRecoveryDto, description: 'Result of the recovery roll; null until it is rolled' })
   recovery?: InjuryRecoveryDto;
-  @ApiPropertyOptional({ type: InjuryPermanentDto })
+  @ApiPropertyOptional({ type: InjuryPermanentDto, description: 'Penalty that stays after healing; null when there is none' })
   permanent?: InjuryPermanentDto;
   @ApiPropertyOptional({ type: Object, description: 'A poisoning: stages, RR and antidotes' })
   poison?: InjuryPoison;
-  @ApiProperty({ type: String, enum: INJURY_STATUSES })
+  @ApiProperty({ type: String, enum: INJURY_STATUSES, description: 'Whether it is active, recovering, permanent or healed' })
   status: InjuryStatus;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it was created (ISO 8601)' })
   createdAt: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'When it was last changed (ISO 8601)' })
   updatedAt?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'When it healed (ISO 8601); null until then' })
   healedAt?: string;
   @ApiPropertyOptional({ description: 'Day of the campaign when it was received' })
   gameDay?: number;
@@ -302,18 +318,23 @@ export class InjuryDto {
   }
 }
 
+@ApiSchema({ description: 'A condition of a character, such as being unconscious or dead.' })
 export class CharacterConditionDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the condition' })
   id: string;
-  @ApiProperty({ type: String, enum: CHARACTER_CONDITION_STATUSES })
+  @ApiProperty({
+    type: String,
+    enum: CHARACTER_CONDITION_STATUSES,
+    description: 'What the character suffers: unconscious, unconscious for good or dead',
+  })
   status: CharacterConditionStatus;
-  @ApiProperty({ type: InjurySourceDto })
+  @ApiProperty({ type: InjurySourceDto, description: 'What caused it' })
   source: InjurySourceDto;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Free text about the condition' })
   description?: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it was created (ISO 8601)' })
   createdAt: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'When the game master resolved it (ISO 8601); null while it lasts' })
   resolvedAt?: string;
   @ApiPropertyOptional({ description: 'Day of the campaign when it began: the day of a death' })
   gameDay?: number;
@@ -323,6 +344,7 @@ export class CharacterConditionDto {
   }
 }
 
+@ApiSchema({ description: 'Totals of the injuries of a character.' })
 export class HealthSummaryDto {
   @ApiProperty({ description: 'Sum of the active, recovering and permanent injury penalties', examples: [-25] })
   injuryPenalty: number;
@@ -336,21 +358,23 @@ export class HealthSummaryDto {
   }
 }
 
+@ApiSchema({ description: 'An entry of the healing log of a character.' })
 export class HealingLogEntryDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Identifier of the entry' })
   id: string;
-  @ApiProperty()
+  @ApiProperty({ description: 'When it happened (ISO 8601)' })
   at: string;
   @ApiProperty({
     type: String,
     enum: ['tactical-outcome', 'treatment', 'recovery-roll', 'permanent-roll', 'rest', 'manual', 'herb', 'amputation', 'strenuous-failure'],
+    description: 'What happened: a treatment, a roll, a rest, an outcome of a combat and so on',
   })
   kind: HealingLogKind;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the injury it is about; null when it is about the whole character' })
   injuryId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Identifier of the tactical game it happened in; null outside combat' })
   tacticalGameId?: string;
-  @ApiPropertyOptional()
+  @ApiPropertyOptional({ description: 'Name of who treated; null when nobody did' })
   healerName?: string;
   @ApiPropertyOptional({ description: 'Day of the campaign when it happened' })
   gameDay?: number;
@@ -362,10 +386,11 @@ export class HealingLogEntryDto {
   }
 }
 
+@ApiSchema({ description: 'A page of the healing log of a character.' })
 export class HealingLogPageDto {
-  @ApiProperty({ type: [HealingLogEntryDto] })
+  @ApiProperty({ type: [HealingLogEntryDto], description: 'Entries of the page asked for' })
   content: HealingLogEntryDto[];
 
-  @ApiProperty({ type: PaginationDto })
+  @ApiProperty({ type: PaginationDto, description: 'Position of the page and totals of the search' })
   pagination: PaginationDto;
 }

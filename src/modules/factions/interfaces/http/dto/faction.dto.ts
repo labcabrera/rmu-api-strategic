@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 import { Faction } from '../../../domain/aggregates/faction.js';
 import { FactionManagement } from '../../../domain/value-objects/faction-management.vo.js';
@@ -7,6 +7,7 @@ import { FactionNpcDto } from './faction-npc.dto.js';
 import type { EntityAccess } from '../../../application/services/faction-access.service.js';
 import type { Game } from '../../../../games/domain/aggregates/game.js';
 
+@ApiSchema({ description: 'A faction: a group of characters of a game with shared gold and an armory.' })
 export class FactionDto {
   @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
@@ -66,8 +67,9 @@ export class FactionDto {
   }
 }
 
+@ApiSchema({ description: 'Shared resources of a faction.' })
 export class FactionManagementDto {
-  @ApiProperty()
+  @ApiProperty({ description: 'Gold of the faction' })
   @IsNumber()
   availableGold: number;
 
@@ -82,6 +84,7 @@ export class FactionManagementDto {
   }
 }
 
+@ApiSchema({ description: 'A page of factions.' })
 export class FactionPageDto {
   @ApiProperty({
     type: [FactionDto],

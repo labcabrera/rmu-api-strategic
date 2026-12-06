@@ -1,7 +1,8 @@
-import { ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { IsBoolean, IsInt, IsOptional, Min } from 'class-validator';
 import { RestCharacterCommand } from '../../../application/cqrs/commands/rest-character.command.js';
 
+@ApiSchema({ description: 'Time a character rests.' })
 export class RestDto {
   @ApiPropertyOptional({
     description: 'Minutes of rest: fatigue recovers one point per minute of the whole rest',

@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Param, Post, UseGuards } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
@@ -18,11 +18,14 @@ export class GameExperienceController {
   @Post(':id/xp')
   @HttpCode(200)
   @ApiBody({ type: GroupXpDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the game' })
   @ApiOperation({
     operationId: 'awardGroupXp',
+    description:
+      'Gives the same amount of experience to each character of the game, or only to the ones named. Only the owner of the game, its masters and administrators can do it.',
     summary: 'Give experience to the characters of the game: the whole amount to each one (all of them by default)',
   })
-  @ApiOkResponse({ type: GroupXpResultDto })
+  @ApiOkResponse({ type: GroupXpResultDto, description: 'The characters with their experience before and after' })
   @ApiErrors({
     400: 'Invalid experience, a character not in the game or no characters',
     403: 'Not a master of the game',

@@ -1,5 +1,5 @@
 import type { AccessType } from '../../../../shared/domain/entities/access-type.js';
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import type { GameStatus } from '../../../domain/value-objects/game-status.vo.js';
 import { Game } from '../../../domain/aggregates/game.js';
 import { GameOptionsDto } from './game-options.dto.js';
@@ -16,17 +16,18 @@ import {
   gameAccessAtLeast,
 } from '../../../domain/value-objects/game-member.vo.js';
 
+@ApiSchema({ description: 'A member of a game and their role.' })
 export class GameMemberDto {
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, description: 'Identifier of the user' })
   userId: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, description: 'Name of the user' })
   userName: string;
 
-  @ApiProperty({ enum: GAME_MEMBER_ROLES })
+  @ApiProperty({ enum: GAME_MEMBER_ROLES, description: 'Role in the game: master or player' })
   role: GameMemberRole;
 
-  @ApiProperty({ type: Date })
+  @ApiProperty({ type: Date, description: 'When the user joined the game (ISO 8601)' })
   joinedAt: Date;
 
   static fromEntity(member: GameMember): GameMemberDto {
@@ -34,17 +35,18 @@ export class GameMemberDto {
   }
 }
 
+@ApiSchema({ description: 'A request of a user to join a public game.' })
 export class GameJoinRequestDto {
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, description: 'Identifier of the user who asks to join' })
   userId: string;
 
-  @ApiProperty({ type: String })
+  @ApiProperty({ type: String, description: 'Name of that user' })
   userName: string;
 
-  @ApiProperty({ type: String, nullable: true })
+  @ApiProperty({ type: String, nullable: true, description: 'Message for the masters of the game' })
   message: string | null;
 
-  @ApiProperty({ type: Date })
+  @ApiProperty({ type: Date, description: 'When the request was made (ISO 8601)' })
   requestedAt: Date;
 
   static fromEntity(request: GameJoinRequest): GameJoinRequestDto {
@@ -52,14 +54,16 @@ export class GameJoinRequestDto {
   }
 }
 
+@ApiSchema({ description: 'Members of a game and, for its masters, its join requests.' })
 export class GameMembersDto {
-  @ApiProperty({ type: [GameMemberDto] })
+  @ApiProperty({ type: [GameMemberDto], description: 'Members of the game' })
   members: GameMemberDto[];
 
   @ApiProperty({ type: [GameJoinRequestDto], nullable: true, description: 'Only for the masters of the game (or the own request)' })
   joinRequests: GameJoinRequestDto[] | null;
 }
 
+@ApiSchema({ description: 'A game: a campaign played in a realm, with its members, options and calendar.' })
 export class GameDto {
   @ApiProperty({ description: 'Version of optimistic concurrency: send it back in the PATCH to detect a concurrent change', examples: [0] })
   version: number;
@@ -143,6 +147,7 @@ export class GameDto {
   }
 }
 
+@ApiSchema({ description: 'A page of games.' })
 export class GamePageDto {
   @ApiProperty({
     type: [GameDto],

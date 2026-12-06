@@ -1,4 +1,4 @@
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsNumber, IsObject, IsOptional, IsString, IsInt, Min, ValidateNested } from 'class-validator';
 import { UpdateCharacterCommand } from '../../../application/cqrs/commands/update-character.command.js';
@@ -16,6 +16,7 @@ export class UpdateCharacterInfoDto {
   weight?: number | undefined;
 }
 
+@ApiSchema({ description: 'Changes to a character. Only the fields sent are changed.' })
 export class UpdateCharacterDto {
   @ApiProperty({ type: String, description: 'New character name', examples: ['Sauron'] })
   @IsOptional()

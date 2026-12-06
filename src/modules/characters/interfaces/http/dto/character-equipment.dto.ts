@@ -1,7 +1,8 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { CharacterEquipment, type EquipmentSlot } from '../../../domain/value-objects/character-equipment.vo.js';
 
 /** Workspace spec 077, decision B1.5. */
+@ApiSchema({ description: 'Weight a character carries and its penalty.' })
 export class CharacterLoadDto {
   @ApiProperty({ description: 'Weight (lb) of the equipped items, worn armor scaled to the body it was made for', examples: [45] })
   worn: number;
@@ -13,6 +14,7 @@ export class CharacterLoadDto {
   percent: number;
 }
 
+@ApiSchema({ description: 'Items a character has equipped, by slot.' })
 export class CharacterEquipmentDto {
   slots: Record<EquipmentSlot, string | null>;
   weight: number | undefined;

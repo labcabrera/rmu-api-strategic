@@ -1,5 +1,6 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
+@ApiSchema({ description: 'Body of every error response.' })
 export class ErrorDto {
   @ApiProperty({ description: 'HTTP status code', examples: [404] })
   statusCode: number;
