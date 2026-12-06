@@ -17,7 +17,7 @@ This project is part of RMU Online: https://github.com/labcabrera/rmu-platform
 > **This application is an independent project developed by fans of Rolemaster Unified. It is not affiliated with, endorsed by, or licensed by Iron Crown Enterprises (ICE), the owners of the Rolemaster intellectual property.**
 > **All Rolemaster trademarks, game systems, and materials are the property of Iron Crown Enterprises. This software is provided for personal, non-commercial use only. If you enjoy Rolemaster, please support the official publications and content from ICE.**
 
-![C4 Context Diagram](./diagrams/c4-context.png)
+![System context](docs/diagrams/c4-context.svg)
 
 ## Main entities
 
@@ -146,8 +146,25 @@ make check             # lint, typecheck, unit and e2e tests
 | `pnpm test` | unit tests (`test/unit`) |
 | `pnpm test:e2e` | one file per resource booting `AppModule` against mongodb-memory-server, with tokens signed against a local JWKS; calls to other APIs and the Kafka producer are replaced (`test/e2e/support`) |
 | `pnpm test:cov` | unit and e2e tests with the coverage thresholds of `vitest.config.ts` (what CI runs) |
-| `make docker-build` / `make docker-run` | image `labcabrera/rmu-api-strategic:latest` (`node:24-bookworm-slim`, `node` user, `HEALTHCHECK`); `docker-run` needs `.env.docker` |
-| `make create-release` | semantic-release from a clean `develop` into `master` |
+| `make test` / `make test-coverage` | `pnpm test` and `pnpm test:e2e` / `pnpm test:cov` |
+| `pnpm openapi:export` / `make contract-export` | builds and writes the OpenAPI contract to `docs/apis/provided/rmu-api-strategic-v1.yaml`, without starting the service or connecting to anything |
+| `pnpm openapi:check` / `make contract-check` | fails when that file differs from what the code generates (CI runs it) |
+| `pnpm openapi:lint` / `make contract-lint` | validates that file with Spectral and the rules of `.spectral.yaml` |
+| `make create-image` / `make push-image IMAGE_TAG=<version>` | image `labcabrera/rmu-api-strategic` (`node:24-bookworm-slim`, `node` user, `HEALTHCHECK`), built locally or for `linux/amd64` and `linux/arm64` and pushed |
+| `make compose-up` / `make compose-down` | runs the image with `compose.yaml` on the Docker network of rmu-platform; needs `.env.docker` |
+| `make release-create` | semantic-release from a clean `develop` into `master` (`scripts/create-release.sh`) |
+
+`make help` lists every target.
+
+## API and contracts
+
+The contract of the API is [docs/apis/provided/rmu-api-strategic-v1.yaml](docs/apis/provided/rmu-api-strategic-v1.yaml). It is
+generated from the controllers and DTOs: after changing them, run `make contract-export` and commit the result. A
+running service also serves it at `/api-spec`, with the Swagger UI at `/api-docs`.
+
+## Documentation
+
+Architecture, configuration, security, testing and deployment: [docs/](docs/index.md).
 
 The Joi schema in `src/config/env.schema.ts` fails startup on a missing required variable. Besides `PORT` (`3002`),
 `LOG_LEVEL` (`info`) and `RMU_MONGO_STRATEGIC_URI`, the HTTP layer reads `RMU_CORS_ORIGINS` (empty: no CORS, browsers come through the
