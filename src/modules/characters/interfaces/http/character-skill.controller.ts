@@ -1,6 +1,6 @@
 import { Body, Controller, Delete, HttpCode, Logger, Param, Patch, Post, Put, Query, Req, UseGuards } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags, ApiQuery, ApiParam } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiQuery, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { AddSkillDto } from './dto/add-skill.dto.js';
 import { CharacterDto } from './dto/character.dto.js';
@@ -20,6 +20,7 @@ import { Character } from '../../domain/aggregates/character.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
 import type { AuthenticatedRequest, AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 
 @UseGuards(JwtAuthGuard)
 @Controller('v1/characters')
@@ -31,8 +32,13 @@ export class CharacterSkillController {
 
   @Post(':id/skills')
   @ApiBody({ type: AddSkillDto })
-  @ApiOperation({ operationId: 'addSkill', summary: 'Add a new skill to a character' })
-  @ApiCreatedResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'addSkill',
+    description: 'Adds a skill of the catalog to the sheet of a character, without ranks, so that it can be developed.',
+    summary: 'Add a new skill to a character',
+  })
+  @ApiCreated(CharacterDto, 'The character, with the skill', c => `characters/${c.params.id}/skills/${String(c.input.skillId)}`)
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async addSkill(@Param('id') id: string, @Body() dto: AddSkillDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Adding character ${id} skill ${dto.skillId} for user ${user.id}`);
@@ -45,8 +51,14 @@ export class CharacterSkillController {
 
   @Patch(':id/skills/:skillId')
   @ApiBody({ type: UpdateSkillDto })
-  @ApiOperation({ operationId: 'updateSkill', summary: 'Update a skill of a character' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
+  @ApiOperation({
+    operationId: 'updateSkill',
+    description: 'Changes a skill of a character, such as its specialization or its custom bonus.',
+    summary: 'Update a skill of a character',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async updateSkill(
     @Param('id') id: string,
@@ -63,7 +75,11 @@ export class CharacterSkillController {
   }
 
   @Patch(':id/skills/:skillId/level-up')
-  @ApiOperation({ operationId: 'levelUpSkill', summary: 'Level up skill' })
+  @ApiOperation({
+    operationId: 'levelUpSkill',
+    description: 'Buys one rank of a skill with the development points of the character.',
+    summary: 'Level up skill',
+  })
   @ApiParam({ name: 'id', required: true, type: String, description: 'Character identifier' })
   @ApiParam({ name: 'skillId', required: true, type: String, description: 'Skill identifier' })
   @ApiQuery({
@@ -72,7 +88,7 @@ export class CharacterSkillController {
     type: String,
     description: 'Optional specialization for the skill (e.g. "cats")',
   })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async levelUpSkill(
     @Param('id') id: string,
@@ -98,8 +114,12 @@ export class CharacterSkillController {
     type: String,
     description: 'Optional specialization for the skill (e.g. "cats")',
   })
-  @ApiOperation({ operationId: 'levelDownSkill', summary: 'Level down skill' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'levelDownSkill',
+    description: 'Undoes one rank of a skill bought at this level and gives back its development points.',
+    summary: 'Level down skill',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async levelDownSkill(
     @Param('id') id: string,
@@ -116,8 +136,14 @@ export class CharacterSkillController {
   }
 
   @Put(':id/skills/:skillId/professional')
-  @ApiOperation({ operationId: 'makeProfessionalSkill', summary: 'Make skill professional' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
+  @ApiOperation({
+    operationId: 'makeProfessionalSkill',
+    description: 'Marks a skill as professional, one of the choices the profession of the character allows.',
+    summary: 'Make skill professional',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async makeProfessionalSkill(
     @Param('id') id: string,
@@ -137,13 +163,14 @@ export class CharacterSkillController {
 
   @Post(':id/skills/:skillId/style-abilities')
   @ApiBody({ type: AddStyleAbilityDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'addStyleAbility',
     summary: 'Allocate ranks of a fighting style to one of its abilities',
-    description: 'Uses free ranks of the style (spec 032). Selections are permanent for the player.',
+    description: 'Uses free ranks of the style. Selections are permanent for the player.',
   })
   @ApiParam({ name: 'skillId', required: true, type: String, description: 'Fighting style skill', example: 'combat-styles' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Not a style ability, not enough free ranks or missing requirements' })
   @HttpCode(200)
   async addStyleAbility(
@@ -159,13 +186,16 @@ export class CharacterSkillController {
 
   @Delete(':id/skills/:skillId/style-abilities/:abilityId')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
+  @ApiParam({ name: 'abilityId', description: 'Identifier of the ability of the fighting style' })
   @ApiOperation({
     operationId: 'removeStyleAbility',
     summary: 'Undo one selection of a fighting style ability',
-    description: 'Only the owner of the strategic game or an admin (spec 032).',
+    description: 'Only the owner of the strategic game or an admin.',
   })
   @ApiQuery({ name: 'specialization', required: true, type: String, description: 'Fighting style', example: 'fencing' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'The ability is not selected', 403: 'Not the game master' })
   async removeStyleAbility(
     @Param('id') id: string,
@@ -181,8 +211,14 @@ export class CharacterSkillController {
 
   @Delete(':id/skills/:skillId')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'deleteSkill', summary: 'Delete a skill from a character' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiParam({ name: 'skillId', description: 'Identifier of the skill' })
+  @ApiOperation({
+    operationId: 'deleteSkill',
+    description: 'Takes a skill off the sheet of a character and gives back the development points spent on it at this level.',
+    summary: 'Delete a skill from a character',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async deleteSkill(
     @Param('id') id: string,

@@ -2,7 +2,7 @@ import { Body, Controller, Delete, Get, HttpCode, Logger, Param, Patch, Post, Qu
 import { CharacterAccess } from '../../application/services/character-access.service.js';
 import type { EntityAccess } from '../../../factions/application/services/faction-access.service.js';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiCreatedResponse, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiNoContentResponse, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { CharacterDto, CharacterPageDto } from './dto/character.dto.js';
 import { CreateCharacterDto } from './dto/create-character.dto.js';
@@ -25,6 +25,7 @@ import { UpdateTemporaryStatDto } from './dto/update-temporary-stat.dto.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
 import type { AuthenticatedUser } from '../../../shared/interfaces/http/authenticated-request.js';
+import { ApiCreated } from '../../../shared/interfaces/http/created-location.js';
 
 @UseGuards(JwtAuthGuard)
 @Controller('v1/characters')
@@ -39,8 +40,13 @@ export class CharacterController {
   ) {}
 
   @Get(':id')
-  @ApiOperation({ operationId: 'findCharacterById', summary: 'Find character by id' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'findCharacterById',
+    description: 'Returns a character with its whole sheet. The members of its game read it.',
+    summary: 'Find character by id',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character' })
   @ApiErrors({ 404: 'Realm not found' })
   async findById(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const userId = user.id;
@@ -51,9 +57,14 @@ export class CharacterController {
   }
 
   @Get('')
-  @ApiOkResponse({ type: CharacterPageDto, description: 'Success' })
+  @ApiOkResponse({ type: CharacterPageDto, description: 'The page of characters asked for' })
   @ApiErrors()
-  @ApiOperation({ operationId: 'findCharacters', summary: 'Find characters by RSQL' })
+  @ApiOperation({
+    operationId: 'findCharacters',
+    description:
+      'Searches the characters of the games the caller is a member of. The search is an RSQL expression in `q`, such as `gameId==<id>` or `factionId==<id>`. `size` goes up to 1000.',
+    summary: 'Find characters by RSQL',
+  })
   async find(@Query() dto: CatalogPagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Finding characters with query ${dto.q} for user ${user.id}`);
     const userId = user.id;
@@ -69,8 +80,13 @@ export class CharacterController {
 
   @Post('')
   @ApiBody({ type: CreateCharacterDto })
-  @ApiOperation({ operationId: 'createCharacter', summary: 'Create a new character' })
-  @ApiCreatedResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOperation({
+    operationId: 'createCharacter',
+    description:
+      'Creates a level 1 character in a faction, from its race, culture, profession and statistics, which are read from the catalogs.',
+    summary: 'Create a new character',
+  })
+  @ApiCreated(CharacterDto, 'The character created')
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async create(@Body() dto: CreateCharacterDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Creating character ${dto.name} for user ${user.id}`);
@@ -82,8 +98,14 @@ export class CharacterController {
   }
 
   @Patch(':id')
-  @ApiOperation({ operationId: 'updateCharacter', summary: 'Update character' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'updateCharacter',
+    description:
+      'Changes the fields sent of a character and leaves the rest as they are. The masters of its game and the players of its faction can do it. A stale `version` is rejected.',
+    summary: 'Update character',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors()
   async updateSettings(@Param('id') id: string, @Body() dto: UpdateCharacterDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Updating character ${id} for user ${user.id}`);
@@ -97,7 +119,13 @@ export class CharacterController {
   @Delete(':id')
   @HttpCode(204)
   @ApiErrors()
-  @ApiOperation({ operationId: 'deleteCharacter', summary: 'Delete character by id' })
+  @ApiNoContentResponse({ description: 'The character is deleted' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'deleteCharacter',
+    description: 'Deletes a character. Its items are deleted afterwards. The masters of its game and the players of its faction can do it.',
+    summary: 'Delete character by id',
+  })
   async delete(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Deleting character ${id} for user ${user.id}`);
     const userId = user.id;
@@ -109,8 +137,13 @@ export class CharacterController {
   @Post(':id/xp')
   @HttpCode(200)
   @ApiBody({ type: AddXPDto })
-  @ApiOperation({ operationId: 'addXP', summary: 'Add XP to a character' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'addXP',
+    description: 'Adds experience to a character. Reaching the experience of the next level lets it level up.',
+    summary: 'Add XP to a character',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async addXP(@Param('id') id: string, @Body() dto: AddXPDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Adding character ${id} XP for user ${user.id}`);
@@ -123,11 +156,14 @@ export class CharacterController {
 
   @Post(':id/recalculate')
   @HttpCode(200)
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'recalculateCharacter',
-    summary: 'Run the character processor again and store the sheet (admin only, workspace spec 077)',
+    description:
+      'Works out the derived values of the sheet again from its stored choices and the current catalogs, and stores the result. Only administrators can do it.',
+    summary: 'Run the character processor again and store the sheet (admin only)',
   })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 403: 'Not an admin', 404: 'Character not found' })
   async recalculate(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser) {
     const command = new RecalculateCharacterCommand(id, user.id, user.roles);
@@ -137,8 +173,13 @@ export class CharacterController {
 
   @Post(':id/level-up')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'levelUp', summary: 'Level up a character' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'levelUp',
+    description: 'Takes the character to the next level it has experience for, and gives it the development points of that level.',
+    summary: 'Level up a character',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async levelUp(@Param('id') id: string, @Query() dto: LevelUpQueryDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Leveling up character: ${id} for user ${user.id}`);
@@ -152,8 +193,13 @@ export class CharacterController {
 
   @Patch(':id/stats/temporary')
   @HttpCode(200)
-  @ApiOperation({ operationId: 'levelUpTemporaryStat', summary: 'Level up temporary stat' })
-  @ApiOkResponse({ type: CharacterDto, description: 'Success' })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'levelUpTemporaryStat',
+    description: 'Applies a stat gain roll to a temporary statistic, which grows towards its potential.',
+    summary: 'Level up temporary stat',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   @ApiErrors({ 400: 'Bad request, invalid data' })
   async levelUpTemporaryStat(@Param('id') id: string, @Body() dto: UpdateTemporaryStatDto, @CurrentUser() user: AuthenticatedUser) {
     this.logger.debug(`Leveling up character stat: ${id} for user ${user.id}`);

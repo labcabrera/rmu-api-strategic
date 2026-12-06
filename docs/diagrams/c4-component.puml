@@ -1,0 +1,45 @@
+@startuml c4-component
+!include <C4/C4_Component>
+
+title rmu-api-strategic - Components
+
+System_Ext(frontends, "RMU Engine frontends", "Shell and micro frontends (strategic, tactical, tactical board).")
+System_Ext(tactical_api, "rmu-api-tactical", "Combats of a game, which reads characters and items.")
+System_Ext(catalog_apis, "RMU catalog APIs", "core, items, spells and npcs, which hold the catalogs characters are built from.")
+System_Ext(users_api, "rmu-api-users", "Users and friendships.")
+System_Ext(media_api, "rmu-api-media", "Images.")
+System_Ext(keycloak, "Keycloak", "Identity provider of the rmu realm.")
+System_Ext(kafka, "Kafka", "Event broker.")
+
+System_Boundary(strategic, "rmu-api-strategic") {
+  Component(rest_api, "REST controllers", "NestJS", "Expose the operations of the OpenAPI contract and validate requests.")
+  Component(security, "Authentication and game access", "Passport JWT", "Validate access tokens and check what the caller may do in a game.")
+  Component(handlers, "Command and query handlers", "NestJS CQRS", "Run the use cases of each module.")
+  Component(domain, "Domain model", "TypeScript", "Games, factions, characters and items, with the rules that change them.")
+  Component(repositories, "Repository adapters", "Mongoose", "Load and save aggregates with a version check.")
+  Component(publisher, "Domain event publisher", "kafkajs", "Publishes the events of the aggregates.")
+  Component(consumers, "Event consumers", "NestJS microservices", "Delete what belongs to a deleted game or realm and keep copies in step.")
+  Component(api_clients, "API clients", "fetch", "Read the catalogs and users of other RMU APIs with the service token.")
+  ContainerDb(database, "Strategic database", "MongoDB", "Stores games, factions, characters and items.")
+}
+
+Rel(frontends, rest_api, "Read and change games, factions, characters and items", "REST/HTTPS")
+Rel(tactical_api, rest_api, "Reads characters and items, and applies the outcome of a combat", "REST/HTTP")
+Rel(rest_api, security, "Authenticates and authorizes through")
+Rel(security, keycloak, "Reads the signing keys", "HTTP")
+Rel(rest_api, handlers, "Dispatches commands and queries to")
+Rel(handlers, domain, "Applies the rules of")
+Rel(handlers, repositories, "Loads and saves through")
+Rel(handlers, publisher, "Publishes events through")
+Rel(handlers, api_clients, "Reads catalogs and users through")
+Rel(repositories, database, "Reads and writes", "MongoDB wire protocol")
+Rel(publisher, kafka, "Publishes game, faction, character and item events", "Kafka")
+Rel(kafka, consumers, "Delivers realm, race, user and its own events", "Kafka")
+Rel(consumers, handlers, "Dispatches commands to")
+Rel(api_clients, catalog_apis, "Reads races, professions, skills, items, spells and NPCs", "REST/HTTP")
+Rel(api_clients, users_api, "Reads friendships and user names", "REST/HTTP")
+Rel(api_clients, media_api, "Deletes the images of a deleted game", "REST/HTTP")
+Rel(api_clients, keycloak, "Gets its service token", "HTTP")
+
+SHOW_LEGEND()
+@enduml

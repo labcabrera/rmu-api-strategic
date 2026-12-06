@@ -1,6 +1,6 @@
 import { Body, Controller, Get, HttpCode, Param, Post, UseGuards } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
@@ -29,8 +29,13 @@ export class CharacterMagicController {
   ) {}
 
   @Get(':id/spells')
-  @ApiOperation({ operationId: 'findCharacterSpells', summary: 'Spell lists of the character and the spells it knows (up to its ranks)' })
-  @ApiOkResponse({ type: [KnownSpellListDto] })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'findCharacterSpells',
+    description: 'Returns the spell lists a character has ranks in, each with the spells it can cast: the ones up to its ranks.',
+    summary: 'Spell lists of the character and the spells it knows (up to its ranks)',
+  })
+  @ApiOkResponse({ type: [KnownSpellListDto], description: 'The spell lists of the character' })
   async findSpells(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<KnownSpellListDto[]> {
     const query = new GetCharacterSpellsQuery(id, user.id, user.roles);
     const lists = await this.queryBus.execute<GetCharacterSpellsQuery, KnownSpellList[]>(query);
@@ -38,11 +43,14 @@ export class CharacterMagicController {
   }
 
   @Get(':id/spellcasting')
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
   @ApiOperation({
     operationId: 'findCharacterSpellcasting',
-    summary: 'Known spells plus realms, realm stat bonus, level and power points: what a Spellcasting Roll needs (spec 030)',
+    description:
+      'Returns what a spellcasting roll of a character needs: its realms, the bonus of its realm statistic, its level, its power points and the spells it knows.',
+    summary: 'Known spells plus realms, realm stat bonus, level and power points: what a Spellcasting Roll needs',
   })
-  @ApiOkResponse({ type: CharacterSpellcastingDto })
+  @ApiOkResponse({ type: CharacterSpellcastingDto, description: 'The spellcasting data of the character' })
   async findSpellcasting(@Param('id') id: string, @CurrentUser() user: AuthenticatedUser): Promise<CharacterSpellcastingDto> {
     const query = new GetCharacterSpellcastingQuery(id, user.id, user.roles);
     return CharacterSpellcastingDto.fromEntity(await this.queryBus.execute<GetCharacterSpellcastingQuery, CharacterSpellcasting>(query));
@@ -51,8 +59,13 @@ export class CharacterMagicController {
   @Post(':id/power/spend')
   @HttpCode(200)
   @ApiBody({ type: PowerAmountDto })
-  @ApiOperation({ operationId: 'spendPower', summary: 'Spend power points: not enough points is a 400 err-insufficient-power' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'spendPower',
+    description: 'Takes power points from a character. Asking for more than it has is rejected.',
+    summary: 'Spend power points: not enough points is a 400 err-insufficient-power',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async spendPower(@Param('id') id: string, @Body() dto: PowerAmountDto, @CurrentUser() user: AuthenticatedUser): Promise<CharacterDto> {
     return this.changePower(id, 'spend', dto, user);
   }
@@ -60,8 +73,13 @@ export class CharacterMagicController {
   @Post(':id/power/restore')
   @HttpCode(200)
   @ApiBody({ type: PowerAmountDto })
-  @ApiOperation({ operationId: 'restorePower', summary: 'Give back power points, up to the maximum' })
-  @ApiOkResponse({ type: CharacterDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the character' })
+  @ApiOperation({
+    operationId: 'restorePower',
+    description: 'Gives power points back to a character, up to its maximum.',
+    summary: 'Give back power points, up to the maximum',
+  })
+  @ApiOkResponse({ type: CharacterDto, description: 'The character after the change' })
   async restorePower(@Param('id') id: string, @Body() dto: PowerAmountDto, @CurrentUser() user: AuthenticatedUser): Promise<CharacterDto> {
     return this.changePower(id, 'restore', dto, user);
   }

@@ -1,8 +1,9 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { ItemArmor } from '../../../domain/value-objects/item-armor.vo.js';
 
+@ApiSchema({ description: 'Protection values of a piece of armor.' })
 export class ItemArmorDto {
-  @ApiProperty({ description: 'Armor slot', type: String, required: true, example: 'head' })
+  @ApiProperty({ description: 'Armor slot', type: String, required: true, examples: ['head'] })
   slot: string;
 
   at: number;
@@ -17,17 +18,17 @@ export class ItemArmorDto {
 
   baseDifficulty: string;
 
-  @ApiProperty({ description: 'Slots it covers (a full suit covers the four, spec 041)', type: [String], required: false })
+  @ApiProperty({ description: 'Slots it covers (a full suit covers the four)', type: [String], required: false })
   coverage?: string[];
 
-  @ApiProperty({ description: 'Light, medium or heavy piece (spec 041)', type: String, required: false })
+  @ApiProperty({ description: 'Light, medium or heavy piece', type: String, required: false })
   class?: string;
 
   @ApiProperty({
-    description: 'Body weight (lb) the piece was made for (spec 077): worn by another body it weighs weight × wearer weight / fittedWeight',
+    description: 'Body weight (lb) the piece was made for: worn by another body it weighs weight × wearer weight / fittedWeight',
     type: Number,
     required: false,
-    example: 185,
+    examples: [185],
   })
   fittedWeight?: number;
 

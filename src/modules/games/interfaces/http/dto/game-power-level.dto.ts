@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsInt, IsNumber, IsOptional, Max, Min } from 'class-validator';
 import {
   GAME_POWER_LEVEL_PRESETS,
@@ -7,6 +7,7 @@ import {
   resolvePowerLevel,
 } from '../../../domain/value-objects/game-power-level.vo.js';
 
+@ApiSchema({ description: 'Power level of a campaign: the values its characters are built with.' })
 export class GamePowerLevelDto {
   @ApiProperty({ description: 'Base development points', type: Number })
   @IsNumber()
@@ -78,7 +79,7 @@ export class GamePowerLevelDto {
   knackBonus?: number;
 
   @ApiProperty({
-    description: 'Power level preset the values came from (Core Law table 12-1, workspace spec 079); informative, the values stay editable',
+    description: 'Power level preset the values came from (Core Law table 12-1); informative, the values stay editable',
     enum: GAME_POWER_LEVEL_PRESETS,
     required: false,
     nullable: true,
@@ -88,7 +89,7 @@ export class GamePowerLevelDto {
   preset?: GamePowerLevelPreset | null;
 
   @ApiProperty({
-    description: 'Percent of the power points recovered every rest period of 2 hours (workspace spec 079); 10 by default',
+    description: 'Percent of the power points recovered every rest period of 2 hours; 10 by default',
     type: Number,
     required: false,
     default: 10,

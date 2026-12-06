@@ -36,6 +36,7 @@ jobs:
       # Unit and e2e suites together: the coverage thresholds count both (spec 018).
       - run: pnpm test:cov
       - run: pnpm run build
+      - run: node scripts/export-openapi.mjs --check
 
   docker:
     runs-on: ubuntu-latest

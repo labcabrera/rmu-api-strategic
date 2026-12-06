@@ -108,7 +108,7 @@ export function configureHttp(app: NestExpressApplication) {
   );
   // Browsers reach the API through the gateway on the same origin: without a list there is no CORS at all.
   const origins = splitList(config.get<string>('RMU_CORS_ORIGINS'));
-  if (origins.length > 0) app.enableCors({ origin: origins });
+  if (origins.length > 0) app.enableCors({ origin: origins, exposedHeaders: ['Location'] });
   app.enableShutdownHooks();
   // Export files of spec 024 go above the 100 KB of the global JSON parser. Mounted before it, this parser reads the
   // import routes first, and the global one then leaves the parsed body alone.

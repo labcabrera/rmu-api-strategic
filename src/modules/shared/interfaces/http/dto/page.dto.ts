@@ -1,27 +1,28 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 
+@ApiSchema({ description: 'Position of a page and totals of the search.' })
 export class PaginationDto {
   @ApiProperty({
     description: 'Current page number',
-    example: 0,
+    examples: [0],
   })
   page: number;
 
   @ApiProperty({
     description: 'Number of items per page',
-    example: 10,
+    examples: [10],
   })
   size: number;
 
   @ApiProperty({
     description: 'Total number of elements',
-    example: 42,
+    examples: [42],
   })
   totalElements: number;
 
   @ApiProperty({
     description: 'Total number of pages',
-    example: 5,
+    examples: [5],
   })
   totalPages: number;
 }

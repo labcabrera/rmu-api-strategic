@@ -1,6 +1,6 @@
 import { Body, Controller, HttpCode, Param, Post, UseGuards } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
-import { ApiBody, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiOkResponse, ApiOperation, ApiTags, ApiParam } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../../../shared/infrastructure/security/jwt-auth.guard.js';
 import { ApiErrors } from '../../../shared/interfaces/http/api-errors.decorator.js';
 import { CurrentUser } from '../../../shared/interfaces/http/current-user.decorator.js';
@@ -18,8 +18,14 @@ export class GameTimeController {
   @Post(':id/pass-time')
   @HttpCode(200)
   @ApiBody({ type: PassTimeDto })
-  @ApiOperation({ operationId: 'passTime', summary: 'Pass time in the campaign: the calendar and the rest of its characters' })
-  @ApiOkResponse({ type: PassTimeResultDto })
+  @ApiParam({ name: 'id', description: 'Identifier of the game' })
+  @ApiOperation({
+    operationId: 'passTime',
+    description:
+      'Passes days and hours in a campaign: the calendar moves on and each character rests, stays active or is left out. With `dryRun` it only returns what would happen. Only the owner of the game, its masters and administrators can do it.',
+    summary: 'Pass time in the campaign: the calendar and the rest of its characters',
+  })
+  @ApiOkResponse({ type: PassTimeResultDto, description: 'The result of the passage of time' })
   @ApiErrors({
     400: 'No time, too many days or a character not in the game',
     403: 'Not the owner of the game',

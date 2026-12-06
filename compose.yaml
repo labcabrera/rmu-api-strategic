@@ -1,0 +1,22 @@
+# Runs the service as a container on the Docker network of rmu-platform, for local development only. The
+# infrastructure (MongoDB, Kafka, Keycloak) is started from rmu-platform with `make up-infra`.
+name: rmu-api-strategic
+
+services:
+  rmu-api-strategic:
+    profiles: [application]
+    image: ${IMAGE_NAME:-labcabrera/rmu-api-strategic}:${IMAGE_TAG:-latest}
+    build: .
+    container_name: rmu-api-strategic
+    hostname: rmu-api-strategic
+    # So SIGTERM reaches Node and Nest closes Kafka and Mongo.
+    init: true
+    env_file: ${ENV_FILE:-.env.docker}
+    ports:
+      - '${HOST_PORT:-3002}:3002'
+    networks:
+      - rmu-network
+
+networks:
+  rmu-network:
+    external: true

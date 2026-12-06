@@ -24,10 +24,10 @@ export class ItemLedgerController {
   @Get('item-ledger')
   @ApiOperation({
     operationId: 'findItemLedger',
-    summary: 'Operations on items and gold, newest first (spec 023)',
+    summary: 'Operations on items and gold, newest first',
     description: 'RSQL on itemId, holderIds (a character or faction), gameId or kind.',
   })
-  @ApiOkResponse({ type: ItemLedgerPageDto })
+  @ApiOkResponse({ type: ItemLedgerPageDto, description: 'The page of the ledger asked for' })
   @ApiErrors({ 400: 'Invalid RSQL query' })
   async find(@Query() dto: PagedQueryDto, @CurrentUser() user: AuthenticatedUser) {
     const page = await this.queryBus.execute<GetItemLedgerQuery, Page<ItemLedgerEntry>>(
@@ -42,8 +42,12 @@ export class ItemLedgerController {
   }
 
   @Get('economy-rules')
-  @ApiOperation({ operationId: 'getEconomyRules', summary: 'House rules of sales and crafting materials (spec 023)' })
-  @ApiOkResponse({ type: EconomyRulesDto })
+  @ApiOperation({
+    operationId: 'getEconomyRules',
+    description: 'Returns the house rules of this deployment for sales and crafting materials.',
+    summary: 'House rules of sales and crafting materials',
+  })
+  @ApiOkResponse({ type: EconomyRulesDto, description: 'The house rules' })
   economyRules() {
     return EconomyRulesDto.of(this.rules.rules());
   }

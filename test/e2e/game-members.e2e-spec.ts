@@ -134,6 +134,7 @@ describe('game members (e2e)', () => {
 
       const asked = await as('carol').post(`/v1/strategic-games/${game.id}/join-requests`, { message: 'Can I play?' });
       expect(asked.status).toBe(201);
+      expect(asked.headers.location).toBe(`join-requests/${carol.sub}`);
       const repeated = await as('carol').post(`/v1/strategic-games/${game.id}/join-requests`, {});
       expect(repeated.status).toBe(201);
       expect((await as('carol').get(`/v1/strategic-games/${game.id}/members`)).body).toMatchObject({

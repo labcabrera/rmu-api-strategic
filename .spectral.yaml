@@ -1,0 +1,208 @@
+extends:
+  - spectral:oas
+
+rules:
+  operation-operationId: error
+  operation-tag-defined: error
+  oas3-valid-schema-example: error
+  path-keys-no-trailing-slash: error
+
+  openapi-version-3-1:
+    description: Specifications must use OpenAPI 3.1.x. A documented 3.0.x compatibility exception may be silenced inline with a Spectral override comment.
+    given: $.openapi
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^3\.1\.\d+$'
+
+  operation-exactly-one-tag:
+    description: Every operation must carry exactly one tag.
+    given: $.paths[*][get,put,post,delete,options,head,patch,trace].tags
+    severity: error
+    then:
+      function: length
+      functionOptions:
+        min: 1
+        max: 1
+
+  info-description-required:
+    description: API information must include a description.
+    given: $.info
+    severity: error
+    then:
+      field: description
+      function: truthy
+
+  info-contact-required:
+    description: API information must identify the owning team and contact channel.
+    given: $.info
+    severity: error
+    then:
+      field: contact
+      function: truthy
+
+  server-description-required:
+    description: Every server must have a description.
+    given: $.servers[*]
+    severity: error
+    then:
+      field: description
+      function: truthy
+
+  path-version-prefix-required:
+    description: Paths must start with a version segment consisting of v followed by a single digit (e.g. /v1/parkings), optionally preceded by a single kebab-case API qualifier for additional APIs of the same microservice (e.g. /internal/v1/parkings).
+    given: $.paths[*]~
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^/(?:[a-z0-9]+(?:-[a-z0-9]+)*/)?v[0-9](/|$)'
+
+  path-kebab-case:
+    description: Literal path segments must use kebab-case.
+    given: $.paths[*]~
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^(\/([a-z0-9]+(-[a-z0-9]+)*|\{[a-z][a-zA-Z0-9]*\}))+$'
+
+  operation-id-lower-camel-case:
+    description: operationId must use lowerCamelCase.
+    given: $.paths[*][get,put,post,delete,options,head,patch,trace].operationId
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^[a-z][a-zA-Z0-9]*$'
+
+  operation-summary-required:
+    description: Every operation must include a summary.
+    given: $.paths[*][get,put,post,delete,options,head,patch,trace]
+    severity: error
+    then:
+      field: summary
+      function: truthy
+
+  operation-description-required:
+    description: Every operation must include a description.
+    given: $.paths[*][get,put,post,delete,options,head,patch,trace]
+    severity: error
+    then:
+      field: description
+      function: truthy
+
+  parameter-name-camel-case:
+    description: Path and query parameter names must use camelCase.
+    given: $..parameters[?(@.in == 'path' || @.in == 'query')].name
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^[a-z][a-zA-Z0-9]*$'
+
+  schema-name-pascal-case:
+    description: Component schema names must use PascalCase.
+    given: $.components.schemas.*~
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^[A-Z][a-zA-Z0-9]*$'
+
+  property-name-camel-case:
+    description: JSON property names must use camelCase.
+    given: $..properties.*~
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^[a-z][a-zA-Z0-9]*$'
+
+  enum-value-kebab-case:
+    description: String enum values must use lowercase kebab-case, or be a single uppercase letter (a grade such as a critical severity).
+    given: $..enum[?(@ != null)]
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^([a-z0-9]+(-[a-z0-9]+)*|[A-Z])$'
+
+  no-credentials-in-query:
+    description: Credentials must never be passed as query parameters.
+    given: $..parameters[?(@.in == 'query')].name
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        notMatch: '([Tt]oken|[Aa]pi[Kk]ey|[Pp]assword|[Ss]ecret|[Aa]ccess[Tt]oken)'
+
+  problem-json-on-errors:
+    description: 4xx and 5xx responses must use application/problem+json.
+    given: $.paths[*][*].responses[?(@property.match(/^[45]/))]
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [content]
+          properties:
+            content:
+              type: object
+              required: [application/problem+json]
+
+  location-on-created-response:
+    description: Every 201 response must declare the Location header.
+    given: $.paths[*][*].responses['201']
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [headers]
+          properties:
+            headers:
+              type: object
+              required: [Location]
+
+  allow-on-method-not-allowed-response:
+    description: Every 405 response must declare the Allow header.
+    given: $.paths[*][*].responses['405']
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [headers]
+          properties:
+            headers:
+              type: object
+              required: [Allow]
+
+  retry-after-on-too-many-requests-response:
+    description: Every 429 response must declare the Retry-After header.
+    given: $.paths[*][*].responses['429']
+    severity: error
+    then:
+      function: schema
+      functionOptions:
+        schema:
+          type: object
+          required: [headers]
+          properties:
+            headers:
+              type: object
+              required: [Retry-After]
+
+  permitted-response-status-codes:
+    description: Responses must use a status code permitted by the API standard.
+    given: $.paths[*][*].responses.*~
+    severity: error
+    then:
+      function: pattern
+      functionOptions:
+        match: '^(200|201|202|204|400|401|403|404|405|406|409|410|412|415|422|428|429|500|502|503|504|default)$'

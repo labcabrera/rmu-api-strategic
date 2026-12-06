@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import {
   CharacterTrait,
   type CharacterTraitSource,
@@ -9,6 +9,7 @@ import {
   type TraitRestriction,
 } from '../../../domain/value-objects/character-trait.vo.js';
 
+@ApiSchema({ description: 'A talent or flaw of a character.' })
 export class CharacterTraitDto {
   traitId: string;
   traitName: string;
@@ -21,45 +22,45 @@ export class CharacterTraitDto {
     type: String,
     description: 'Origin of the trait: chosen for the character or copied from the race (race traits cannot be deleted)',
     enum: ['character', 'race'],
-    example: 'character',
+    examples: ['character'],
   })
   source: CharacterTraitSource;
 
   @ApiProperty({
     description: 'Development points used to pay the trait, by pool (negative values for the points granted by flaws)',
     required: false,
-    example: { normal: 10, bonus: 5, flaw: 0, cappedBonus: 5, level: 1 },
+    examples: [{ normal: 10, bonus: 5, flaw: 0, cappedBonus: 5, level: 1 }],
   })
   paidWith: TraitPayment | undefined;
 
-  @ApiProperty({ description: 'Imported without its entry in the core catalog: it has no effect (spec 024)', required: false })
+  @ApiProperty({ description: 'Imported without its entry in the core catalog: it has no effect', required: false })
   missingReference?: boolean;
 
   @ApiProperty({
-    description: 'Skill ranks granted by the talent, removed with it (workspace spec 076: Multilingual)',
+    description: 'Skill ranks granted by the talent, removed with it (Multilingual, for example)',
     required: false,
-    example: [{ skillId: 'language-spoken', specialization: 'common', ranks: 10, created: true }],
+    examples: [[{ skillId: 'language-spoken', specialization: 'common', ranks: 10, created: true }]],
   })
   grantedRanks?: TraitGrantedRanks[];
 
   @ApiProperty({
-    description: 'How each tier of the talent was acquired (workspace spec 077, game option talentPurchaseRules)',
+    description: 'How each tier of the talent was acquired (game option talentPurchaseRules)',
     required: false,
-    example: [{ tier: 1, type: 'skill', value: 'perception' }],
+    examples: [[{ tier: 1, type: 'skill', value: 'perception' }]],
   })
   acquiredBy?: TraitAcquisition[];
 
-  @ApiProperty({ description: 'Talent a flaw was taken with (workspace spec 077)', required: false, example: { traitId: 'prodigy' } })
+  @ApiProperty({ description: 'Talent a flaw was taken with', required: false, examples: [{ traitId: 'prodigy' }] })
   linkedTo?: TraitLink;
 
   @ApiProperty({
-    description: 'Restricted trait (workspace spec 077): it costs half and its sheet effects are situational',
+    description: 'Restricted trait: it costs half and its sheet effects are situational',
     required: false,
-    example: { note: 'Only underground' },
+    examples: [{ note: 'Only underground' }],
   })
   restricted?: TraitRestriction;
 
-  @ApiProperty({ description: 'A flaw that waits for the approval of the game master (workspace spec 077)', required: false })
+  @ApiProperty({ description: 'A flaw that waits for the approval of the game master', required: false })
   pendingApproval?: boolean;
 
   static fromEntity(entity: CharacterTrait): CharacterTraitDto {

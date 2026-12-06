@@ -1,9 +1,10 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsNumber } from 'class-validator';
 import { AddXPCommand } from '../../../application/cqrs/commands/add-xp.command.js';
 
+@ApiSchema({ description: 'Experience to give to a character.' })
 export class AddXPDto {
-  @ApiProperty({ description: 'Amount of XP to add', example: 500 })
+  @ApiProperty({ description: 'Amount of XP to add', examples: [500] })
   @IsNumber()
   xp: number;
 

@@ -1,19 +1,20 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 import { AddSkillCommand } from '../../../application/cqrs/commands/add-skill.command.js';
 
+@ApiSchema({ description: 'A skill to add to a character.' })
 export class AddSkillDto {
-  @ApiProperty({ description: 'Skill identifier', example: 'animal-handling' })
+  @ApiProperty({ description: 'Skill identifier', examples: ['animal-handling'] })
   @IsString()
   @IsNotEmpty()
   skillId: string;
 
-  @ApiProperty({ type: String, description: 'Skill specialization', example: 'cats' })
+  @ApiProperty({ type: String, description: 'Skill specialization', examples: ['cats'] })
   @IsString()
   @IsOptional()
   specialization: string | null;
 
-  @ApiProperty({ description: 'Initial skill ranks: only an admin can send more than 0', example: 0, minimum: 0 })
+  @ApiProperty({ description: 'Initial skill ranks: only an admin can send more than 0', examples: [0], minimum: 0 })
   @IsInt()
   @Min(0)
   ranks: number;
