@@ -51,7 +51,7 @@ export class RecruitDesk {
   }
 
   /** Takes `gold` from the faction (a 400 `err-insufficient-gold` when it has less) and writes it in the ledger. */
-  async pay(game: Game, faction: Faction, gold: number, kind: ItemLedgerKind, note: string, userId: string): Promise<void> {
+  async pay(game: Game, faction: Faction, gold: number, kind: ItemLedgerKind, name: string, level: number, userId: string): Promise<void> {
     if (gold <= 0) return;
     const holder = { kind: 'faction' as const, id: faction.id };
     const payments = await this.wallet.charge([{ context: { holder, gameId: game.id, character: null, faction }, gold }]);
@@ -60,12 +60,13 @@ export class RecruitDesk {
       kind,
       itemId: null,
       itemTypeId: null,
-      itemName: null,
+      // The race, so the history of the faction names what was bought
+      itemName: name,
       amount: null,
       from: holder,
       to: null,
       payments,
-      note,
+      note: String(level),
       userId,
     });
   }
@@ -104,7 +105,7 @@ export class CreateRecruitHandler implements ICommandHandler<CreateRecruitComman
       cost,
       owner: command.userId,
     });
-    await this.desk.pay(game, faction, cost, 'recruit', `${race.name} · ${command.level}`, command.userId);
+    await this.desk.pay(game, faction, cost, 'recruit', race.name, command.level, command.userId);
     return this.desk.recruits.save(recruit);
   }
 
@@ -126,7 +127,7 @@ export class RerollRecruitHandler implements ICommandHandler<RerollRecruitComman
     const { recruit, game, faction } = await this.desk.recruit(command.recruitId, command.userId, command.roles);
     checkWarband(game);
     const gold = resolveOptions(game.options).warbandRerollCost;
-    await this.desk.pay(game, faction, gold, 'recruit-reroll', `${recruit.raceName} · ${recruit.level}`, command.userId);
+    await this.desk.pay(game, faction, gold, 'recruit-reroll', recruit.raceName, recruit.level, command.userId);
     recruit.reroll(rollCreationStats(resolvePowerLevel(game.powerLevel).statRandomMin), gold);
     return this.desk.recruits.update(recruit);
   }
