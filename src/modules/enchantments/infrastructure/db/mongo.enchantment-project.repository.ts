@@ -34,6 +34,11 @@ export class MongoEnchantmentProjectRepository
     return doc ? this.toEntity(doc) : null;
   }
 
+  async deleteByGameId(gameId: string): Promise<number> {
+    const result = await this.model.deleteMany({ gameId });
+    return result.deletedCount ?? 0;
+  }
+
   protected mapToEntity(doc: EnchantmentProjectDocument): EnchantmentProject {
     return EnchantmentProject.fromProps({
       id: doc._id,
