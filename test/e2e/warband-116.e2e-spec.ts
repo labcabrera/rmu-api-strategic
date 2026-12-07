@@ -112,6 +112,12 @@ describe('warband mode (e2e)', () => {
     expect(rerolled.status).toBe(200);
     expect(rerolled.body).toMatchObject({ id: recruit.id, rerolls: 1, rerollGold: 4 });
     expect(await gold(factionId)).toBe(16);
+    // Both payments are in the ledger of the faction, newest first, named after the race
+    const ledger = await as('owner').get(`/v1/item-ledger?q=holderIds==${factionId}`);
+    expect((ledger.body as { content: { kind: string; itemName: string }[] }).content).toMatchObject([
+      { kind: 'recruit-reroll', itemName: RACE.name },
+      { kind: 'recruit', itemName: RACE.name },
+    ]);
 
     // 16 gold pay four more rolls and not a fifth
     for (let i = 0; i < 4; i++) expect((await as('owner').post(`/v1/recruits/${recruit.id}/reroll`)).status).toBe(200);
