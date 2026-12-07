@@ -255,6 +255,7 @@ describe('CreateCharacterHandler', () => {
       { resolve: (skillId: string) => Promise.resolve(skillId) } as never,
       specializationCatalog as never,
       { apply: vi.fn().mockResolvedValue(null) } as never,
+      { findById: vi.fn(), deleteById: vi.fn() } as never,
     );
     const create = (cultureChoice?: CreateCharacterCulture, stats = statistics()) =>
       handler.execute(

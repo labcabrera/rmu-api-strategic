@@ -1338,6 +1338,196 @@ paths:
       security:
         - oauth2: []
           access-token: []
+  /v1/factions/{factionId}/recruits:
+    get:
+      description: Returns the recruits a faction bought and has not turned into characters yet.
+      operationId: findRecruits
+      parameters:
+        - name: factionId
+          required: true
+          in: path
+          description: Identifier of the faction
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The recruits of the faction
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RecruitDto"
+        "401":
+          description: Invalid or missing authentication token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "403":
+          description: Neither a player of the faction nor a master of the game
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: Faction not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+      summary: The recruits of a faction, oldest first
+      tags:
+        - Recruits
+      security:
+        - oauth2: []
+          access-token: []
+    post:
+      description: Takes the warband cost of the race at that level from the gold of the faction, rolls the ten stats and stores the recruit. Only in a game in warband mode and for a race of its realm with costs.
+      operationId: createRecruit
+      parameters:
+        - name: factionId
+          required: true
+          in: path
+          description: Identifier of the faction
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRecruitDto"
+      responses:
+        "201":
+          description: The recruit, with its stats
+          headers:
+            Location:
+              description: Address of what was created, as a reference relative to the address of the request
+              schema:
+                type: string
+                examples:
+                  - factions/7f3c2a9e-5b1d-4c8a-9e2f-1a6b3d4c5e7f
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecruitDto"
+        "400":
+          description: err-warband-mode-off, err-recruit-race-realm, err-recruit-race-without-cost or err-insufficient-gold
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "401":
+          description: Invalid or missing authentication token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "403":
+          description: Neither a player of the faction nor a master of the game
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: Faction not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+      summary: Buys a recruit of a race and a level
+      tags:
+        - Recruits
+      security:
+        - oauth2: []
+          access-token: []
+  /v1/recruits/{id}/reroll:
+    post:
+      description: Takes the reroll cost of the game from the gold of the faction and rolls the ten stats again.
+      operationId: rerollRecruit
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Identifier of the recruit
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The recruit with its new stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RecruitDto"
+        "400":
+          description: err-warband-mode-off or err-insufficient-gold
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "401":
+          description: Invalid or missing authentication token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "403":
+          description: Neither a player of the faction nor a master of the game
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: err-recruit-not-found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+      summary: Rolls the stats of a recruit again
+      tags:
+        - Recruits
+      security:
+        - oauth2: []
+          access-token: []
+  /v1/recruits/{id}:
+    delete:
+      description: Removes the recruit. The gold paid for it is not given back.
+      operationId: discardRecruit
+      parameters:
+        - name: id
+          required: true
+          in: path
+          description: Identifier of the recruit
+          schema:
+            type: string
+      responses:
+        "204":
+          description: Discarded
+        "401":
+          description: Invalid or missing authentication token
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "403":
+          description: Neither a player of the faction nor a master of the game
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+        "404":
+          description: err-recruit-not-found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorDto"
+      summary: Discards a recruit
+      tags:
+        - Recruits
+      security:
+        - oauth2: []
+          access-token: []
   /v1/characters/{id}/skills:
     post:
       description: Adds a skill of the catalog to the sheet of a character, without ranks, so that it can be developed.
@@ -6327,6 +6517,18 @@ components:
             - rich
             - very-rich
           default: none
+        warbandMode:
+          type: boolean
+          description: "Warband mode: the factions buy their characters (race and level) with gold, as recruits with rolled stats. It replaces the starting wealth"
+          default: false
+        warbandStartingGold:
+          type: number
+          description: "Warband mode: gold a new faction starts with"
+          default: 75
+        warbandRerollCost:
+          type: number
+          description: "Warband mode: gold of rolling the stats of a recruit again"
+          default: 5
       description: Optional rules of a game.
       required:
         - experienceMultiplier
@@ -8780,6 +8982,11 @@ components:
           description: "Optional culture: its ranks are applied before level 1 without spending development points"
           allOf:
             - $ref: "#/components/schemas/CreateCharacterCultureDto"
+        recruitId:
+          type: string
+          description: "Recruit of the faction the character is created from: its race and level are used and the recruit is removed. Required in a game in warband mode"
+          examples:
+            - 0d0c3a4e-6f5b-4a3e-9d58-4b9f1f0c2a11
       description: Data of a new character.
       required:
         - name
@@ -8881,6 +9088,124 @@ components:
       required:
         - stat
         - roll
+    RecruitStatDto:
+      type: object
+      properties:
+        potential:
+          type: number
+          description: Potential value
+          examples:
+            - 87
+        temporary:
+          type: number
+          description: Temporary value
+          examples:
+            - 64
+      description: Potential and temporary value of a stat.
+      required:
+        - potential
+        - temporary
+    RecruitDto:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identifier of the recruit
+          examples:
+            - 0d0c3a4e-6f5b-4a3e-9d58-4b9f1f0c2a11
+        version:
+          type: number
+          description: Version of the stored recruit
+          examples:
+            - 0
+        gameId:
+          type: string
+          description: Game of the faction
+          examples:
+            - game-1
+        factionId:
+          type: string
+          description: Faction that bought it
+          examples:
+            - faction-1
+        raceId:
+          type: string
+          description: Race
+          examples:
+            - race-1
+        raceName:
+          type: string
+          description: Name of the race when it was bought
+          examples:
+            - Gondorian
+        level:
+          type: number
+          description: Level
+          examples:
+            - 1
+        statistics:
+          type: object
+          description: The ten stats, by key (ag, co, em, in, me, pr, qu, re, sd, st)
+          additionalProperties:
+            $ref: "#/components/schemas/RecruitStatDto"
+        cost:
+          type: number
+          description: Gold paid for the race and the level
+          examples:
+            - 10
+        rerolls:
+          type: number
+          description: Times its stats were rolled again
+          examples:
+            - 0
+        rerollGold:
+          type: number
+          description: Gold paid for those rolls
+          examples:
+            - 0
+        owner:
+          type: string
+          description: User who bought it
+          examples:
+            - user-1
+        createdAt:
+          type: string
+          description: When it was bought
+          format: date-time
+      description: "A character a warband bought and has not created yet: its race, its level and its rolled stats."
+      required:
+        - id
+        - version
+        - gameId
+        - factionId
+        - raceId
+        - raceName
+        - level
+        - statistics
+        - cost
+        - rerolls
+        - rerollGold
+        - owner
+        - createdAt
+    CreateRecruitDto:
+      type: object
+      properties:
+        raceId:
+          type: string
+          description: Race of the realm of the game, with warband costs
+          examples:
+            - race-1
+        level:
+          type: number
+          description: Level of the recruit
+          minimum: 1
+          maximum: 5
+          examples:
+            - 1
+      description: The race and the level of the recruit a warband buys.
+      required:
+        - raceId
+        - level
     AddSkillDto:
       type: object
       properties:
@@ -11520,6 +11845,8 @@ components:
             - gem-unset
             - consumed
             - starting-wealth
+            - recruit
+            - recruit-reroll
           description: Kind of operation
         itemId:
           type:

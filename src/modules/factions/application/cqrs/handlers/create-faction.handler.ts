@@ -5,6 +5,7 @@ import { Faction } from '../../../domain/aggregates/faction.js';
 import { type GameRepository, GAME_REPOSITORY } from '../../../../games/application/ports/game-repository.port.js';
 import { type FactionRepository, FACTION_REPOSITORY } from '../../ports/faction-repository.port.js';
 import { CreateFactionCommand } from '../commands/create-faction.command.js';
+import { resolveOptions } from '../../../../games/domain/value-objects/game-options.vo.js';
 import { FactionManagement } from '../../../domain/value-objects/faction-management.vo.js';
 import { ValidationError } from '../../../../shared/domain/errors/errors.js';
 import type { CreateFactionProps } from '../../../domain/aggregates/faction-props.js';
@@ -27,10 +28,12 @@ export class CreateFactionCommandHandler implements ICommandHandler<CreateFactio
     }
     // Factions are part of the game: its owner or an admin (F-strategic-16).
     this.gameAccess.checkManage(game, command.userId, command.roles, 'the factions of this game');
+    const warband = resolveOptions(game.options);
     const props = {
       gameId: command.gameId,
       name: command.name,
-      management: command.management || new FactionManagement(0),
+      // Workspace spec 116: in warband mode every faction starts with the gold of the game
+      management: warband.warbandMode ? new FactionManagement(warband.warbandStartingGold) : command.management || new FactionManagement(0),
       shortDescription: command.shortDescription,
       description: command.description,
       imageUrl: command.imageUrl,

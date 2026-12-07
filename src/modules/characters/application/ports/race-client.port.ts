@@ -27,6 +27,8 @@ export interface Race {
   traits?: RaceTrait[];
   skillBonuses: RaceSkillBonus[];
   description: string;
+  /** Workspace spec 116: gold of a recruit of the race at levels 1 to 5. */
+  warbandCosts?: number[] | null;
 }
 
 export interface RaceTrait {

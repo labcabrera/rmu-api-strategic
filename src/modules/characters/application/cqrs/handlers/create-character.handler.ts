@@ -35,6 +35,8 @@ import { isUpstreamHttpError } from '../../../../shared/infrastructure/http/http
 import { SpecializationCatalogService } from '../../services/specialization-catalog.service.js';
 import { specializationKey } from '../../../domain/services/skills/specialization-keys.js';
 import type { CreateCharacterSkill } from '../commands/create-character.command.js';
+import { type RecruitRepository, RECRUIT_REPOSITORY } from '../../ports/recruit-repository.port.js';
+import type { Recruit } from '../../../domain/aggregates/recruit.js';
 import { StartingWealthService } from '../../services/starting-wealth.service.js';
 
 @CommandHandler(CreateCharacterCommand)
@@ -57,6 +59,7 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
     private readonly spellListSkillResolver: SpellListSkillResolver,
     private readonly specializationCatalog: SpecializationCatalogService,
     private readonly startingWealth: StartingWealthService,
+    @Inject(RECRUIT_REPOSITORY) private readonly recruitRepository: RecruitRepository,
   ) {}
 
   async execute(command: CreateCharacterCommand): Promise<Character> {
@@ -72,9 +75,14 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
     }
     await this.characterAccess.checkCreateIn(game, faction, command.userId, command.roles);
 
-    this.validateStatistics(game, command.statistics);
+    // Workspace spec 116: in warband mode a character is a recruit the faction bought, with its race and its level. The
+    // stats come from the wizard, where the boosts and swaps of the power level are applied over the ones of the recruit
+    const recruit = await this.findRecruit(command, game, faction.id);
+    const level = recruit?.level ?? command.level;
 
-    const race = await this.fetchRace(command.info.raceId);
+    this.validateStatistics(game, command.statistics, !!recruit);
+
+    const race = await this.fetchRace(recruit?.raceId ?? command.info.raceId);
     const profession = await this.fetchProfession(command.info.professionId);
     const culture = command.culture ? await this.fetchCulture(command.culture.cultureId) : undefined;
     const catalogSkills = await this.fetchSkills();
@@ -99,7 +107,7 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
       command.name,
       info,
       command.roleplay,
-      command.level,
+      level,
       command.weaponDevelopment,
       processedStatistics,
       command.imageUrl,
@@ -127,15 +135,32 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
     this.characterProcessorService.process(character, []);
     character.finishCreation();
     const created = await this.characterRepository.save(character);
+    if (recruit) await this.recruitRepository.deleteById(recruit.id);
     await this.events.publish('character', new CharacterCreatedEvent(created.getProps()));
     // Workspace spec 079, E: the starting money of the game (table 6-0b), once the character exists
     return (await this.startingWealth.apply(created, game, faction, command.userId)) ?? character;
   }
 
+  /** The recruit of the command; a game in warband mode requires one of the faction. */
+  private async findRecruit(command: CreateCharacterCommand, game: Game, factionId: string): Promise<Recruit | null> {
+    if (!command.recruitId) {
+      if (resolveOptions(game.options).warbandMode) {
+        throw new ValidationError('In warband mode a character is created from a recruit', 'err-recruit-required');
+      }
+      return null;
+    }
+    const recruit = await this.recruitRepository.findById(command.recruitId);
+    if (!recruit || recruit.factionId !== factionId) {
+      throw new ValidationError(`Recruit ${command.recruitId} is not of the faction`, 'err-recruit-not-found');
+    }
+    return recruit;
+  }
+
   // Temporary not above potential, values in 1..100 and, with point-buy generation, the stat points budget
-  private validateStatistics(game: Game, statistics: Record<StatKey, CharacterStatCreation>): void {
+  private validateStatistics(game: Game, statistics: Record<StatKey, CharacterStatCreation>, recruited = false): void {
     validateCreationStats(statistics || {}, STAT_KEYS);
-    if (resolveOptions(game.options).statGeneration === 'point-buy') {
+    // The stats of a recruit were rolled: the point budget does not apply
+    if (!recruited && resolveOptions(game.options).statGeneration === 'point-buy') {
       validateStatPoints(statistics, STAT_KEYS, resolvePowerLevel(game.powerLevel).statPoints);
     }
   }

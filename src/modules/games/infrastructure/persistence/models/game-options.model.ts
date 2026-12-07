@@ -45,4 +45,14 @@ export class GameOptions {
   // Workspace spec 079, E
   @Prop({ type: String, required: false, default: 'none' })
   startingWealth: StartingWealth;
+
+  // Workspace spec 116
+  @Prop({ type: Boolean, required: false, default: false })
+  warbandMode: boolean;
+
+  @Prop({ type: Number, required: false })
+  warbandStartingGold: number;
+
+  @Prop({ type: Number, required: false })
+  warbandRerollCost: number;
 }
