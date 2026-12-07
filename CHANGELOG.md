@@ -1,3 +1,18 @@
+# [0.9.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.8.0...0.9.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* item ledger and enchantment projects deleted with their game ([b5f2cbc](https://github.com/labcabrera/rmu-api-strategic/commit/b5f2cbc10ae3815f761fe680d54283f67e7022f8))
+
+
+### Features
+
+* master sets the starting gold of a warband faction ([23e5642](https://github.com/labcabrera/rmu-api-strategic/commit/23e564284f8f1d5a65a70ea9497a4f751d85cd27))
+* opentelemetry traces, metrics and logs pushed over otlp ([e88e587](https://github.com/labcabrera/rmu-api-strategic/commit/e88e58724ae29d25e3ce487507ad978631735328))
+* race of the recruit as the name of its ledger entry ([c8067c9](https://github.com/labcabrera/rmu-api-strategic/commit/c8067c909f9da5e571df0f230b1c9154e9123307))
+* warband mode with recruits bought with the gold of the faction ([bbd945e](https://github.com/labcabrera/rmu-api-strategic/commit/bbd945e991b4f78c4fa8ebaa3194cb055c7a0311))
+
 # [0.8.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.7.0...0.8.0) (2026-12-06)
 
 
