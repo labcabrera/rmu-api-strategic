@@ -6,10 +6,13 @@ import { AppModule } from './app.module.js';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { configureHttp } from './bootstrap/http.js';
 import { configureLogger } from './bootstrap/logger.js';
+import { TelemetryLogger } from './bootstrap/telemetry-logger.js';
 import { configureOpenApi } from './bootstrap/openapi.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { logger: configureLogger(process.env.LOG_LEVEL) });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    logger: new TelemetryLogger({ logLevels: configureLogger(process.env.LOG_LEVEL) }),
+  });
   const config = app.get(ConfigService);
   configureHttp(app);
   configureOpenApi(app);

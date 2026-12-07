@@ -7,9 +7,7 @@
         "only": true,
         "presence": "required"
       },
-      "allow": [
-        "rmu-strategic-export"
-      ]
+      "allow": ["rmu-strategic-export"]
     },
     "formatVersion": {
       "type": "number",
@@ -17,9 +15,7 @@
         "only": true,
         "presence": "required"
       },
-      "allow": [
-        7
-      ]
+      "allow": [7]
     },
     "kind": {
       "type": "string",
@@ -27,10 +23,7 @@
         "only": true,
         "presence": "required"
       },
-      "allow": [
-        "character",
-        "faction"
-      ]
+      "allow": ["character", "faction"]
     },
     "exportedAt": {
       "type": "string",
@@ -166,9 +159,7 @@
               }
             }
           ],
-          "allow": [
-            null
-          ]
+          "allow": [null]
         },
         "realmName": {
           "type": "string",
@@ -195,9 +186,7 @@
               }
             }
           ],
-          "allow": [
-            null
-          ]
+          "allow": [null]
         },
         "factionId": {
           "type": "string",
@@ -276,9 +265,7 @@
               }
             }
           ],
-          "allow": [
-            null
-          ]
+          "allow": [null]
         }
       }
     },
@@ -348,9 +335,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -416,9 +401,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -484,9 +467,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -552,9 +533,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -620,9 +599,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -688,9 +665,7 @@
                       }
                     }
                   ],
-                  "allow": [
-                    null
-                  ]
+                  "allow": [null]
                 }
               }
             }
@@ -706,9 +681,7 @@
       "matches": [
         {
           "ref": {
-            "path": [
-              "kind"
-            ]
+            "path": ["kind"]
           },
           "is": {
             "type": "any",
@@ -862,18 +835,7 @@
                           "only": true,
                           "presence": "required"
                         },
-                        "allow": [
-                          "minuscule",
-                          "diminutive",
-                          "tiny",
-                          "small",
-                          "medium",
-                          "big",
-                          "large",
-                          "huge",
-                          "gigantic",
-                          "enormous"
-                        ]
+                        "allow": ["minuscule", "diminutive", "tiny", "small", "medium", "big", "large", "huge", "gigantic", "enormous"]
                       },
                       "realmType": {
                         "type": "string",
@@ -881,11 +843,7 @@
                           "only": true,
                           "presence": "required"
                         },
-                        "allow": [
-                          "channeling",
-                          "essence",
-                          "mentalism"
-                        ]
+                        "allow": ["channeling", "essence", "mentalism"]
                       },
                       "realmTypes": {
                         "type": "array",
@@ -909,11 +867,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "channeling",
-                              "essence",
-                              "mentalism"
-                            ]
+                            "allow": ["channeling", "essence", "mentalism"]
                           }
                         ]
                       },
@@ -970,9 +924,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       }
                     }
                   },
@@ -988,12 +940,7 @@
                           "only": true,
                           "presence": "required"
                         },
-                        "allow": [
-                          "male",
-                          "female",
-                          "other",
-                          null
-                        ]
+                        "allow": ["male", "female", "other", null]
                       },
                       "age": {
                         "type": "number",
@@ -1008,9 +955,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       }
                     }
                   },
@@ -1129,12 +1074,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "melee",
-                              "ranged",
-                              "shield",
-                              "unarmed"
-                            ]
+                            "allow": ["melee", "ranged", "shield", "unarmed"]
                           }
                         ]
                       },
@@ -1708,9 +1648,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "statistics": {
                             "type": "array",
@@ -1731,19 +1669,7 @@
                                 "flags": {
                                   "only": true
                                 },
-                                "allow": [
-                                  "ag",
-                                  "co",
-                                  "em",
-                                  "in",
-                                  "me",
-                                  "pr",
-                                  "qu",
-                                  "re",
-                                  "sd",
-                                  "st",
-                                  "realm"
-                                ]
+                                "allow": ["ag", "co", "em", "in", "me", "pr", "qu", "re", "sd", "st", "realm"]
                               }
                             ]
                           },
@@ -1779,19 +1705,14 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ],
+                            "allow": [null],
                             "items": [
                               {
                                 "type": "string",
                                 "flags": {
                                   "only": true
                                 },
-                                "allow": [
-                                  "professional",
-                                  "knack"
-                                ]
+                                "allow": ["professional", "knack"]
                               }
                             ]
                           },
@@ -1889,9 +1810,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "styleAbilities": {
                             "type": "array",
@@ -2078,9 +1997,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "cost": {
                             "type": "number",
@@ -2113,18 +2030,14 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "paidWith": {
                             "type": "object",
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ],
+                            "allow": [null],
                             "keys": {
                               "normal": {
                                 "type": "number",
@@ -2236,9 +2149,7 @@
                     "flags": {
                       "presence": "required"
                     },
-                    "allow": [
-                      null
-                    ],
+                    "allow": [null],
                     "keys": {
                       "current": {
                         "type": "number",
@@ -2323,9 +2234,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "offHand": {
                             "type": "string",
@@ -2337,9 +2246,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "body": {
                             "type": "string",
@@ -2351,9 +2258,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "head": {
                             "type": "string",
@@ -2365,9 +2270,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "arms": {
                             "type": "string",
@@ -2379,9 +2282,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "legs": {
                             "type": "string",
@@ -2393,9 +2294,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           }
                         }
                       }
@@ -2407,11 +2306,7 @@
                       "only": true,
                       "presence": "required"
                     },
-                    "allow": [
-                      "partially_created",
-                      "created",
-                      "dead"
-                    ]
+                    "allow": ["partially_created", "created", "dead"]
                   },
                   "injuries": {
                     "type": "array",
@@ -2462,15 +2357,7 @@
                               "only": true,
                               "presence": "required"
                             },
-                            "allow": [
-                              "bone",
-                              "cut-burn",
-                              "muscle-tendon",
-                              "organ",
-                              "poison-disease",
-                              "skin-tissue",
-                              "unknown"
-                            ]
+                            "allow": ["bone", "cut-burn", "muscle-tendon", "organ", "poison-disease", "skin-tissue", "unknown"]
                           },
                           "severity": {
                             "type": "string",
@@ -2478,34 +2365,21 @@
                               "only": true,
                               "presence": "required"
                             },
-                            "allow": [
-                              "light",
-                              "medium",
-                              "severe"
-                            ]
+                            "allow": ["light", "medium", "severe"]
                           },
                           "location": {
                             "type": "string",
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "head",
-                              "chest",
-                              "abdomen",
-                              "arm",
-                              "leg"
-                            ]
+                            "allow": ["head", "chest", "abdomen", "arm", "leg"]
                           },
                           "side": {
                             "type": "string",
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "left",
-                              "right"
-                            ]
+                            "allow": ["left", "right"]
                           },
                           "penalty": {
                             "type": "number",
@@ -2551,13 +2425,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "pressure",
-                              "stitches",
-                              "tourniquet",
-                              "cauterized",
-                              "magic"
-                            ]
+                            "allow": ["pressure", "stitches", "tourniquet", "cauterized", "magic"]
                           },
                           "flags": {
                             "type": "array",
@@ -2567,12 +2435,7 @@
                                 "flags": {
                                   "only": true
                                 },
-                                "allow": [
-                                  "permanent-risk",
-                                  "limb-loss",
-                                  "blinding",
-                                  "paralysis"
-                                ]
+                                "allow": ["permanent-risk", "limb-loss", "blinding", "paralysis"]
                               }
                             ]
                           },
@@ -2586,9 +2449,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              ""
-                            ]
+                            "allow": [""]
                           },
                           "source": {
                             "type": "object",
@@ -2602,13 +2463,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "critical",
-                                  "fumble",
-                                  "fatigue",
-                                  "manual",
-                                  "poison"
-                                ]
+                                "allow": ["critical", "fumble", "fatigue", "manual", "poison"]
                               },
                               "tacticalGameId": {
                                 "type": "string",
@@ -2935,10 +2790,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "table",
-                                      "override"
-                                    ]
+                                    "allow": ["table", "override"]
                                   },
                                   "roll": {
                                     "type": "number",
@@ -2958,13 +2810,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "absolute-failure",
-                                      "failure",
-                                      "partial-success",
-                                      "success",
-                                      "absolute-success"
-                                    ]
+                                    "allow": ["absolute-failure", "failure", "partial-success", "success", "absolute-success"]
                                   },
                                   "healingType": {
                                     "type": "string",
@@ -2972,13 +2818,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "none",
-                                      "medicine",
-                                      "medicine-absolute",
-                                      "magic-or-herbs",
-                                      "magic-and-herbs"
-                                    ]
+                                    "allow": ["none", "medicine", "medicine-absolute", "magic-or-herbs", "magic-and-herbs"]
                                   },
                                   "recoveryModifier": {
                                     "type": "number",
@@ -3003,10 +2843,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "tactical",
-                                      "strategic"
-                                    ]
+                                    "allow": ["tactical", "strategic"]
                                   },
                                   "tacticalGameId": {
                                     "type": "string",
@@ -3204,12 +3041,7 @@
                               "only": true,
                               "presence": "required"
                             },
-                            "allow": [
-                              "active",
-                              "recovering",
-                              "permanent",
-                              "healed"
-                            ]
+                            "allow": ["active", "recovering", "permanent", "healed"]
                           },
                           "createdAt": {
                             "type": "string",
@@ -3291,11 +3123,7 @@
                               "only": true,
                               "presence": "required"
                             },
-                            "allow": [
-                              "unconscious",
-                              "permanent-unconscious",
-                              "dead"
-                            ]
+                            "allow": ["unconscious", "permanent-unconscious", "dead"]
                           },
                           "source": {
                             "type": "object",
@@ -3309,13 +3137,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "critical",
-                                  "fumble",
-                                  "fatigue",
-                                  "manual",
-                                  "poison"
-                                ]
+                                "allow": ["critical", "fumble", "fatigue", "manual", "poison"]
                               },
                               "tacticalGameId": {
                                 "type": "string",
@@ -3486,9 +3308,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              ""
-                            ]
+                            "allow": [""]
                           },
                           "createdAt": {
                             "type": "string",
@@ -3526,10 +3346,7 @@
                         }
                       }
                     ],
-                    "allow": [
-                      "",
-                      null
-                    ]
+                    "allow": ["", null]
                   },
                   "imageUrl": {
                     "type": "string",
@@ -3544,9 +3361,7 @@
                         }
                       }
                     ],
-                    "allow": [
-                      null
-                    ]
+                    "allow": [null]
                   }
                 }
               },
@@ -3670,9 +3485,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "skillId": {
                             "type": "string",
@@ -3859,9 +3672,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ],
+                                    "allow": [null],
                                     "items": [
                                       {
                                         "type": "object",
@@ -3900,11 +3711,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "small",
-                              "medium",
-                              "big"
-                            ]
+                            "allow": ["small", "medium", "big"]
                           },
                           "tags": {
                             "type": "array",
@@ -3949,9 +3756,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "slot": {
                             "type": "string",
@@ -4076,11 +3881,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "light",
-                              "medium",
-                              "heavy"
-                            ]
+                            "allow": ["light", "medium", "heavy"]
                           }
                         }
                       },
@@ -4089,9 +3890,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "db": {
                             "type": "number",
@@ -4118,9 +3917,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "weight": {
                             "type": "number",
@@ -4141,9 +3938,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "stackable": {
                             "type": "boolean",
@@ -4166,9 +3961,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "description": {
                         "type": "string",
@@ -4183,28 +3976,21 @@
                             }
                           }
                         ],
-                        "allow": [
-                          "",
-                          null
-                        ]
+                        "allow": ["", null]
                       },
                       "catalog": {
                         "type": "object",
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "cost": {
                             "type": "object",
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ],
+                            "allow": [null],
                             "keys": {
                               "min": {
                                 "type": "number",
@@ -4219,9 +4005,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "average": {
                                 "type": "number",
@@ -4236,9 +4020,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "max": {
                                 "type": "number",
@@ -4253,9 +4035,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               }
                             }
                           },
@@ -4284,9 +4064,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "productionHours": {
                             "type": "number",
@@ -4301,9 +4079,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "imageUrl": {
                             "type": "string",
@@ -4318,9 +4094,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "lotSize": {
                             "type": "number",
@@ -4335,9 +4109,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "features": {
                             "type": "object",
@@ -4352,9 +4124,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           }
                         }
                       },
@@ -4371,9 +4141,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "acquiredPrice": {
                         "type": "number",
@@ -4388,9 +4156,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "unrepairable": {
                         "type": "boolean",
@@ -4411,15 +4177,11 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "material": {
                         "type": "object",
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "id": {
                             "type": "string",
@@ -4516,11 +4278,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "breakage",
-                                  "quality",
-                                  "custom"
-                                ]
+                                "allow": ["breakage", "quality", "custom"]
                               },
                               "value": {
                                 "type": "number",
@@ -4534,13 +4292,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "all",
-                                  "breakage",
-                                  "attack",
-                                  "defense",
-                                  "maneuver"
-                                ]
+                                "allow": ["all", "breakage", "attack", "defense", "maneuver"]
                               },
                               "broken": {
                                 "type": "boolean"
@@ -4554,13 +4306,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "tactical",
-                                      "manual",
-                                      "crafting",
-                                      "repair",
-                                      "catalog"
-                                    ]
+                                    "allow": ["tactical", "manual", "crafting", "repair", "catalog"]
                                   },
                                   "tacticalGameId": {
                                     "type": "string",
@@ -4685,9 +4431,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  ""
-                                ]
+                                "allow": [""]
                               },
                               "condition": {
                                 "type": "string",
@@ -4699,9 +4443,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  ""
-                                ]
+                                "allow": [""]
                               },
                               "createdAt": {
                                 "type": "string",
@@ -4772,10 +4514,7 @@
                         }
                       }
                     ],
-                    "allow": [
-                      "",
-                      null
-                    ]
+                    "allow": ["", null]
                   },
                   "description": {
                     "type": "string",
@@ -4790,10 +4529,7 @@
                         }
                       }
                     ],
-                    "allow": [
-                      "",
-                      null
-                    ]
+                    "allow": ["", null]
                   },
                   "imageUrl": {
                     "type": "string",
@@ -4808,9 +4544,7 @@
                         }
                       }
                     ],
-                    "allow": [
-                      null
-                    ]
+                    "allow": [null]
                   },
                   "management": {
                     "type": "object",
@@ -4956,9 +4690,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "skillId": {
                             "type": "string",
@@ -5145,9 +4877,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ],
+                                    "allow": [null],
                                     "items": [
                                       {
                                         "type": "object",
@@ -5186,11 +4916,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "small",
-                              "medium",
-                              "big"
-                            ]
+                            "allow": ["small", "medium", "big"]
                           },
                           "tags": {
                             "type": "array",
@@ -5235,9 +4961,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "slot": {
                             "type": "string",
@@ -5362,11 +5086,7 @@
                             "flags": {
                               "only": true
                             },
-                            "allow": [
-                              "light",
-                              "medium",
-                              "heavy"
-                            ]
+                            "allow": ["light", "medium", "heavy"]
                           }
                         }
                       },
@@ -5375,9 +5095,7 @@
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "db": {
                             "type": "number",
@@ -5404,9 +5122,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "weight": {
                             "type": "number",
@@ -5427,9 +5143,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "stackable": {
                             "type": "boolean",
@@ -5452,9 +5166,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "description": {
                         "type": "string",
@@ -5469,28 +5181,21 @@
                             }
                           }
                         ],
-                        "allow": [
-                          "",
-                          null
-                        ]
+                        "allow": ["", null]
                       },
                       "catalog": {
                         "type": "object",
                         "flags": {
                           "presence": "required"
                         },
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "cost": {
                             "type": "object",
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ],
+                            "allow": [null],
                             "keys": {
                               "min": {
                                 "type": "number",
@@ -5505,9 +5210,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "average": {
                                 "type": "number",
@@ -5522,9 +5225,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "max": {
                                 "type": "number",
@@ -5539,9 +5240,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               }
                             }
                           },
@@ -5570,9 +5269,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "productionHours": {
                             "type": "number",
@@ -5587,9 +5284,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "imageUrl": {
                             "type": "string",
@@ -5604,9 +5299,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "lotSize": {
                             "type": "number",
@@ -5621,9 +5314,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           },
                           "features": {
                             "type": "object",
@@ -5638,9 +5329,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           }
                         }
                       },
@@ -5657,9 +5346,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "acquiredPrice": {
                         "type": "number",
@@ -5674,9 +5361,7 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "unrepairable": {
                         "type": "boolean",
@@ -5697,15 +5382,11 @@
                             }
                           }
                         ],
-                        "allow": [
-                          null
-                        ]
+                        "allow": [null]
                       },
                       "material": {
                         "type": "object",
-                        "allow": [
-                          null
-                        ],
+                        "allow": [null],
                         "keys": {
                           "id": {
                             "type": "string",
@@ -5802,11 +5483,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "breakage",
-                                  "quality",
-                                  "custom"
-                                ]
+                                "allow": ["breakage", "quality", "custom"]
                               },
                               "value": {
                                 "type": "number",
@@ -5820,13 +5497,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "all",
-                                  "breakage",
-                                  "attack",
-                                  "defense",
-                                  "maneuver"
-                                ]
+                                "allow": ["all", "breakage", "attack", "defense", "maneuver"]
                               },
                               "broken": {
                                 "type": "boolean"
@@ -5840,13 +5511,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "tactical",
-                                      "manual",
-                                      "crafting",
-                                      "repair",
-                                      "catalog"
-                                    ]
+                                    "allow": ["tactical", "manual", "crafting", "repair", "catalog"]
                                   },
                                   "tacticalGameId": {
                                     "type": "string",
@@ -5971,9 +5636,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  ""
-                                ]
+                                "allow": [""]
                               },
                               "condition": {
                                 "type": "string",
@@ -5985,9 +5648,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  ""
-                                ]
+                                "allow": [""]
                               },
                               "createdAt": {
                                 "type": "string",
@@ -6180,11 +5841,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "channeling",
-                                  "essence",
-                                  "mentalism"
-                                ]
+                                "allow": ["channeling", "essence", "mentalism"]
                               },
                               "realmTypes": {
                                 "type": "array",
@@ -6208,11 +5865,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "channeling",
-                                      "essence",
-                                      "mentalism"
-                                    ]
+                                    "allow": ["channeling", "essence", "mentalism"]
                                   }
                                 ]
                               },
@@ -6269,9 +5922,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               }
                             }
                           },
@@ -6287,12 +5938,7 @@
                                   "only": true,
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  "male",
-                                  "female",
-                                  "other",
-                                  null
-                                ]
+                                "allow": ["male", "female", "other", null]
                               },
                               "age": {
                                 "type": "number",
@@ -6307,9 +5953,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               }
                             }
                           },
@@ -6428,12 +6072,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "melee",
-                                      "ranged",
-                                      "shield",
-                                      "unarmed"
-                                    ]
+                                    "allow": ["melee", "ranged", "shield", "unarmed"]
                                   }
                                 ]
                               },
@@ -7007,9 +6646,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "statistics": {
                                     "type": "array",
@@ -7030,19 +6667,7 @@
                                         "flags": {
                                           "only": true
                                         },
-                                        "allow": [
-                                          "ag",
-                                          "co",
-                                          "em",
-                                          "in",
-                                          "me",
-                                          "pr",
-                                          "qu",
-                                          "re",
-                                          "sd",
-                                          "st",
-                                          "realm"
-                                        ]
+                                        "allow": ["ag", "co", "em", "in", "me", "pr", "qu", "re", "sd", "st", "realm"]
                                       }
                                     ]
                                   },
@@ -7078,19 +6703,14 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ],
+                                    "allow": [null],
                                     "items": [
                                       {
                                         "type": "string",
                                         "flags": {
                                           "only": true
                                         },
-                                        "allow": [
-                                          "professional",
-                                          "knack"
-                                        ]
+                                        "allow": ["professional", "knack"]
                                       }
                                     ]
                                   },
@@ -7188,9 +6808,7 @@
                                     "flags": {
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "styleAbilities": {
                                     "type": "array",
@@ -7377,9 +6995,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "cost": {
                                     "type": "number",
@@ -7412,18 +7028,14 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "paidWith": {
                                     "type": "object",
                                     "flags": {
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      null
-                                    ],
+                                    "allow": [null],
                                     "keys": {
                                       "normal": {
                                         "type": "number",
@@ -7535,9 +7147,7 @@
                             "flags": {
                               "presence": "required"
                             },
-                            "allow": [
-                              null
-                            ],
+                            "allow": [null],
                             "keys": {
                               "current": {
                                 "type": "number",
@@ -7622,9 +7232,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "offHand": {
                                     "type": "string",
@@ -7636,9 +7244,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "body": {
                                     "type": "string",
@@ -7650,9 +7256,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "head": {
                                     "type": "string",
@@ -7664,9 +7268,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "arms": {
                                     "type": "string",
@@ -7678,9 +7280,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "legs": {
                                     "type": "string",
@@ -7692,9 +7292,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   }
                                 }
                               }
@@ -7706,11 +7304,7 @@
                               "only": true,
                               "presence": "required"
                             },
-                            "allow": [
-                              "partially_created",
-                              "created",
-                              "dead"
-                            ]
+                            "allow": ["partially_created", "created", "dead"]
                           },
                           "injuries": {
                             "type": "array",
@@ -7761,15 +7355,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "bone",
-                                      "cut-burn",
-                                      "muscle-tendon",
-                                      "organ",
-                                      "poison-disease",
-                                      "skin-tissue",
-                                      "unknown"
-                                    ]
+                                    "allow": ["bone", "cut-burn", "muscle-tendon", "organ", "poison-disease", "skin-tissue", "unknown"]
                                   },
                                   "severity": {
                                     "type": "string",
@@ -7777,34 +7363,21 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "light",
-                                      "medium",
-                                      "severe"
-                                    ]
+                                    "allow": ["light", "medium", "severe"]
                                   },
                                   "location": {
                                     "type": "string",
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "head",
-                                      "chest",
-                                      "abdomen",
-                                      "arm",
-                                      "leg"
-                                    ]
+                                    "allow": ["head", "chest", "abdomen", "arm", "leg"]
                                   },
                                   "side": {
                                     "type": "string",
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "left",
-                                      "right"
-                                    ]
+                                    "allow": ["left", "right"]
                                   },
                                   "penalty": {
                                     "type": "number",
@@ -7850,13 +7423,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "pressure",
-                                      "stitches",
-                                      "tourniquet",
-                                      "cauterized",
-                                      "magic"
-                                    ]
+                                    "allow": ["pressure", "stitches", "tourniquet", "cauterized", "magic"]
                                   },
                                   "flags": {
                                     "type": "array",
@@ -7866,12 +7433,7 @@
                                         "flags": {
                                           "only": true
                                         },
-                                        "allow": [
-                                          "permanent-risk",
-                                          "limb-loss",
-                                          "blinding",
-                                          "paralysis"
-                                        ]
+                                        "allow": ["permanent-risk", "limb-loss", "blinding", "paralysis"]
                                       }
                                     ]
                                   },
@@ -7885,9 +7447,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      ""
-                                    ]
+                                    "allow": [""]
                                   },
                                   "source": {
                                     "type": "object",
@@ -7901,13 +7461,7 @@
                                           "only": true,
                                           "presence": "required"
                                         },
-                                        "allow": [
-                                          "critical",
-                                          "fumble",
-                                          "fatigue",
-                                          "manual",
-                                          "poison"
-                                        ]
+                                        "allow": ["critical", "fumble", "fatigue", "manual", "poison"]
                                       },
                                       "tacticalGameId": {
                                         "type": "string",
@@ -8234,10 +7788,7 @@
                                             "flags": {
                                               "only": true
                                             },
-                                            "allow": [
-                                              "table",
-                                              "override"
-                                            ]
+                                            "allow": ["table", "override"]
                                           },
                                           "roll": {
                                             "type": "number",
@@ -8257,13 +7808,7 @@
                                               "only": true,
                                               "presence": "required"
                                             },
-                                            "allow": [
-                                              "absolute-failure",
-                                              "failure",
-                                              "partial-success",
-                                              "success",
-                                              "absolute-success"
-                                            ]
+                                            "allow": ["absolute-failure", "failure", "partial-success", "success", "absolute-success"]
                                           },
                                           "healingType": {
                                             "type": "string",
@@ -8271,13 +7816,7 @@
                                               "only": true,
                                               "presence": "required"
                                             },
-                                            "allow": [
-                                              "none",
-                                              "medicine",
-                                              "medicine-absolute",
-                                              "magic-or-herbs",
-                                              "magic-and-herbs"
-                                            ]
+                                            "allow": ["none", "medicine", "medicine-absolute", "magic-or-herbs", "magic-and-herbs"]
                                           },
                                           "recoveryModifier": {
                                             "type": "number",
@@ -8302,10 +7841,7 @@
                                               "only": true,
                                               "presence": "required"
                                             },
-                                            "allow": [
-                                              "tactical",
-                                              "strategic"
-                                            ]
+                                            "allow": ["tactical", "strategic"]
                                           },
                                           "tacticalGameId": {
                                             "type": "string",
@@ -8503,12 +8039,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "active",
-                                      "recovering",
-                                      "permanent",
-                                      "healed"
-                                    ]
+                                    "allow": ["active", "recovering", "permanent", "healed"]
                                   },
                                   "createdAt": {
                                     "type": "string",
@@ -8590,11 +8121,7 @@
                                       "only": true,
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      "unconscious",
-                                      "permanent-unconscious",
-                                      "dead"
-                                    ]
+                                    "allow": ["unconscious", "permanent-unconscious", "dead"]
                                   },
                                   "source": {
                                     "type": "object",
@@ -8608,13 +8135,7 @@
                                           "only": true,
                                           "presence": "required"
                                         },
-                                        "allow": [
-                                          "critical",
-                                          "fumble",
-                                          "fatigue",
-                                          "manual",
-                                          "poison"
-                                        ]
+                                        "allow": ["critical", "fumble", "fatigue", "manual", "poison"]
                                       },
                                       "tacticalGameId": {
                                         "type": "string",
@@ -8785,9 +8306,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      ""
-                                    ]
+                                    "allow": [""]
                                   },
                                   "createdAt": {
                                     "type": "string",
@@ -8825,10 +8344,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              "",
-                              null
-                            ]
+                            "allow": ["", null]
                           },
                           "imageUrl": {
                             "type": "string",
@@ -8843,9 +8359,7 @@
                                 }
                               }
                             ],
-                            "allow": [
-                              null
-                            ]
+                            "allow": [null]
                           }
                         }
                       },
@@ -8969,9 +8483,7 @@
                                 "flags": {
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  null
-                                ],
+                                "allow": [null],
                                 "keys": {
                                   "skillId": {
                                     "type": "string",
@@ -9158,9 +8670,7 @@
                                                 }
                                               }
                                             ],
-                                            "allow": [
-                                              null
-                                            ],
+                                            "allow": [null],
                                             "items": [
                                               {
                                                 "type": "object",
@@ -9199,11 +8709,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "small",
-                                      "medium",
-                                      "big"
-                                    ]
+                                    "allow": ["small", "medium", "big"]
                                   },
                                   "tags": {
                                     "type": "array",
@@ -9248,9 +8754,7 @@
                                 "flags": {
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  null
-                                ],
+                                "allow": [null],
                                 "keys": {
                                   "slot": {
                                     "type": "string",
@@ -9375,11 +8879,7 @@
                                     "flags": {
                                       "only": true
                                     },
-                                    "allow": [
-                                      "light",
-                                      "medium",
-                                      "heavy"
-                                    ]
+                                    "allow": ["light", "medium", "heavy"]
                                   }
                                 }
                               },
@@ -9388,9 +8888,7 @@
                                 "flags": {
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  null
-                                ],
+                                "allow": [null],
                                 "keys": {
                                   "db": {
                                     "type": "number",
@@ -9417,9 +8915,7 @@
                                     "flags": {
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "weight": {
                                     "type": "number",
@@ -9440,9 +8936,7 @@
                                     "flags": {
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "stackable": {
                                     "type": "boolean",
@@ -9465,9 +8959,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "description": {
                                 "type": "string",
@@ -9482,28 +8974,21 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  "",
-                                  null
-                                ]
+                                "allow": ["", null]
                               },
                               "catalog": {
                                 "type": "object",
                                 "flags": {
                                   "presence": "required"
                                 },
-                                "allow": [
-                                  null
-                                ],
+                                "allow": [null],
                                 "keys": {
                                   "cost": {
                                     "type": "object",
                                     "flags": {
                                       "presence": "required"
                                     },
-                                    "allow": [
-                                      null
-                                    ],
+                                    "allow": [null],
                                     "keys": {
                                       "min": {
                                         "type": "number",
@@ -9518,9 +9003,7 @@
                                             }
                                           }
                                         ],
-                                        "allow": [
-                                          null
-                                        ]
+                                        "allow": [null]
                                       },
                                       "average": {
                                         "type": "number",
@@ -9535,9 +9018,7 @@
                                             }
                                           }
                                         ],
-                                        "allow": [
-                                          null
-                                        ]
+                                        "allow": [null]
                                       },
                                       "max": {
                                         "type": "number",
@@ -9552,9 +9033,7 @@
                                             }
                                           }
                                         ],
-                                        "allow": [
-                                          null
-                                        ]
+                                        "allow": [null]
                                       }
                                     }
                                   },
@@ -9583,9 +9062,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "productionHours": {
                                     "type": "number",
@@ -9600,9 +9077,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "imageUrl": {
                                     "type": "string",
@@ -9617,9 +9092,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "lotSize": {
                                     "type": "number",
@@ -9634,9 +9107,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   },
                                   "features": {
                                     "type": "object",
@@ -9651,9 +9122,7 @@
                                         }
                                       }
                                     ],
-                                    "allow": [
-                                      null
-                                    ]
+                                    "allow": [null]
                                   }
                                 }
                               },
@@ -9670,9 +9139,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "acquiredPrice": {
                                 "type": "number",
@@ -9687,9 +9154,7 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "unrepairable": {
                                 "type": "boolean",
@@ -9710,15 +9175,11 @@
                                     }
                                   }
                                 ],
-                                "allow": [
-                                  null
-                                ]
+                                "allow": [null]
                               },
                               "material": {
                                 "type": "object",
-                                "allow": [
-                                  null
-                                ],
+                                "allow": [null],
                                 "keys": {
                                   "id": {
                                     "type": "string",
@@ -9815,11 +9276,7 @@
                                           "only": true,
                                           "presence": "required"
                                         },
-                                        "allow": [
-                                          "breakage",
-                                          "quality",
-                                          "custom"
-                                        ]
+                                        "allow": ["breakage", "quality", "custom"]
                                       },
                                       "value": {
                                         "type": "number",
@@ -9833,13 +9290,7 @@
                                           "only": true,
                                           "presence": "required"
                                         },
-                                        "allow": [
-                                          "all",
-                                          "breakage",
-                                          "attack",
-                                          "defense",
-                                          "maneuver"
-                                        ]
+                                        "allow": ["all", "breakage", "attack", "defense", "maneuver"]
                                       },
                                       "broken": {
                                         "type": "boolean"
@@ -9853,13 +9304,7 @@
                                               "only": true,
                                               "presence": "required"
                                             },
-                                            "allow": [
-                                              "tactical",
-                                              "manual",
-                                              "crafting",
-                                              "repair",
-                                              "catalog"
-                                            ]
+                                            "allow": ["tactical", "manual", "crafting", "repair", "catalog"]
                                           },
                                           "tacticalGameId": {
                                             "type": "string",
@@ -9984,9 +9429,7 @@
                                             }
                                           }
                                         ],
-                                        "allow": [
-                                          ""
-                                        ]
+                                        "allow": [""]
                                       },
                                       "condition": {
                                         "type": "string",
@@ -9998,9 +9441,7 @@
                                             }
                                           }
                                         ],
-                                        "allow": [
-                                          ""
-                                        ]
+                                        "allow": [""]
                                       },
                                       "createdAt": {
                                         "type": "string",
