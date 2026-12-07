@@ -60,6 +60,9 @@ describe('warband mode (e2e)', () => {
       options: { warbandMode: true, warbandStartingGold: 30, warbandRerollCost: 4 },
     });
     expect(await gold(factionId)).toBe(30);
+    // The master who creates the faction may set another amount
+    const custom = await createFaction(e2e, gameId, 'owner', { management: { availableGold: 50 } });
+    expect(await gold(custom.id)).toBe(50);
   });
 
   it('buys a recruit with the cost of its race and level, with ten rolled stats, and lists it', async () => {

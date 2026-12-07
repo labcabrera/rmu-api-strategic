@@ -32,8 +32,9 @@ export class CreateFactionCommandHandler implements ICommandHandler<CreateFactio
     const props = {
       gameId: command.gameId,
       name: command.name,
-      // Workspace spec 116: in warband mode every faction starts with the gold of the game
-      management: warband.warbandMode ? new FactionManagement(warband.warbandStartingGold) : command.management || new FactionManagement(0),
+      // Workspace spec 116: in warband mode a faction starts with the gold of the game, unless the master who creates it
+      // (only they get here) sets another amount
+      management: command.management || new FactionManagement(warband.warbandMode ? warband.warbandStartingGold : 0),
       shortDescription: command.shortDescription,
       description: command.description,
       imageUrl: command.imageUrl,
