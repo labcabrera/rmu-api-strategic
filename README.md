@@ -169,7 +169,8 @@ Architecture, configuration, security, testing and deployment: [docs/](docs/inde
 The Joi schema in `src/config/env.schema.ts` fails startup on a missing required variable. Besides `PORT` (`3002`),
 `LOG_LEVEL` (`info`) and `RMU_MONGO_STRATEGIC_URI`, the HTTP layer reads `RMU_CORS_ORIGINS` (empty: no CORS, browsers come through the
 gateway), `RMU_THROTTLE_LIMIT` / `RMU_THROTTLE_TTL_MS` (`300` per `60000` ms and client IP, `0` turns it off) and
-`RMU_TRUST_PROXY` (`loopback, linklocal, uniquelocal`).
+`RMU_TRUST_PROXY` (`loopback, linklocal, uniquelocal`). `OTEL_EXPORTER_OTLP_ENDPOINT` names the OpenTelemetry collector that
+receives traces, metrics and logs; empty, the default, turns telemetry off.
 
 Errors answer `{ statusCode, error, code, message, timestamp, path }`. Responses carry the `version` of the entity and a
 `PATCH` may send it back: a stale one is a 409 `version-conflict`. `size` goes up to 100. `GET /v1/characters` and `GET /v1/items` accept up to 1000 (`CatalogPagedQueryDto`), because rmu-api-tactical loads them whole. Rule violations carry their `err-*` key in `code`, which rmu-mfe-strategic translates (the deprecated `errorCode` alias was removed in workspace spec 021).
