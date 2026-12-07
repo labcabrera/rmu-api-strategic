@@ -18,16 +18,18 @@ const setup = (items: Item[]) => {
     deleteById,
   } as unknown as ItemRepository;
   const events = fakeEventPublisher();
-  return { handler: new DeleteItemsByGameHandler(repository, events.publisher), stored, deleteById, events };
+  const ledger = { deleteByGameId: vi.fn(() => Promise.resolve(0)) };
+  return { handler: new DeleteItemsByGameHandler(repository, events.publisher, ledger as never), stored, deleteById, events, ledger };
 };
 
 describe('DeleteItemsByGameHandler', () => {
   it('deletes only the items of the game and publishes an item.deleted per item', async () => {
-    const { handler, stored, events } = setup([item('i1', 'g1'), item('i2', 'g2'), item('i3', 'g1')]);
+    const { handler, stored, events, ledger } = setup([item('i1', 'g1'), item('i2', 'g2'), item('i3', 'g1')]);
 
     await handler.execute(new DeleteItemsByGameCommand('g1'));
 
     expect([...stored.keys()]).toEqual(['i2']);
+    expect(ledger.deleteByGameId).toHaveBeenCalledWith('g1');
     expect(events.published.map(p => [p.aggregateType, p.event.eventType, (p.event.data as ItemProps).id])).toEqual([
       ['item', 'deleted', 'i1'],
       ['item', 'deleted', 'i3'],

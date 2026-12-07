@@ -30,6 +30,11 @@ export const DEFAULT_BONUS_DEV_POINTS_CAP_AT_CREATION = false;
 export const DEFAULT_STAT_GENERATION: StatGeneration = 'roll';
 export const DEFAULT_OPEN_ROUNDS = true;
 export const DEFAULT_TALENT_PURCHASE_RULES = false;
+// Workspace spec 116: warband mode. The factions buy their characters with gold: a new faction starts with
+// warbandStartingGold and rolling the stats of a recruit again costs warbandRerollCost
+export const DEFAULT_WARBAND_MODE = false;
+export const DEFAULT_WARBAND_STARTING_GOLD = 75;
+export const DEFAULT_WARBAND_REROLL_COST = 5;
 
 export class GameOptions {
   constructor(
@@ -53,6 +58,10 @@ export class GameOptions {
     public readonly talentPurchaseRules?: boolean,
     // Workspace spec 079, E: wealth category of the new characters (table 6-0b)
     public readonly startingWealth?: StartingWealth,
+    // Workspace spec 116: warband mode, the gold a new faction starts with and the gold of a new roll of a recruit
+    public readonly warbandMode?: boolean,
+    public readonly warbandStartingGold?: number,
+    public readonly warbandRerollCost?: number,
   ) {}
 }
 
@@ -71,4 +80,7 @@ export const resolveOptions = (options: Partial<GameOptions> | null | undefined)
   allowSavingDevPoints: options?.allowSavingDevPoints ?? DEFAULT_ALLOW_SAVING_DEV_POINTS,
   talentPurchaseRules: options?.talentPurchaseRules ?? DEFAULT_TALENT_PURCHASE_RULES,
   startingWealth: options?.startingWealth ?? DEFAULT_STARTING_WEALTH,
+  warbandMode: options?.warbandMode ?? DEFAULT_WARBAND_MODE,
+  warbandStartingGold: options?.warbandStartingGold ?? DEFAULT_WARBAND_STARTING_GOLD,
+  warbandRerollCost: options?.warbandRerollCost ?? DEFAULT_WARBAND_REROLL_COST,
 });

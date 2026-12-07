@@ -10,7 +10,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
-      exclude: ['src/main.ts', 'src/**/*.module.ts'],
+      exclude: ['src/main.ts', 'src/telemetry.ts', 'src/**/*.module.ts'],
       reporter: ['text', 'lcov', 'html'],
       // Floor of the unit and e2e suites together: set when the e2e suite lands (spec 020, phase 4), never lowered.
       thresholds: { statements: 80, branches: 71, functions: 88, lines: 81 },

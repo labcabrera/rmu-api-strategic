@@ -4,6 +4,17 @@ import { GameTimeController } from './interfaces/http/game-time.controller.js';
 import { GameExperienceController } from './interfaces/http/game-experience.controller.js';
 import { AwardGroupXpHandler } from './application/cqrs/handlers/award-group-xp.handler.js';
 import { StartingWealthService } from './application/services/starting-wealth.service.js';
+import {
+  CreateRecruitHandler,
+  DiscardRecruitHandler,
+  GetRecruitsHandler,
+  RecruitDesk,
+  RerollRecruitHandler,
+} from './application/cqrs/handlers/recruit.handlers.js';
+import { RECRUIT_REPOSITORY } from './application/ports/recruit-repository.port.js';
+import { MongoRecruitRepository } from './infrastructure/db/mongo.recruit.repository.js';
+import { RecruitModel, RecruitSchema } from './infrastructure/persistence/models/recruit.model.js';
+import { RecruitController } from './interfaces/http/recruit.controller.js';
 import { CharacterWriter } from './application/services/character-writer.service.js';
 import { CharacterAccess } from './application/services/character-access.service.js';
 import { Module, forwardRef } from '@nestjs/common';
@@ -124,6 +135,7 @@ import { TRAIT_CLIENT } from './application/ports/trait-client.port.js';
     MongooseModule.forFeature([
       { name: CharacterModel.name, schema: CharacterSchema },
       { name: CharacterHealingLogModel.name, schema: CharacterHealingLogSchema },
+      { name: RecruitModel.name, schema: RecruitSchema },
     ]),
     SharedModule,
     GamesModule,
@@ -132,6 +144,7 @@ import { TRAIT_CLIENT } from './application/ports/trait-client.port.js';
   ],
   controllers: [
     CharacterController,
+    RecruitController,
     CharacterSkillController,
     CharacterItemController,
     CharacterTraitController,
@@ -172,6 +185,12 @@ import { TRAIT_CLIENT } from './application/ports/trait-client.port.js';
     AddXPHandler,
     AwardGroupXpHandler,
     StartingWealthService,
+    RecruitDesk,
+    CreateRecruitHandler,
+    RerollRecruitHandler,
+    DiscardRecruitHandler,
+    GetRecruitsHandler,
+    { provide: RECRUIT_REPOSITORY, useClass: MongoRecruitRepository },
     LevelUpHandler,
     LevelUpSkillHandler,
     LevelDownSkillHandler,

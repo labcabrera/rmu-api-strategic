@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
-import { IsBoolean, IsIn, IsNumber, IsOptional } from 'class-validator';
+import { IsBoolean, IsIn, IsNumber, IsOptional, Min } from 'class-validator';
 import {
   GameOptions,
   resolveOptions,
@@ -118,6 +118,29 @@ export class GameOptionsDto {
   @IsIn(STARTING_WEALTHS)
   startingWealth?: StartingWealth;
 
+  @ApiProperty({
+    description:
+      'Warband mode: the factions buy their characters (race and level) with gold, as recruits with rolled stats. It replaces the starting wealth',
+    type: Boolean,
+    required: false,
+    default: false,
+  })
+  @IsOptional()
+  @IsBoolean()
+  warbandMode?: boolean;
+
+  @ApiProperty({ description: 'Warband mode: gold a new faction starts with', type: Number, required: false, default: 75 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  warbandStartingGold?: number;
+
+  @ApiProperty({ description: 'Warband mode: gold of rolling the stats of a recruit again', type: Number, required: false, default: 5 })
+  @IsOptional()
+  @IsNumber()
+  @Min(0)
+  warbandRerollCost?: number;
+
   /**
    * The options as the domain stores them: the deprecated allowThirdRank becomes intenseTraining (when it is not sent)
    * and is dropped, so that it is never stored again (workspace spec 076, plan 1.1).
@@ -147,6 +170,9 @@ export class GameOptionsDto {
     dto.openRounds = resolved.openRounds;
     dto.talentPurchaseRules = resolved.talentPurchaseRules;
     dto.startingWealth = resolved.startingWealth;
+    dto.warbandMode = resolved.warbandMode;
+    dto.warbandStartingGold = resolved.warbandStartingGold;
+    dto.warbandRerollCost = resolved.warbandRerollCost;
     return dto;
   }
 }

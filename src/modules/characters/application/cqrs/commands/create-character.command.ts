@@ -18,6 +18,8 @@ export class CreateCharacterCommand {
     public readonly userId: string,
     public readonly roles: string[],
     public readonly culture?: CreateCharacterCulture,
+    /** Workspace spec 116: the recruit it is created from; required in a game in warband mode. */
+    public readonly recruitId?: string,
   ) {}
 }
 

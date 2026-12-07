@@ -7,6 +7,7 @@ import { ItemsModule } from '../items/items.module.js';
 import { SharedModule } from '../shared/shared.module.js';
 import { CancelEnchantmentHandler } from './application/cqrs/handlers/cancel-enchantment.handler.js';
 import { CompleteEnchantmentHandler } from './application/cqrs/handlers/complete-enchantment.handler.js';
+import { DeleteEnchantmentsByGameHandler } from './application/cqrs/handlers/delete-enchantments-by-game.handler.js';
 import { CreateEnchantmentHandler } from './application/cqrs/handlers/create-enchantment.handler.js';
 import {
   ChangeEnchantmentStatusHandler,
@@ -26,6 +27,7 @@ import { ApiAlchemyTablesClientAdapter } from './infrastructure/api-clients/api.
 import { MongoEnchantmentProjectRepository } from './infrastructure/db/mongo.enchantment-project.repository.js';
 import { EnchantmentProjectModel, EnchantmentProjectSchema } from './infrastructure/persistence/models/enchantment-project.model.js';
 import { EnchantmentController } from './interfaces/http/enchantment.controller.js';
+import { KafkaEnchantmentGameEventConsumer } from './interfaces/messaging/kafka.game-event-consumer.js';
 
 /** Enchantment projects of the alchemists (workspace spec 064). */
 @Module({
@@ -37,7 +39,7 @@ import { EnchantmentController } from './interfaces/http/enchantment.controller.
     CharactersModule,
     ItemsModule,
   ],
-  controllers: [EnchantmentController],
+  controllers: [EnchantmentController, KafkaEnchantmentGameEventConsumer],
   providers: [
     QuoteEnchantmentHandler,
     CreateEnchantmentHandler,
@@ -50,6 +52,7 @@ import { EnchantmentController } from './interfaces/http/enchantment.controller.
     CompleteEnchantmentHandler,
     CancelEnchantmentHandler,
     DeleteEnchantmentHandler,
+    DeleteEnchantmentsByGameHandler,
     EnchantmentPlanning,
     EnchantmentAccess,
     EnchantmentLedger,

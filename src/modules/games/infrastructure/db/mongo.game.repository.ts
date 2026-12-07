@@ -83,6 +83,9 @@ export class MongoGameRepository extends MongoBaseRepository<Game, GameDocument>
       resolved.allowSavingDevPoints,
       resolved.talentPurchaseRules,
       resolved.startingWealth,
+      resolved.warbandMode,
+      resolved.warbandStartingGold,
+      resolved.warbandRerollCost,
     );
   }
 

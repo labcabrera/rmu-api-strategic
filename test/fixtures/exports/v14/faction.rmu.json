@@ -82,9 +82,7 @@
           "modes": [
             {
               "type": "one-hand",
-              "attackTypes": [
-                "slash"
-              ],
+              "attackTypes": ["slash"],
               "attackTable": "e2e-table",
               "fumbleTable": "e2e-fumble",
               "sizeAdjustment": 0,
@@ -153,9 +151,7 @@
             "professionId": "fighter",
             "sizeId": "medium",
             "realmType": "essence",
-            "realmTypes": [
-              "essence"
-            ],
+            "realmTypes": ["essence"],
             "height": 1.8,
             "weight": 80,
             "cultureId": null
@@ -173,12 +169,7 @@
             "availableBonusDevPoints": 50,
             "availableStatLevelUp": 0,
             "developedStatLevelUp": 0,
-            "weaponDevelopment": [
-              "melee",
-              "ranged",
-              "shield",
-              "unarmed"
-            ],
+            "weaponDevelopment": ["melee", "ranged", "shield", "unarmed"],
             "bonusDevPointsSpentThisLevel": 0,
             "flawDevPoints": 0,
             "intenseTrainingSkill": null,
@@ -231,13 +222,8 @@
             {
               "skillId": "body-development",
               "specialization": null,
-              "statistics": [
-                "co"
-              ],
-              "development": [
-                2,
-                6
-              ],
+              "statistics": ["co"],
+              "development": [2, 6],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
@@ -252,13 +238,8 @@
             {
               "skillId": "perception",
               "specialization": null,
-              "statistics": [
-                "in"
-              ],
-              "development": [
-                2,
-                4
-              ],
+              "statistics": ["in"],
+              "development": [2, 4],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
@@ -308,9 +289,7 @@
             "professionId": "fighter",
             "sizeId": "medium",
             "realmType": "essence",
-            "realmTypes": [
-              "essence"
-            ],
+            "realmTypes": ["essence"],
             "height": 1.8,
             "weight": 80,
             "cultureId": null
@@ -328,12 +307,7 @@
             "availableBonusDevPoints": 50,
             "availableStatLevelUp": 0,
             "developedStatLevelUp": 0,
-            "weaponDevelopment": [
-              "melee",
-              "ranged",
-              "shield",
-              "unarmed"
-            ],
+            "weaponDevelopment": ["melee", "ranged", "shield", "unarmed"],
             "bonusDevPointsSpentThisLevel": 0,
             "flawDevPoints": 0,
             "intenseTrainingSkill": null,
@@ -386,13 +360,8 @@
             {
               "skillId": "body-development",
               "specialization": null,
-              "statistics": [
-                "co"
-              ],
-              "development": [
-                2,
-                6
-              ],
+              "statistics": ["co"],
+              "development": [2, 6],
               "professional": null,
               "ranks": 4,
               "ranksDeveloped": 0,
@@ -407,13 +376,8 @@
             {
               "skillId": "melee-weapon",
               "specialization": "sword",
-              "statistics": [
-                "st"
-              ],
-              "development": [
-                2,
-                5
-              ],
+              "statistics": ["st"],
+              "development": [2, 5],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
@@ -428,13 +392,8 @@
             {
               "skillId": "perception",
               "specialization": null,
-              "statistics": [
-                "in"
-              ],
-              "development": [
-                2,
-                4
-              ],
+              "statistics": ["in"],
+              "development": [2, 4],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
@@ -511,9 +470,7 @@
               "modes": [
                 {
                   "type": "one-hand",
-                  "attackTypes": [
-                    "slash"
-                  ],
+                  "attackTypes": ["slash"],
                   "attackTable": "e2e-table",
                   "fumbleTable": "e2e-fumble",
                   "sizeAdjustment": 0,
@@ -609,9 +566,7 @@
             "professionId": "fighter",
             "sizeId": "medium",
             "realmType": "essence",
-            "realmTypes": [
-              "essence"
-            ],
+            "realmTypes": ["essence"],
             "height": 1.8,
             "weight": 80,
             "cultureId": null
@@ -629,12 +584,7 @@
             "availableBonusDevPoints": 50,
             "availableStatLevelUp": 0,
             "developedStatLevelUp": 0,
-            "weaponDevelopment": [
-              "melee",
-              "ranged",
-              "shield",
-              "unarmed"
-            ],
+            "weaponDevelopment": ["melee", "ranged", "shield", "unarmed"],
             "bonusDevPointsSpentThisLevel": 0,
             "flawDevPoints": 0,
             "intenseTrainingSkill": null,
@@ -687,13 +637,8 @@
             {
               "skillId": "body-development",
               "specialization": null,
-              "statistics": [
-                "co"
-              ],
-              "development": [
-                2,
-                6
-              ],
+              "statistics": ["co"],
+              "development": [2, 6],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
@@ -708,13 +653,8 @@
             {
               "skillId": "perception",
               "specialization": null,
-              "statistics": [
-                "in"
-              ],
-              "development": [
-                2,
-                4
-              ],
+              "statistics": ["in"],
+              "development": [2, 4],
               "professional": null,
               "ranks": 0,
               "ranksDeveloped": 0,
