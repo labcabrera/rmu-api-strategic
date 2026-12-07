@@ -18,6 +18,11 @@ export class MongoItemLedgerRepository
     super(model, rsqlParser);
   }
 
+  async deleteByGameId(gameId: string): Promise<number> {
+    const result = await this.model.deleteMany({ gameId });
+    return result.deletedCount ?? 0;
+  }
+
   // The newest operations first
   override findByRsql(rsql: string | undefined, page: number, size: number, filter?: QueryCriteria): Promise<Page<ItemLedgerEntry>> {
     return super.findByRsql(rsql, page, size, filter, { createdAt: 'desc' });
