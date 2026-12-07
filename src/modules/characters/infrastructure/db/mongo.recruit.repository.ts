@@ -4,7 +4,7 @@ import type { Model } from 'mongoose';
 import { MongoBaseRepository } from '../../../shared/infrastructure/db/mongo.base.repository.js';
 import { RsqlParser } from '../../../shared/infrastructure/db/rsql-parser.js';
 import type { RecruitRepository } from '../../application/ports/recruit-repository.port.js';
-import { Recruit, type RecruitProps } from '../../domain/aggregates/recruit.js';
+import { Recruit } from '../../domain/aggregates/recruit.js';
 import { RecruitModel, type RecruitDocument } from '../persistence/models/recruit.model.js';
 
 @Injectable()
