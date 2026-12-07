@@ -13,6 +13,7 @@ import type { PriceBreakdown } from '../services/price-calculator.js';
  */
 /** Workspace spec 068 adds `consumed`: units of an item spent in a tactical game (herbs, potions). */
 /** Workspace spec 079 (E) adds `starting-wealth`: the gold coins of a new character (Core Law table 6-0b). */
+/** Workspace spec 116 adds `recruit` and `recruit-reroll`: the gold a warband pays for a recruit and for rolling its stats again. */
 export type ItemLedgerKind =
   | 'purchase'
   | 'sale'
@@ -32,7 +33,9 @@ export type ItemLedgerKind =
   | 'gem-set'
   | 'gem-unset'
   | 'consumed'
-  | 'starting-wealth';
+  | 'starting-wealth'
+  | 'recruit'
+  | 'recruit-reroll';
 export const ITEM_LEDGER_KINDS: ItemLedgerKind[] = [
   'purchase',
   'sale',
@@ -53,6 +56,8 @@ export const ITEM_LEDGER_KINDS: ItemLedgerKind[] = [
   'gem-unset',
   'consumed',
   'starting-wealth',
+  'recruit',
+  'recruit-reroll',
 ];
 
 /** Gold that moved in an operation: negative when the holder paid it, positive when it received it. */

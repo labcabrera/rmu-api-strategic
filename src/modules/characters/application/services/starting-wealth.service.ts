@@ -20,7 +20,10 @@ export const SILVER_PER_GOLD = 10;
  * table 6-0b, silver pieces per level). 0 without starting wealth or at level 0: no empty stack is made.
  */
 export function startingWealthGold(game: Pick<Game, 'options'> | null | undefined, level: number): number {
-  const rate = STARTING_WEALTH_SP_PER_LEVEL[resolveOptions(game?.options).startingWealth] ?? 0;
+  const options = resolveOptions(game?.options);
+  // Workspace spec 116: a warband pays everything from the gold of the faction
+  if (options.warbandMode) return 0;
+  const rate = STARTING_WEALTH_SP_PER_LEVEL[options.startingWealth] ?? 0;
   if (!(rate > 0) || !(level > 0)) return 0;
   return roundGold((rate * level) / SILVER_PER_GOLD);
 }

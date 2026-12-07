@@ -73,6 +73,16 @@ export class CreateCharacterDto {
   @Type(() => CreateCharacterCultureDto)
   culture?: CreateCharacterCultureDto;
 
+  @ApiProperty({
+    description:
+      'Recruit of the faction the character is created from: its race and level are used and the recruit is removed. Required in a game in warband mode',
+    required: false,
+    examples: ['0d0c3a4e-6f5b-4a3e-9d58-4b9f1f0c2a11'],
+  })
+  @IsOptional()
+  @IsString()
+  recruitId?: string;
+
   static toCommand(dto: CreateCharacterDto, userId: string, roles: string[]): CreateCharacterCommand {
     const skills = dto.skills!.map(skill => ({
       skillId: skill.skillId,
@@ -100,6 +110,7 @@ export class CreateCharacterDto {
       userId,
       roles,
       CreateCharacterCultureDto.toCommand(dto.culture),
+      dto.recruitId,
     );
   }
 }

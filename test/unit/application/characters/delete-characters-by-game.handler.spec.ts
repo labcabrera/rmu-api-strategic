@@ -19,7 +19,9 @@ const setup = (characters: Character[]) => {
   } as unknown as CharacterRepository;
   const healingLog = { deleteByCharacterId: vi.fn(() => Promise.resolve()) };
   const events = fakeEventPublisher();
-  const handler = new DeleteCharactersByGameHandler(repository, healingLog as unknown as HealingLogRepository, events.publisher);
+  const handler = new DeleteCharactersByGameHandler(repository, healingLog as unknown as HealingLogRepository, events.publisher, {
+    deleteByGameId: vi.fn(() => Promise.resolve(0)),
+  } as never);
   return { handler, stored, deleteById, healingLog, events };
 };
 
