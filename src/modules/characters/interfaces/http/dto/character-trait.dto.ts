@@ -20,8 +20,9 @@ export class CharacterTraitDto {
 
   @ApiProperty({
     type: String,
-    description: 'Origin of the trait: chosen for the character or copied from the race (race traits cannot be deleted)',
-    enum: ['character', 'race'],
+    description:
+      'Origin of the trait: chosen for the character, copied from the race (cannot be deleted) or a random flaw of a recruit (only the game master changes it)',
+    enum: ['character', 'race', 'recruit'],
     examples: ['character'],
   })
   source: CharacterTraitSource;

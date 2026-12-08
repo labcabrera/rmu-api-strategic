@@ -32,6 +32,7 @@ export class MongoRecruitRepository extends MongoBaseRepository<Recruit, Recruit
       raceName: doc.raceName,
       level: doc.level,
       statistics: doc.statistics,
+      flaws: (doc.flaws ?? []).map(flaw => ({ ...flaw })),
       cost: doc.cost,
       rerolls: doc.rerolls ?? 0,
       rerollGold: doc.rerollGold ?? 0,

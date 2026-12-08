@@ -155,7 +155,7 @@ export class MongoCharacterRepository extends MongoBaseRepository<Character, Cha
           t.tier ?? undefined,
           t.cost ?? 0,
           t.specialization ?? undefined,
-          t.source === 'race' ? 'race' : 'character',
+          t.source ?? 'character',
           t.paidWith ?? undefined,
           t.missingReference || undefined,
           t.grantedRanks?.length ? t.grantedRanks.map(g => ({ ...g, specialization: g.specialization ?? null })) : undefined,

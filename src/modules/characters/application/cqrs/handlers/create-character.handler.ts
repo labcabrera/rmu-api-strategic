@@ -37,6 +37,7 @@ import { specializationKey } from '../../../domain/services/skills/specializatio
 import type { CreateCharacterSkill } from '../commands/create-character.command.js';
 import { type RecruitRepository, RECRUIT_REPOSITORY } from '../../ports/recruit-repository.port.js';
 import type { Recruit } from '../../../domain/aggregates/recruit.js';
+import { RecruitFlaws } from '../../services/recruit-flaws.service.js';
 import { StartingWealthService } from '../../services/starting-wealth.service.js';
 
 @CommandHandler(CreateCharacterCommand)
@@ -60,6 +61,7 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
     private readonly specializationCatalog: SpecializationCatalogService,
     private readonly startingWealth: StartingWealthService,
     @Inject(RECRUIT_REPOSITORY) private readonly recruitRepository: RecruitRepository,
+    private readonly recruitFlaws: RecruitFlaws,
   ) {}
 
   async execute(command: CreateCharacterCommand): Promise<Character> {
@@ -119,6 +121,7 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
       character.applyCulture(culture.id, cultureRanks);
     }
     character.syncRaceTraits(await mapRaceTraits(race.traits, this.traitClient));
+    if (recruit) await this.recruitFlaws.apply(character, recruit);
 
     character.updateRace({
       raceName: race.name,

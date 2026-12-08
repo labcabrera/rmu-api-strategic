@@ -134,7 +134,7 @@ export class TalentPurchasePolicy {
     }
   }
 
-  /** A loose flaw: the only one of the character, worth up to 20 points. */
+  /** A loose flaw: the only one of the character, worth up to 20 points. The random ones of a recruit do not count. */
   static checkLooseLimit(character: Character, flawId: string, specialization: string | undefined, cost: number): void {
     if (Math.abs(cost) > MAX_LOOSE_FLAW_POINTS) {
       throw new ValidationError(`A loose flaw is worth up to ${MAX_LOOSE_FLAW_POINTS} points, ${flawId} is ${cost}`, FLAW_LIMIT);
@@ -142,6 +142,7 @@ export class TalentPurchasePolicy {
     const others = character.traits.filter(
       t =>
         t.source !== 'race' &&
+        t.source !== 'recruit' &&
         !t.isTalent &&
         !t.linkedTo &&
         !(t.traitId === flawId && (t.specialization || undefined) === (specialization || undefined)),

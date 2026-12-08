@@ -1,6 +1,7 @@
 import { randomUUID } from 'crypto';
 import { BaseAggregateRoot } from '../../../shared/domain/aggregates/base-aggregate.js';
 import { ValidationError } from '../../../shared/domain/errors/errors.js';
+import type { RecruitFlaw } from '../services/traits/recruit-flaws.js';
 import type { RolledStat } from '../services/stats/stat-roll.js';
 import type { StatKey } from '../value-objects/character-stat.vo.js';
 
@@ -16,6 +17,8 @@ export interface RecruitProps {
   raceName: string;
   level: number;
   statistics: Record<StatKey, RolledStat>;
+  /** Random flaws, rolled with the stats (workspace spec 117). */
+  flaws: RecruitFlaw[];
   /** Gold paid for the race and the level. */
   cost: number;
   /** Times its stats were rolled again, and the gold that took. */
@@ -28,12 +31,12 @@ export interface RecruitProps {
 
 export type NewRecruitProps = Pick<
   RecruitProps,
-  'gameId' | 'factionId' | 'raceId' | 'raceName' | 'level' | 'statistics' | 'cost' | 'owner'
+  'gameId' | 'factionId' | 'raceId' | 'raceName' | 'level' | 'statistics' | 'flaws' | 'cost' | 'owner'
 >;
 
 /**
- * A character a warband bought and has not created yet (workspace spec 116): only its race, its level and the stats the
- * server rolled. The creation of the character takes them from here and removes the recruit. It is not a Character, so
+ * A character a warband bought and has not created yet (workspace spec 116): only its race, its level and the stats and
+ * random flaws the server rolled. The creation of the character takes them from here and removes the recruit. It is not a Character, so
  * neither the lists of characters, nor the exports, nor the tactical games see it.
  */
 export class Recruit extends BaseAggregateRoot<RecruitProps> {
@@ -77,11 +80,16 @@ export class Recruit extends BaseAggregateRoot<RecruitProps> {
     return this.props.statistics;
   }
 
-  /** New stats, paid with `gold`. */
-  reroll(statistics: Record<StatKey, RolledStat>, gold: number): void {
+  get flaws(): readonly RecruitFlaw[] {
+    return this.props.flaws;
+  }
+
+  /** New stats and new random flaws, paid with `gold`. */
+  reroll(statistics: Record<StatKey, RolledStat>, flaws: RecruitFlaw[], gold: number): void {
     this.props = {
       ...this.props,
       statistics,
+      flaws,
       rerolls: this.props.rerolls + 1,
       rerollGold: Math.round((this.props.rerollGold + gold) * 1e3) / 1e3,
       updatedAt: new Date(),

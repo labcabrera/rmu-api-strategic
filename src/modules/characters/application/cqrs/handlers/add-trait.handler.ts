@@ -49,8 +49,12 @@ export class AddTraitHandler implements ICommandHandler<AddTraitCommand, Charact
     if (command.purchase.restricted) await this.characterAccess.checkManage(character, command.userId, command.roles);
     const restricted = command.purchase.restricted ?? current?.restricted;
     const isTalent = trait.isTalent;
-    const cost = AddTraitHandler.restrictedCost(this.calculateCost(trait, command.tier), isTalent, !!restricted);
     const rules = await loadGameRules(this.gameRepository, character.gameId);
+    // Workspace spec 117: only the game master changes a random flaw of a recruit, which never gives points
+    const recruitFlaw = current?.source === 'recruit';
+    if (recruitFlaw) await this.characterAccess.checkManage(character, command.userId, command.roles);
+    const fullCost = AddTraitHandler.restrictedCost(this.calculateCost(trait, command.tier), isTalent, !!restricted);
+    const cost = recruitFlaw ? 0 : fullCost;
     // Table 4-0 on the cost actually paid (a restricted trait costs half)
     this.validateMaxCost(rules, command.traitId, cost);
     // Adding a tier based trait the character already has with another tier changes it, paying the difference
@@ -133,7 +137,8 @@ export class AddTraitHandler implements ICommandHandler<AddTraitCommand, Charact
         result.pendingApproval = true;
       }
     }
-    if (!result.linkedTo) TalentPurchasePolicy.checkLooseLimit(character, trait.id, command.specialization, cost);
+    if (!result.linkedTo && current?.source !== 'recruit')
+      TalentPurchasePolicy.checkLooseLimit(character, trait.id, command.specialization, cost);
     return result;
   }
 

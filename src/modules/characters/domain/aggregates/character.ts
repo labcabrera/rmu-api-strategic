@@ -1,3 +1,4 @@
+import type { RecruitFlaw } from '../services/traits/recruit-flaws.js';
 import { CharacterAttack } from '../value-objects/character-attack.vo.js';
 import type { CharacterInfo } from '../value-objects/character-info.vo.js';
 import type { CharacterPower } from '../value-objects/character-power.vo.js';
@@ -453,6 +454,18 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
     this.apply(new CharacterUpdatedEvent(this.getProps()));
   }
 
+  /**
+   * Workspace spec 117: a random flaw the character had as a recruit. It gives no development points back.
+   */
+  addRecruitFlaw(flaw: RecruitFlaw) {
+    this.traits.push(
+      new CharacterTrait(flaw.traitId, flaw.traitName, false, flaw.tier, 0, flaw.specialization, 'recruit', {
+        ...emptyPayment(),
+        level: this.experience.level,
+      }),
+    );
+  }
+
   // Raises the tier of a trait the character already has, paying the cost difference
   improveTrait(
     traitId: string,
@@ -521,7 +534,7 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
       tier,
       cost,
       current.specialization,
-      'character',
+      current.source,
       paidWith,
       current.missingReference,
       current.grantedRanks,

@@ -1,4 +1,5 @@
-export type CharacterTraitSource = 'character' | 'race';
+/** `recruit`: a random flaw of a warband recruit (workspace spec 117); only the game master changes or deletes it. */
+export type CharacterTraitSource = 'character' | 'race' | 'recruit';
 
 // Development points used to pay a trait, by pool. Flaws store negative values: the points they granted
 export interface TraitPayment {
