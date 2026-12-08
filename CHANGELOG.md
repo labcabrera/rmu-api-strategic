@@ -1,3 +1,11 @@
+# [0.10.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.9.0...0.10.0) (2026-12-08)
+
+
+### Features
+
+* random flaws of a recruit give no development points ([b42ffc4](https://github.com/labcabrera/rmu-api-strategic/commit/b42ffc48ba3f6af2f17d8ca652456249f3156e9b))
+* random flaws of the recruits of a warband ([17be5c8](https://github.com/labcabrera/rmu-api-strategic/commit/17be5c81374b8df0c4424d8047532ab2c6528d4d))
+
 # [0.9.0](https://github.com/labcabrera/rmu-api-strategic/compare/0.8.0...0.9.0) (2026-12-07)
 
 
