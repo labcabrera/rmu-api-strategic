@@ -6529,6 +6529,22 @@ components:
           type: number
           description: "Warband mode: gold of rolling the stats of a recruit again"
           default: 5
+        warbandFlawChance:
+          type: number
+          description: "Warband mode: chance (d100) of each random flaw of a recruit, from the table of the realm; 0 gives none"
+          default: 0
+        warbandMaxFlaws:
+          type: number
+          description: "Warband mode: random flaws of a recruit at most"
+          default: 1
+        warbandFlawPoints:
+          type: string
+          description: "Warband mode: development points the random flaws give back (all, half or none)"
+          enum:
+            - full
+            - half
+            - none
+          default: full
       description: Optional rules of a game.
       required:
         - experienceMultiplier
@@ -7958,10 +7974,11 @@ components:
       properties:
         source:
           type: string
-          description: "Origin of the trait: chosen for the character or copied from the race (race traits cannot be deleted)"
+          description: "Origin of the trait: chosen for the character, copied from the race (cannot be deleted) or a random flaw of a recruit (only the game master changes it)"
           enum:
             - character
             - race
+            - recruit
           examples:
             - character
         paidWith:
@@ -9105,6 +9122,39 @@ components:
       required:
         - potential
         - temporary
+    RecruitFlawDto:
+      type: object
+      properties:
+        traitId:
+          type: string
+          description: Flaw of the trait catalog
+          examples:
+            - poor-vision
+        traitName:
+          type: string
+          description: Name of the flaw when it was rolled
+          examples:
+            - Poor Vision
+        tier:
+          type: number
+          description: Tier, for a tier based flaw
+          examples:
+            - 1
+        specialization:
+          type: string
+          description: Specialization, for a flaw that takes one
+          examples:
+            - spiders
+        cost:
+          type: number
+          description: Cost in development points (negative), before the option warbandFlawPoints
+          examples:
+            - -4
+      description: A random flaw of a recruit.
+      required:
+        - traitId
+        - traitName
+        - cost
     RecruitDto:
       type: object
       properties:
@@ -9148,6 +9198,11 @@ components:
           description: The ten stats, by key (ag, co, em, in, me, pr, qu, re, sd, st)
           additionalProperties:
             $ref: "#/components/schemas/RecruitStatDto"
+        flaws:
+          description: Random flaws, rolled with the stats; the character is created with them
+          type: array
+          items:
+            $ref: "#/components/schemas/RecruitFlawDto"
         cost:
           type: number
           description: Gold paid for the race and the level
@@ -9172,7 +9227,7 @@ components:
           type: string
           description: When it was bought
           format: date-time
-      description: "A character a warband bought and has not created yet: its race, its level and its rolled stats."
+      description: "A character a warband bought and has not created yet: its race, its level, its rolled stats and its flaws."
       required:
         - id
         - version
@@ -9182,6 +9237,7 @@ components:
         - raceName
         - level
         - statistics
+        - flaws
         - cost
         - rerolls
         - rerollGold

@@ -25,7 +25,25 @@ export class RecruitStatDto {
   temporary: number;
 }
 
-@ApiSchema({ description: 'A character a warband bought and has not created yet: its race, its level and its rolled stats.' })
+@ApiSchema({ description: 'A random flaw of a recruit.' })
+export class RecruitFlawDto {
+  @ApiProperty({ description: 'Flaw of the trait catalog', examples: ['poor-vision'] })
+  traitId: string;
+
+  @ApiProperty({ description: 'Name of the flaw when it was rolled', examples: ['Poor Vision'] })
+  traitName: string;
+
+  @ApiProperty({ description: 'Tier, for a tier based flaw', required: false, examples: [1] })
+  tier?: number;
+
+  @ApiProperty({ description: 'Specialization, for a flaw that takes one', required: false, examples: ['spiders'] })
+  specialization?: string;
+
+  @ApiProperty({ description: 'Cost in development points (negative), before the option warbandFlawPoints', examples: [-4] })
+  cost: number;
+}
+
+@ApiSchema({ description: 'A character a warband bought and has not created yet: its race, its level, its rolled stats and its flaws.' })
 export class RecruitDto {
   @ApiProperty({ description: 'Identifier of the recruit', examples: ['0d0c3a4e-6f5b-4a3e-9d58-4b9f1f0c2a11'] })
   id: string;
@@ -55,6 +73,9 @@ export class RecruitDto {
   })
   statistics: Record<string, RecruitStatDto>;
 
+  @ApiProperty({ type: [RecruitFlawDto], description: 'Random flaws, rolled with the stats; the character is created with them' })
+  flaws: RecruitFlawDto[];
+
   @ApiProperty({ description: 'Gold paid for the race and the level', examples: [10] })
   cost: number;
 
@@ -81,6 +102,7 @@ export class RecruitDto {
     dto.raceName = props.raceName;
     dto.level = props.level;
     dto.statistics = props.statistics;
+    dto.flaws = props.flaws.map(flaw => ({ ...flaw }));
     dto.cost = props.cost;
     dto.rerolls = props.rerolls;
     dto.rerollGold = props.rerollGold;

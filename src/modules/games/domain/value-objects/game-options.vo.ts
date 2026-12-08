@@ -35,6 +35,14 @@ export const DEFAULT_TALENT_PURCHASE_RULES = false;
 export const DEFAULT_WARBAND_MODE = false;
 export const DEFAULT_WARBAND_STARTING_GOLD = 75;
 export const DEFAULT_WARBAND_REROLL_COST = 5;
+// Workspace spec 117: random flaws of the recruits, rolled on the table of the realm. Development points they give
+// back: all of them, half or none
+export type WarbandFlawPoints = 'full' | 'half' | 'none';
+export const WARBAND_FLAW_POINTS: WarbandFlawPoints[] = ['full', 'half', 'none'];
+export const WARBAND_FLAWS_LIMIT = 3;
+export const DEFAULT_WARBAND_FLAW_CHANCE = 0;
+export const DEFAULT_WARBAND_MAX_FLAWS = 1;
+export const DEFAULT_WARBAND_FLAW_POINTS: WarbandFlawPoints = 'full';
 
 export class GameOptions {
   constructor(
@@ -62,6 +70,10 @@ export class GameOptions {
     public readonly warbandMode?: boolean,
     public readonly warbandStartingGold?: number,
     public readonly warbandRerollCost?: number,
+    // Workspace spec 117: chance (0 to 100) of each random flaw of a recruit, how many at most and their points
+    public readonly warbandFlawChance?: number,
+    public readonly warbandMaxFlaws?: number,
+    public readonly warbandFlawPoints?: WarbandFlawPoints,
   ) {}
 }
 
@@ -83,4 +95,7 @@ export const resolveOptions = (options: Partial<GameOptions> | null | undefined)
   warbandMode: options?.warbandMode ?? DEFAULT_WARBAND_MODE,
   warbandStartingGold: options?.warbandStartingGold ?? DEFAULT_WARBAND_STARTING_GOLD,
   warbandRerollCost: options?.warbandRerollCost ?? DEFAULT_WARBAND_REROLL_COST,
+  warbandFlawChance: options?.warbandFlawChance ?? DEFAULT_WARBAND_FLAW_CHANCE,
+  warbandMaxFlaws: options?.warbandMaxFlaws ?? DEFAULT_WARBAND_MAX_FLAWS,
+  warbandFlawPoints: options?.warbandFlawPoints ?? DEFAULT_WARBAND_FLAW_POINTS,
 });

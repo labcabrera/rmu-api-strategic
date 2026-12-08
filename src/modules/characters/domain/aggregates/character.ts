@@ -1,3 +1,4 @@
+import type { RecruitFlaw } from '../services/traits/recruit-flaws.js';
 import { CharacterAttack } from '../value-objects/character-attack.vo.js';
 import type { CharacterInfo } from '../value-objects/character-info.vo.js';
 import type { CharacterPower } from '../value-objects/character-power.vo.js';
@@ -453,6 +454,20 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
     this.apply(new CharacterUpdatedEvent(this.getProps()));
   }
 
+  /**
+   * Workspace spec 117: a random flaw the character had as a recruit. `cost` is what it gives back (negative or 0), to
+   * the pool of the talent policy of the game.
+   */
+  addRecruitFlaw(flaw: Omit<RecruitFlaw, 'cost'>, cost: number, flawPool: 'normal' | 'flaw') {
+    const payment = cost < 0 ? DevPointsSpendingService.grant(this.experience, -cost, flawPool) : emptyPayment();
+    this.traits.push(
+      new CharacterTrait(flaw.traitId, flaw.traitName, false, flaw.tier, cost, flaw.specialization, 'recruit', {
+        ...payment,
+        level: this.experience.level,
+      }),
+    );
+  }
+
   // Raises the tier of a trait the character already has, paying the cost difference
   improveTrait(
     traitId: string,
@@ -521,7 +536,7 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
       tier,
       cost,
       current.specialization,
-      'character',
+      current.source,
       paidWith,
       current.missingReference,
       current.grantedRanks,

@@ -1,5 +1,5 @@
 import { Prop, Schema } from '@nestjs/mongoose';
-import type { StartingWealth, StatGeneration, TalentPolicy } from '../../../domain/value-objects/game-options.vo.js';
+import type { StartingWealth, WarbandFlawPoints, StatGeneration, TalentPolicy } from '../../../domain/value-objects/game-options.vo.js';
 
 @Schema({ _id: false })
 export class GameOptions {
@@ -55,4 +55,14 @@ export class GameOptions {
 
   @Prop({ type: Number, required: false })
   warbandRerollCost: number;
+
+  // Workspace spec 117
+  @Prop({ type: Number, required: false })
+  warbandFlawChance: number;
+
+  @Prop({ type: Number, required: false })
+  warbandMaxFlaws: number;
+
+  @Prop({ type: String, required: false })
+  warbandFlawPoints: WarbandFlawPoints;
 }

@@ -15,6 +15,7 @@ import { Recruit, recruitCost } from '../../../domain/aggregates/recruit.js';
 import { rollCreationStats } from '../../../domain/services/stats/stat-roll.js';
 import { type RaceClientPort, type Race, RACE_CLIENT } from '../../ports/race-client.port.js';
 import { type RecruitRepository, RECRUIT_REPOSITORY } from '../../ports/recruit-repository.port.js';
+import { RecruitFlaws } from '../../services/recruit-flaws.service.js';
 import { CharacterAccess } from '../../services/character-access.service.js';
 import { CreateRecruitCommand, DiscardRecruitCommand, RerollRecruitCommand } from '../commands/recruit.commands.js';
 import { GetRecruitsQuery } from '../queries/get-recruits.query.js';
@@ -78,17 +79,29 @@ const checkWarband = (game: Game) => {
   }
 };
 
+/** The race, or undefined when core answers 404. */
+const findRace = async (client: RaceClientPort, raceId: string): Promise<Race | undefined> => {
+  try {
+    return await client.getRaceById(raceId);
+  } catch (error) {
+    if (isUpstreamHttpError(error) && error.status === 404) return undefined;
+    throw error;
+  }
+};
+
 @CommandHandler(CreateRecruitCommand)
 export class CreateRecruitHandler implements ICommandHandler<CreateRecruitCommand, Recruit> {
   constructor(
     private readonly desk: RecruitDesk,
     @Inject(RACE_CLIENT) private readonly raceClient: RaceClientPort,
+    private readonly flaws: RecruitFlaws,
   ) {}
 
   async execute(command: CreateRecruitCommand): Promise<Recruit> {
     const { game, faction } = await this.desk.open(command.factionId, command.userId, command.roles);
     checkWarband(game);
-    const race = await this.fetchRace(command.raceId);
+    const race = await findRace(this.raceClient, command.raceId);
+    if (!race) throw new ValidationError(`Race ${command.raceId} not found`, 'err-race-not-found');
     // Only the races of the realm of the game, with their costs set there
     if (!race.realmId || race.realmId !== game.realmId) {
       throw new ValidationError(`Race ${race.id} is not of the realm of the game`, 'err-recruit-race-realm');
@@ -102,33 +115,32 @@ export class CreateRecruitHandler implements ICommandHandler<CreateRecruitComman
       raceName: race.name,
       level: command.level,
       statistics: rollCreationStats(resolvePowerLevel(game.powerLevel).statRandomMin),
+      flaws: await this.flaws.roll(game, race.traits),
       cost,
       owner: command.userId,
     });
     await this.desk.pay(game, faction, cost, 'recruit', race.name, command.level, command.userId);
     return this.desk.recruits.save(recruit);
   }
-
-  private async fetchRace(raceId: string): Promise<Race> {
-    try {
-      return await this.raceClient.getRaceById(raceId);
-    } catch (error) {
-      if (isUpstreamHttpError(error) && error.status === 404) throw new ValidationError(`Race ${raceId} not found`, 'err-race-not-found');
-      throw error;
-    }
-  }
 }
 
+/** Rolls the stats and the random flaws again, together (workspace spec 117, D2). */
 @CommandHandler(RerollRecruitCommand)
 export class RerollRecruitHandler implements ICommandHandler<RerollRecruitCommand, Recruit> {
-  constructor(private readonly desk: RecruitDesk) {}
+  constructor(
+    private readonly desk: RecruitDesk,
+    @Inject(RACE_CLIENT) private readonly raceClient: RaceClientPort,
+    private readonly flaws: RecruitFlaws,
+  ) {}
 
   async execute(command: RerollRecruitCommand): Promise<Recruit> {
     const { recruit, game, faction } = await this.desk.recruit(command.recruitId, command.userId, command.roles);
     checkWarband(game);
     const gold = resolveOptions(game.options).warbandRerollCost;
+    // Before the payment: a failure of core costs nothing
+    const flaws = await this.flaws.roll(game, (await findRace(this.raceClient, recruit.raceId))?.traits);
     await this.desk.pay(game, faction, gold, 'recruit-reroll', recruit.raceName, recruit.level, command.userId);
-    recruit.reroll(rollCreationStats(resolvePowerLevel(game.powerLevel).statRandomMin), gold);
+    recruit.reroll(rollCreationStats(resolvePowerLevel(game.powerLevel).statRandomMin), flaws, gold);
     return this.desk.recruits.update(recruit);
   }
 }

@@ -4,6 +4,7 @@ import { GameTimeController } from './interfaces/http/game-time.controller.js';
 import { GameExperienceController } from './interfaces/http/game-experience.controller.js';
 import { AwardGroupXpHandler } from './application/cqrs/handlers/award-group-xp.handler.js';
 import { StartingWealthService } from './application/services/starting-wealth.service.js';
+import { RecruitFlaws } from './application/services/recruit-flaws.service.js';
 import {
   CreateRecruitHandler,
   DiscardRecruitHandler,
@@ -185,6 +186,7 @@ import { TRAIT_CLIENT } from './application/ports/trait-client.port.js';
     AddXPHandler,
     AwardGroupXpHandler,
     StartingWealthService,
+    RecruitFlaws,
     RecruitDesk,
     CreateRecruitHandler,
     RerollRecruitHandler,

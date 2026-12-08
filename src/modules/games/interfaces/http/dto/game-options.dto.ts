@@ -1,14 +1,17 @@
 import { ApiProperty, ApiPropertyOptional, ApiSchema } from '@nestjs/swagger';
-import { IsBoolean, IsIn, IsNumber, IsOptional, Min } from 'class-validator';
+import { IsBoolean, IsIn, IsInt, IsNumber, IsOptional, Max, Min } from 'class-validator';
 import {
   GameOptions,
   resolveOptions,
   STARTING_WEALTHS,
   STAT_GENERATIONS,
   TALENT_POLICIES,
+  WARBAND_FLAW_POINTS,
+  WARBAND_FLAWS_LIMIT,
   type StartingWealth,
   type StatGeneration,
   type TalentPolicy,
+  type WarbandFlawPoints,
 } from '../../../domain/value-objects/game-options.vo.js';
 
 @ApiSchema({ description: 'Optional rules of a game.' })
@@ -141,6 +144,35 @@ export class GameOptionsDto {
   @Min(0)
   warbandRerollCost?: number;
 
+  @ApiProperty({
+    description: 'Warband mode: chance (d100) of each random flaw of a recruit, from the table of the realm; 0 gives none',
+    type: Number,
+    required: false,
+    default: 0,
+  })
+  @IsOptional()
+  @IsInt()
+  @Min(0)
+  @Max(100)
+  warbandFlawChance?: number;
+
+  @ApiProperty({ description: 'Warband mode: random flaws of a recruit at most', type: Number, required: false, default: 1 })
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(WARBAND_FLAWS_LIMIT)
+  warbandMaxFlaws?: number;
+
+  @ApiProperty({
+    description: 'Warband mode: development points the random flaws give back (all, half or none)',
+    enum: WARBAND_FLAW_POINTS,
+    required: false,
+    default: 'full',
+  })
+  @IsOptional()
+  @IsIn(WARBAND_FLAW_POINTS)
+  warbandFlawPoints?: WarbandFlawPoints;
+
   /**
    * The options as the domain stores them: the deprecated allowThirdRank becomes intenseTraining (when it is not sent)
    * and is dropped, so that it is never stored again (workspace spec 076, plan 1.1).
@@ -173,6 +205,9 @@ export class GameOptionsDto {
     dto.warbandMode = resolved.warbandMode;
     dto.warbandStartingGold = resolved.warbandStartingGold;
     dto.warbandRerollCost = resolved.warbandRerollCost;
+    dto.warbandFlawChance = resolved.warbandFlawChance;
+    dto.warbandMaxFlaws = resolved.warbandMaxFlaws;
+    dto.warbandFlawPoints = resolved.warbandFlawPoints;
     return dto;
   }
 }
