@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document } from 'mongoose';
+import type { RecruitFlaw } from '../../../domain/services/traits/recruit-flaws.js';
 import type { RolledStat } from '../../../domain/services/stats/stat-roll.js';
 
 export type RecruitDocument = RecruitModel & Document;
@@ -30,6 +31,10 @@ export class RecruitModel {
 
   @Prop({ type: Object, required: true })
   statistics: Record<string, RolledStat>;
+
+  // Workspace spec 117: missing in recruits stored before, which have none
+  @Prop({ type: [Object], required: false, default: [] })
+  flaws: RecruitFlaw[];
 
   @Prop({ type: Number, required: true })
   cost: number;

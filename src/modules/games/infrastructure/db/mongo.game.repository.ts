@@ -86,6 +86,8 @@ export class MongoGameRepository extends MongoBaseRepository<Game, GameDocument>
       resolved.warbandMode,
       resolved.warbandStartingGold,
       resolved.warbandRerollCost,
+      resolved.warbandFlawChance,
+      resolved.warbandMaxFlaws,
     );
   }
 

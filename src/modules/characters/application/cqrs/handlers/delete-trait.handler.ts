@@ -28,6 +28,10 @@ export class DeleteTraitHandler implements ICommandHandler<DeleteTraitCommand, C
     // Its owner, the owner of its game or an admin (F-strategic-15).
     await this.characterAccess.checkChange(character, command.userId, command.roles);
 
+    // Workspace spec 117: a random flaw of a recruit is for the game master
+    if (character.findCharacterTrait(command.traitId, command.specialization)?.source === 'recruit') {
+      await this.characterAccess.checkManage(character, command.userId, command.roles);
+    }
     character.deleteTrait(command.traitId, command.specialization);
     const items = await this.itemRepository.findByCharacterId(character.id);
     this.characterProcessorService.process(character, items);

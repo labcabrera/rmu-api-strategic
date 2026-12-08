@@ -55,4 +55,11 @@ export class GameOptions {
 
   @Prop({ type: Number, required: false })
   warbandRerollCost: number;
+
+  // Workspace spec 117
+  @Prop({ type: Number, required: false })
+  warbandFlawChance: number;
+
+  @Prop({ type: Number, required: false })
+  warbandMaxFlaws: number;
 }

@@ -3,6 +3,8 @@ export interface RealmResponse {
   name: string;
   /** Workspace spec 055: a generic realm (RMU Core) whose content any campaign may use. Missing in older cores. */
   generic?: boolean;
+  /** Workspace spec 117: the table the warbands roll their random flaws on. Missing in older cores. */
+  warbandFlawTable?: { traitId: string; weight: number; maxTier?: number; specialization?: string }[];
 }
 
 /** The access of a user to a realm in core (spec 069), as core answers it to other APIs (spec 071). */
