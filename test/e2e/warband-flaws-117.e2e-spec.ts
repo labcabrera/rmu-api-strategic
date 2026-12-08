@@ -3,7 +3,7 @@ import { startApp, type E2eApp, type UserName } from './support/app.js';
 import { characterBody, createFaction, createGame, gameBody, joinAsFactionPlayer } from './support/builders.js';
 import { RACE, REALM } from './support/fakes.js';
 
-type Flaw = { traitId: string; traitName: string; tier?: number; cost: number };
+type Flaw = { traitId: string; traitName: string; tier?: number };
 type RecruitBody = { id: string; statistics: Record<string, object>; flaws: Flaw[] };
 type CharacterBody = {
   id: string;
@@ -61,10 +61,10 @@ describe('random flaws of a warband (e2e)', () => {
   };
 
   it('stores the options, with no flaws by default, and rejects the ones out of range', async () => {
-    expect((await createGame(e2e)).options).toMatchObject({ warbandFlawChance: 0, warbandMaxFlaws: 1, warbandFlawPoints: 'full' });
+    expect((await createGame(e2e)).options).toMatchObject({ warbandFlawChance: 0, warbandMaxFlaws: 1 });
     const { recruit: plain } = await recruit({ warbandFlawChance: 0 });
     expect(plain.flaws).toEqual([]);
-    for (const wrong of [{ warbandFlawChance: 101 }, { warbandMaxFlaws: 4 }, { warbandFlawPoints: 'double' }]) {
+    for (const wrong of [{ warbandFlawChance: 101 }, { warbandMaxFlaws: 4 }]) {
       const response = await as('owner').post('/v1/strategic-games', { ...gameBody(), options: { ...gameBody().options, ...wrong } });
       expect(response.status).toBe(400);
     }
@@ -72,7 +72,7 @@ describe('random flaws of a warband (e2e)', () => {
 
   it('rolls the flaws with the recruit and again with its stats', async () => {
     const { faction, recruit: bought } = await recruit({});
-    expect(bought.flaws).toEqual([{ traitId: 'e2e-weakness', traitName: 'E2E weakness', tier: 1, cost: -5 }]);
+    expect(bought.flaws).toEqual([{ traitId: 'e2e-weakness', traitName: 'E2E weakness', tier: 1 }]);
     expect((await as('owner').get(`/v1/factions/${faction.id}/recruits`)).body).toMatchObject([{ flaws: bought.flaws }]);
 
     REALM.warbandFlawTable = [];
@@ -80,21 +80,16 @@ describe('random flaws of a warband (e2e)', () => {
     expect(rerolled.body).toMatchObject({ rerolls: 1, flaws: [] });
   });
 
-  it.each([
-    ['full', 'free', { cost: -5, normal: 5, flaw: 0 }],
-    ['half', 'free', { cost: -2, normal: 2, flaw: 0 }],
-    ['none', 'free', { cost: 0, normal: 0, flaw: 0 }],
-    ['full', 'flaw-points-at-creation', { cost: -5, normal: 0, flaw: 5 }],
-  ])('creates the character with the flaw, giving back %s points (%s)', async (warbandFlawPoints, talentPolicy, expected) => {
-    const character = await create({ warbandFlawPoints, talentPolicy });
-    expect(character.traits).toMatchObject([{ traitId: 'e2e-weakness', source: 'recruit', tier: 1, cost: expected.cost }]);
-    expect(character.experience).toMatchObject({ availableDevPoints: expected.normal, flawDevPoints: expected.flaw });
+  it.each(['free', 'flaw-points-at-creation'])('creates the character with the flaw, which gives no points (%s)', async talentPolicy => {
+    const character = await create({ talentPolicy });
+    expect(character.traits).toMatchObject([{ traitId: 'e2e-weakness', source: 'recruit', tier: 1, cost: 0 }]);
+    expect(character.experience).toMatchObject({ availableDevPoints: 0, flawDevPoints: 0 });
     // Read again from the database
     expect((await as('owner').get(`/v1/characters/${character.id}`)).body).toMatchObject({ traits: [{ source: 'recruit' }] });
   });
 
   it('lets only the game master change or delete the flaw', async () => {
-    const { game, faction, recruit: bought } = await recruit({ warbandFlawPoints: 'half' });
+    const { game, faction, recruit: bought } = await recruit({});
     // A player of the faction, who otherwise changes its characters
     await joinAsFactionPlayer(e2e, game.id, faction.id, 'other');
     const response = await as('other').post(
@@ -106,10 +101,10 @@ describe('random flaws of a warband (e2e)', () => {
 
     expect((await as('other').delete(`${path}?traitId=e2e-weakness`)).status).toBe(403);
     expect((await as('other').post(path, { traitId: 'e2e-weakness', tier: 2 })).status).toBe(403);
-    // Worse, it still gives half its points and is still the flaw of the recruit
+    // Worse, it still gives no points and is still the flaw of the recruit
     const worse = await as('owner').post(path, { traitId: 'e2e-weakness', tier: 2 });
-    expect((worse.body as CharacterBody).traits).toMatchObject([{ source: 'recruit', tier: 2, cost: -5 }]);
-    expect((worse.body as CharacterBody).experience.availableDevPoints).toBe(5);
+    expect((worse.body as CharacterBody).traits).toMatchObject([{ source: 'recruit', tier: 2, cost: 0 }]);
+    expect((worse.body as CharacterBody).experience.availableDevPoints).toBe(0);
     const deleted = await as('owner').delete(`${path}?traitId=e2e-weakness`);
     expect((deleted.body as CharacterBody).traits).toEqual([]);
     expect((deleted.body as CharacterBody).experience.availableDevPoints).toBe(0);

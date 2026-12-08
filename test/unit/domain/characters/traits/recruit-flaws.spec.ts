@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  recruitFlawCost,
-  rollRecruitFlaws,
-  type WarbandFlawRow,
-} from '../../../../../src/modules/characters/domain/services/traits/recruit-flaws.js';
+import { rollRecruitFlaws, type WarbandFlawRow } from '../../../../../src/modules/characters/domain/services/traits/recruit-flaws.js';
 
 const TABLE: WarbandFlawRow[] = [
   { traitId: 'common', weight: 6 },
@@ -52,14 +48,5 @@ describe('rollRecruitFlaws (workspace spec 117)', () => {
     expect(rollRecruitFlaws(phobias, options(100, 3))).toHaveLength(1);
     expect(rollRecruitFlaws(phobias, options(100, 3), ['phobia'])).toEqual([]);
     expect(rollRecruitFlaws([], options(100, 3))).toEqual([]);
-  });
-});
-
-describe('recruitFlawCost', () => {
-  it('gives back all the points, half of them rounded towards 0, or none', () => {
-    expect(recruitFlawCost(-5, 'full')).toBe(-5);
-    expect(recruitFlawCost(-5, 'half')).toBe(-2);
-    expect(recruitFlawCost(-1, 'half')).toBe(0);
-    expect(recruitFlawCost(-5, 'none')).toBe(0);
   });
 });

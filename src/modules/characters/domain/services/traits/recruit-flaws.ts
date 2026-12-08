@@ -1,4 +1,3 @@
-import type { WarbandFlawPoints } from '../../../../games/domain/value-objects/game-options.vo.js';
 import type { Random } from '../stats/stat-roll.js';
 
 /** One row of the flaw table of the realm (workspace spec 117): its chance is its weight over the sum of the table. */
@@ -11,17 +10,16 @@ export interface WarbandFlawRow {
   specialization?: string;
 }
 
-/** A flaw as the table gives it, before its name and cost are read from the catalog. */
+/** A flaw as the table gives it, before its name is read from the catalog. */
 export interface RolledFlaw {
   traitId: string;
   tier?: number;
   specialization?: string;
 }
 
-/** A random flaw of a recruit. `cost` is the one of the catalog for its tier (negative), before warbandFlawPoints. */
+/** A random flaw of a recruit. It gives no development points back. */
 export interface RecruitFlaw extends RolledFlaw {
   traitName: string;
-  cost: number;
 }
 
 export interface RecruitFlawOptions {
@@ -56,10 +54,4 @@ export function rollRecruitFlaws(
     });
   }
   return flaws;
-}
-
-/** Cost of a random flaw by what the game gives back for it: all its points, half (rounded towards 0) or none. */
-export function recruitFlawCost(cost: number, points: WarbandFlawPoints): number {
-  if (points === 'none') return 0;
-  return points === 'half' ? Math.trunc(cost / 2) || 0 : cost;
 }

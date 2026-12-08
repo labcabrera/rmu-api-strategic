@@ -5,7 +5,7 @@ import { resolveOptions } from '../../../games/domain/value-objects/game-options
 import { isUpstreamHttpError } from '../../../shared/infrastructure/http/http-client.js';
 import type { Character } from '../../domain/aggregates/character.js';
 import type { Recruit } from '../../domain/aggregates/recruit.js';
-import { recruitFlawCost, type RecruitFlaw, rollRecruitFlaws } from '../../domain/services/traits/recruit-flaws.js';
+import { type RecruitFlaw, rollRecruitFlaws } from '../../domain/services/traits/recruit-flaws.js';
 import { type TraitClientPort, type TraitResponse, TRAIT_CLIENT } from '../ports/trait-client.port.js';
 import type { RaceTrait } from '../ports/race-client.port.js';
 
@@ -30,23 +30,15 @@ export class RecruitFlaws {
     const flaws: RecruitFlaw[] = [];
     for (const flaw of rolled) {
       const trait = await this.findFlaw(flaw.traitId);
-      if (!trait) continue;
-      const cost = (trait.adquisitionCost || 0) + ((flaw.tier ?? 1) - 1) * (trait.tierCost || 0);
-      flaws.push({ ...flaw, traitName: trait.name, cost });
+      if (trait) flaws.push({ ...flaw, traitName: trait.name });
     }
     return flaws;
   }
 
   /** Gives the new character the flaws of its recruit; one that left the catalog since is skipped. */
-  async apply(character: Character, recruit: Recruit, game: Game): Promise<void> {
-    const { warbandFlawPoints, talentPolicy } = resolveOptions(game.options);
+  async apply(character: Character, recruit: Recruit): Promise<void> {
     for (const flaw of recruit.flaws) {
-      if (!(await this.findFlaw(flaw.traitId))) continue;
-      character.addRecruitFlaw(
-        flaw,
-        recruitFlawCost(flaw.cost, warbandFlawPoints),
-        talentPolicy === 'flaw-points-at-creation' ? 'flaw' : 'normal',
-      );
+      if (await this.findFlaw(flaw.traitId)) character.addRecruitFlaw(flaw);
     }
   }
 

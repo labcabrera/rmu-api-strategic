@@ -18,7 +18,6 @@ import {
 } from '../../../domain/services/dev-points/dev-points-spending.service.js';
 import { TalentSkillRanksService } from '../../services/talent-skill-ranks.service.js';
 import { CharacterTrait, type CharacterTraitPurchase, type TraitRestriction } from '../../../domain/value-objects/character-trait.vo.js';
-import { recruitFlawCost } from '../../../domain/services/traits/recruit-flaws.js';
 import { MASTER_PREREQUISITES, TalentPurchasePolicy } from '../../../domain/services/traits/talent-purchase-policy.js';
 
 @CommandHandler(AddTraitCommand)
@@ -51,11 +50,11 @@ export class AddTraitHandler implements ICommandHandler<AddTraitCommand, Charact
     const restricted = command.purchase.restricted ?? current?.restricted;
     const isTalent = trait.isTalent;
     const rules = await loadGameRules(this.gameRepository, character.gameId);
-    // Workspace spec 117: only the game master changes a random flaw of a recruit, which keeps giving the points of the game
+    // Workspace spec 117: only the game master changes a random flaw of a recruit, which never gives points
     const recruitFlaw = current?.source === 'recruit';
     if (recruitFlaw) await this.characterAccess.checkManage(character, command.userId, command.roles);
     const fullCost = AddTraitHandler.restrictedCost(this.calculateCost(trait, command.tier), isTalent, !!restricted);
-    const cost = recruitFlaw ? recruitFlawCost(fullCost, rules.options.warbandFlawPoints) : fullCost;
+    const cost = recruitFlaw ? 0 : fullCost;
     // Table 4-0 on the cost actually paid (a restricted trait costs half)
     this.validateMaxCost(rules, command.traitId, cost);
     // Adding a tier based trait the character already has with another tier changes it, paying the difference

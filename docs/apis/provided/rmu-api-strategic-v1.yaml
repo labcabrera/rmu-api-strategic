@@ -6537,14 +6537,6 @@ components:
           type: number
           description: "Warband mode: random flaws of a recruit at most"
           default: 1
-        warbandFlawPoints:
-          type: string
-          description: "Warband mode: development points the random flaws give back (all, half or none)"
-          enum:
-            - full
-            - half
-            - none
-          default: full
       description: Optional rules of a game.
       required:
         - experienceMultiplier
@@ -9145,16 +9137,10 @@ components:
           description: Specialization, for a flaw that takes one
           examples:
             - spiders
-        cost:
-          type: number
-          description: Cost in development points (negative), before the option warbandFlawPoints
-          examples:
-            - -4
       description: A random flaw of a recruit.
       required:
         - traitId
         - traitName
-        - cost
     RecruitDto:
       type: object
       properties:

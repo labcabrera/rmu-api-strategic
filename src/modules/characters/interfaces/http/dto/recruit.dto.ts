@@ -38,9 +38,6 @@ export class RecruitFlawDto {
 
   @ApiProperty({ description: 'Specialization, for a flaw that takes one', required: false, examples: ['spiders'] })
   specialization?: string;
-
-  @ApiProperty({ description: 'Cost in development points (negative), before the option warbandFlawPoints', examples: [-4] })
-  cost: number;
 }
 
 @ApiSchema({ description: 'A character a warband bought and has not created yet: its race, its level, its rolled stats and its flaws.' })

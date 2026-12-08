@@ -455,14 +455,12 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
   }
 
   /**
-   * Workspace spec 117: a random flaw the character had as a recruit. `cost` is what it gives back (negative or 0), to
-   * the pool of the talent policy of the game.
+   * Workspace spec 117: a random flaw the character had as a recruit. It gives no development points back.
    */
-  addRecruitFlaw(flaw: Omit<RecruitFlaw, 'cost'>, cost: number, flawPool: 'normal' | 'flaw') {
-    const payment = cost < 0 ? DevPointsSpendingService.grant(this.experience, -cost, flawPool) : emptyPayment();
+  addRecruitFlaw(flaw: RecruitFlaw) {
     this.traits.push(
-      new CharacterTrait(flaw.traitId, flaw.traitName, false, flaw.tier, cost, flaw.specialization, 'recruit', {
-        ...payment,
+      new CharacterTrait(flaw.traitId, flaw.traitName, false, flaw.tier, 0, flaw.specialization, 'recruit', {
+        ...emptyPayment(),
         level: this.experience.level,
       }),
     );

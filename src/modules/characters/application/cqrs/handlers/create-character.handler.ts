@@ -121,7 +121,7 @@ export class CreateCharacterHandler implements ICommandHandler<CreateCharacterCo
       character.applyCulture(culture.id, cultureRanks);
     }
     character.syncRaceTraits(await mapRaceTraits(race.traits, this.traitClient));
-    if (recruit) await this.recruitFlaws.apply(character, recruit, game);
+    if (recruit) await this.recruitFlaws.apply(character, recruit);
 
     character.updateRace({
       raceName: race.name,
