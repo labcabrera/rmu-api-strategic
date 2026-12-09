@@ -152,4 +152,15 @@ describe('Character development points across levels', () => {
     expect([character.experience.availableDevPoints, character.experience.availableBonusDevPoints]).toEqual([4, 30]);
     expect(character.experience.bonusDevPointsSpentThisLevel).toBe(0);
   });
+
+  it('a Pain Intolerant character develops no Fortitude but keeps its ranks (workspace spec 119)', () => {
+    const character = buildCharacter({ skills: [skill('fortitude', null, 2), skill('perception')] });
+    character.levelUpSkill('fortitude', null, skillRules);
+    character.addTrait('pain-intolerant', 'Pain Intolerant', false, 1, 0, undefined);
+    expect(() => character.levelUpSkill('fortitude', null, skillRules)).toThrow(
+      expect.objectContaining({ code: 'err-skill-pain-intolerant' }),
+    );
+    expect(character.findSkill('fortitude', null)?.ranks).toBe(3);
+    expect(() => character.levelUpSkill('perception', null, skillRules)).not.toThrow();
+  });
 });

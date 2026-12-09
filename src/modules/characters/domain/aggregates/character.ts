@@ -157,6 +157,9 @@ export interface RestResult {
 
 export const BODY_DEVELOPMENT_SKILL = 'body-development';
 
+const FORTITUDE_SKILL = 'fortitude';
+const PAIN_INTOLERANT_TRAIT = 'pain-intolerant';
+
 export class Character extends BaseAggregateRoot<CharacterProps> {
   public injuries: Injury[] = [];
   public conditions: CharacterCondition[] = [];
@@ -630,6 +633,10 @@ export class Character extends BaseAggregateRoot<CharacterProps> {
   levelUpSkill(skillId: string, specialization: string | null, rules: SkillDevelopmentRules): void {
     const skill = this.findSkill(skillId, specialization);
     if (!skill) throw new ValidationError('Skill not found');
+    // Workspace spec 119: Pain Intolerant develops no Fortitude; the ranks it already has stay
+    if (skill.skillId === FORTITUDE_SKILL && this.traits.some(trait => trait.traitId === PAIN_INTOLERANT_TRAIT)) {
+      throw new ValidationError('A Pain Intolerant character cannot develop Fortitude', 'err-skill-pain-intolerant');
+    }
 
     // Culture and talent ranks are not developed ranks and do not count towards the limit
     const intenseTraining = skill.ranksDeveloped >= MAX_RANKS_PER_LEVEL;
